@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-11-29 09:11 HKT",
-  "hkt_timestamp": "2026-11-29T09:11:25.838698+08:00",
+  "generated_at": "2026-11-29 11:40 HKT",
+  "hkt_timestamp": "2026-11-29T11:40:41.012185+08:00",
   "window": "last_24h + today",
   "aggregate": {
-    "trades_24h": 3,
-    "trades_today": 0,
+    "trades_24h": 4,
+    "trades_today": 1,
     "wins_24h": 1,
     "R_24h": 0.62,
     "signals_24h": 3,
-    "wr_24h": 33.3
+    "wr_24h": 25.0
   },
   "ranking_24h": [
     {
@@ -28,12 +28,12 @@
     {
       "strategy": "CRT",
       "ticker": "BTC-USD",
-      "n_trades": 2,
+      "n_trades": 3,
       "n_wins": 0,
-      "n_losses": 2,
+      "n_losses": 3,
       "win_rate": 0.0,
       "total_R": -1.0,
-      "avg_R": -0.5,
+      "avg_R": -0.333,
       "total_pnl_usd": -100.0,
       "profit_factor": 0.0,
       "rank": 2,
@@ -41,13 +41,13 @@
     }
   ],
   "ranking_24h_aggregate": {
-    "n_trades": 3,
+    "n_trades": 4,
     "n_wins": 1,
-    "win_rate": 33.3,
+    "win_rate": 25.0,
     "total_R": 0.62,
     "total_pnl_usd": 13.48
   },
-  "ranking_24h_updated": "2026-11-29T01:11:25.838715+00:00",
+  "ranking_24h_updated": "2026-11-29T03:40:41.012202+00:00",
   "strategies": [
     {
       "id": "ocs-btc",
@@ -429,22 +429,22 @@
         5
       ],
       "live_24h": {
-        "n": 2,
+        "n": 3,
         "wins": 0,
-        "losses": 2,
+        "losses": 3,
         "wr": 0.0,
         "R": -1.0,
         "pf": 0.0,
         "pnl": -100.0
       },
       "live_today": {
-        "n": 0,
+        "n": 1,
         "wins": 0,
-        "losses": 0,
-        "wr": 0,
-        "R": 0,
+        "losses": 1,
+        "wr": 0.0,
+        "R": 0.0,
         "pf": 0.0,
-        "pnl": 0
+        "pnl": 0.0
       },
       "signals_24h": 3,
       "backtest_4d": {
@@ -1134,20 +1134,20 @@
       },
       {
         "ticker": "BTC-USD",
-        "updated": "2026-11-29T05:44:33.245920+08:00",
+        "updated": "2026-11-29T10:42:58.235829+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
-          "reason": "London expanded (skip NY)",
-          "ts": "2026-11-28T16:44:32.981125-05:00"
+          "reason": "CISD not confirmed; EQ not respected; D1 counter-trend (downtrend); London expanded (skip NY)",
+          "ts": "2026-11-28T21:42:57.895546-05:00"
         },
         "l_series": [
           {
             "strategy": "TTrades-L12",
             "fired": false,
             "stage": "no POI",
-            "detail": "C2 [59175, 59653] misses nearest swing 62100 by 2447",
-            "direction": "short",
+            "detail": "C2 [59121, 59402] misses nearest swing 59846 by 445",
+            "direction": "long",
             "closure": null,
             "trade_candle": null,
             "poi_note": null,
@@ -1186,8 +1186,8 @@
             "strategy": "TTrades-L14",
             "fired": false,
             "stage": "no POI",
-            "detail": "C2 [58895, 59520] misses nearest swing 59846 by 326",
-            "direction": "long",
+            "detail": "C2 [59175, 59653] misses nearest swing 62100 by 2447",
+            "direction": "short",
             "closure": "c2_closure",
             "trade_candle": null,
             "poi_note": null,
