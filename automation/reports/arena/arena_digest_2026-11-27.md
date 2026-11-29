@@ -16,7 +16,7 @@
 | 9 | 50-20-Pullback | 3 | promote | 1 | up 100% | up 99.00 | up 99.00 | $+300 | $-1,979 | — |
 | 10 | RSI-Div | 2 | hold | 1 | down 0% | down 0.00 | down 0.00 | $-100 | $-3,102 | — |
 | 11 | Argon-Gold | 2 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-148 | — |
-| 12 | TTrades-L13 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+6,201 | — |
+| 12 | TTrades-L13 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+6,219 | — |
 | 13 | TTrades-L12 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+128 | — |
 | 14 | OCS-BTC-5m | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+0 | — |
 | 15 | TTrades-L14 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-700 | — |
