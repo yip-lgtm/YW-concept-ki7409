@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-29T23:15:30.084241+00:00",
+  "timestamp": "2026-11-30T04:16:36.665087+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -7,7 +7,7 @@
     "issues": [
       "no /tmp/ocs_btc/latest.json"
     ],
-    "n_open": 0,
+    "n_open": 1,
     "n_trades_total": 137,
     "win_rate": 32.8,
     "profit_factor": 0.78,
@@ -21,10 +21,9 @@
   },
   "yw_daily_today": {
     "workflow": "yw-daily",
-    "today": "2026-11-29",
-    "ran_today": true,
-    "success_today": true,
-    "last_id": 46317741593
+    "today": "2026-11-30",
+    "ran_today": false,
+    "success_today": false
   },
   "workflows": [
     {
@@ -79,21 +78,21 @@
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
-          "id": 46322088345,
+          "id": 46351760395,
           "conclusion": "cancelled",
-          "created_at": "2026-11-29T23:13:02Z",
+          "created_at": "2026-11-30T04:12:23Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 46298126175,
+          "id": 46332932066,
           "conclusion": "success",
-          "created_at": "2026-11-29T18:57:29Z",
+          "created_at": "2026-11-30T01:07:13Z",
           "event": "schedule"
         },
         {
-          "id": 46292813428,
+          "id": 46330229329,
           "conclusion": "cancelled",
-          "created_at": "2026-11-29T18:01:10Z",
+          "created_at": "2026-11-30T00:39:46Z",
           "event": "workflow_dispatch"
         }
       ],
@@ -156,14 +155,11 @@
   "live_scan_positions": {
     "source": "live_scan",
     "n_open": 2,
-    "n_stale_24h": 1,
-    "issues": [
-      "Stale: CRT MGC=F open 56h",
-      "High total risk: $296"
-    ],
+    "n_stale_24h": 0,
+    "issues": [],
     "long_count": 2,
     "short_count": 0,
-    "total_risk": 296.41194196428575,
+    "total_risk": 66.0,
     "deep_loss_positions": []
   }
 }
