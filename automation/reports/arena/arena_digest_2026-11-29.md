@@ -9,14 +9,14 @@
 | 2 | CRT | 6 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+3,584 | — |
 | 3 | Stair | 5 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+1,696 | — |
 | 4 | 3-Pushes | 5 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+1,001 | — |
-| 5 | B1 | 5 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+309 | — |
+| 5 | B1 | 5 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+471 | 1 單 · $+162 |
 | 6 | Two-Yang | 5 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-2,135 | — |
 | 7 | Kell-Cycle | 4 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+663 | — |
 | 8 | H-Pattern | 4 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-967 | — |
 | 9 | 50-20-Pullback | 3 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-1,979 | — |
 | 10 | Argon-Gold | 2 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-148 | — |
 | 11 | RSI-Div | 2 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-3,102 | — |
-| 12 | TTrades-L13 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+6,198 | — |
-| 13 | TTrades-L12 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+86 | — |
+| 12 | TTrades-L13 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+6,313 | — |
+| 13 | TTrades-L12 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+75 | — |
 | 14 | OCS-BTC-5m | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+0 | — |
 | 15 | TTrades-L14 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-700 | — |
