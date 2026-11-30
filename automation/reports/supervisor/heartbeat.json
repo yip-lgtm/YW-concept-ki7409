@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-30T15:25:12.868064+00:00",
+  "timestamp": "2026-11-30T23:16:13.036435+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -78,6 +78,12 @@
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
+          "id": 46532764189,
+          "conclusion": "success",
+          "created_at": "2026-11-30T23:01:39Z",
+          "event": "schedule"
+        },
+        {
           "id": 46449364882,
           "conclusion": "cancelled",
           "created_at": "2026-11-30T15:21:27Z",
@@ -88,12 +94,6 @@
           "conclusion": "success",
           "created_at": "2026-11-30T09:49:31Z",
           "event": "schedule"
-        },
-        {
-          "id": 46392973662,
-          "conclusion": "cancelled",
-          "created_at": "2026-11-30T09:41:47Z",
-          "event": "workflow_dispatch"
         }
       ],
       "issues": []
@@ -148,22 +148,18 @@
     }
   ],
   "health": {
-    "issues": [
-      "yw-daily not run today (2026-11-30 HKT)"
-    ],
-    "status": "warning",
-    "n_issues": 1
+    "issues": [],
+    "status": "ok",
+    "n_issues": 0
   },
   "live_scan_positions": {
     "source": "live_scan",
-    "n_open": 3,
+    "n_open": 2,
     "n_stale_24h": 0,
-    "issues": [
-      "High total risk: $216"
-    ],
-    "long_count": 1,
-    "short_count": 2,
-    "total_risk": 215.74355468750002,
+    "issues": [],
+    "long_count": 2,
+    "short_count": 0,
+    "total_risk": 85.67430245535715,
     "deep_loss_positions": []
   }
 }
