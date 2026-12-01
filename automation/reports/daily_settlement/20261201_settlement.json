@@ -1,0 +1,268 @@
+{
+  "date_hkt": "2026-12-01",
+  "date_ymd": "20261201",
+  "generated_at_hkt": "2026-12-01 13:30:35 HKT",
+  "repo": "/home/runner/work/YW-concept-ki7409/YW-concept-ki7409",
+  "account": "PAAPEX…091",
+  "equity": {
+    "equity_start": null,
+    "equity_end": null,
+    "open_pl": null,
+    "working_count": null,
+    "day_pnl": -100.0,
+    "dd_amount": -100.0,
+    "dd_vs": "day_start",
+    "dd_limit_usd": -100.0,
+    "dd_hold": true,
+    "pnl_source": "paper_allowlisted_pnl_fallback",
+    "account": "PAAPEX…091",
+    "session_high_equity": null
+  },
+  "dd_hold": true,
+  "dd_state": {
+    "dd": "held",
+    "dd_hold": true,
+    "held_at_hkt": "2026-12-01 13:30 HKT",
+    "date": "2026-12-01",
+    "day_pnl": -100.0,
+    "dd_amount": -100.0,
+    "dd_vs": "day_start",
+    "dd_limit_usd": -100.0,
+    "reason": "day DD -100.0 <= -100.0 (vs day_start)",
+    "unlock": "next HKT session settlement if day_pnl > limit, or operator --clear-hold / set dd=unlocked",
+    "no_new_entries": true,
+    "account": "PAAPEX…091",
+    "path": "automation/state/ops_dd_hold.json"
+  },
+  "dd_state_path": "automation/state/ops_dd_hold.json",
+  "dd_limit_usd": -100.0,
+  "tp_limit_usd": 300.0,
+  "fills": {
+    "n_fills_total": 2,
+    "n_allowlisted": 2,
+    "n_non_allowlisted": 0,
+    "pnl_allowlisted_usd": -100.0,
+    "pnl_all_sources_usd": -100.0,
+    "by_strategy": {
+      "crt": {
+        "n": 2,
+        "pnl": -100.0,
+        "wins": 0,
+        "losses": 1
+      }
+    },
+    "rows": [
+      {
+        "source": "paper_live_scan",
+        "strategy": "CRT",
+        "ticker": "BTC-USD",
+        "side": "bearish",
+        "qty": 1,
+        "pnl_usd": -0.0,
+        "R_multiple": 0.0,
+        "exit_level": "SL",
+        "grade": "B",
+        "status": "closed",
+        "signal_id": "CRT|BTC-USD|2026-11-30T21:08:30.427163+00:00",
+        "allowlisted": true
+      },
+      {
+        "source": "paper_live_scan",
+        "strategy": "CRT",
+        "ticker": "M2K=F",
+        "side": "bullish",
+        "qty": 1,
+        "pnl_usd": -100.0,
+        "R_multiple": -1.0,
+        "exit_level": "SL",
+        "grade": "B",
+        "status": "closed",
+        "signal_id": "CRT|M2K=F|2026-11-30T21:08:30.427163+00:00",
+        "allowlisted": true
+      }
+    ]
+  },
+  "signals": {
+    "n_allowlisted": 6,
+    "n_gated": 2,
+    "n_fired_or_ungated": 4,
+    "by_strategy": {
+      "crt": {
+        "n": 4,
+        "gated": 1,
+        "fired": 3
+      },
+      "h-pattern": {
+        "n": 1,
+        "gated": 1,
+        "fired": 0
+      },
+      "stair": {
+        "n": 1,
+        "gated": 0,
+        "fired": 1
+      }
+    },
+    "outcomes_tail": [
+      {
+        "strategy": "CRT",
+        "ticker": "MNQ=F",
+        "grade": "B",
+        "direction": "bullish",
+        "gate_skip": null,
+        "gate_blocked": false,
+        "confidence": 94
+      },
+      {
+        "strategy": "CRT",
+        "ticker": "M2K=F",
+        "grade": "B",
+        "direction": "bullish",
+        "gate_skip": null,
+        "gate_blocked": false,
+        "confidence": 101
+      },
+      {
+        "strategy": "CRT",
+        "ticker": "BTC-USD",
+        "grade": "B",
+        "direction": "bearish",
+        "gate_skip": null,
+        "gate_blocked": false,
+        "confidence": 114
+      },
+      {
+        "strategy": "Stair",
+        "ticker": "M2K=F",
+        "grade": "B",
+        "direction": "short",
+        "gate_skip": null,
+        "gate_blocked": false,
+        "confidence": 86
+      },
+      {
+        "strategy": "CRT",
+        "ticker": "BTC-USD",
+        "grade": "B",
+        "direction": "bearish",
+        "gate_skip": "CRT re-entry cooldown: prior CRT BTC-USD short opened 0.2h ago (cooldown 4h); v5.2 cross-batch dedup",
+        "gate_blocked": true,
+        "confidence": 120
+      },
+      {
+        "strategy": "H-Pattern",
+        "ticker": "BTC-USD",
+        "grade": "C",
+        "direction": "long",
+        "gate_skip": "Grade C: no auto-open (logged for LLM data only)",
+        "gate_blocked": true,
+        "confidence": 82
+      }
+    ]
+  },
+  "llm": {
+    "llm_status": "ok",
+    "scientist_invoked": true,
+    "returncode": 0,
+    "stdout_tail": "de=D conf=0 → auto_apply=False\n    Diagnosis: [Rule-based - LLM unavailable] Underperf: PF=0.49 WR=32.8% R=-24.9\n    [FALLBACK] D conf=0\n    LLM: grade=D conf=0 → auto_apply=False\n    Diagnosis: [Rule-based - LLM unavailable] Underperf: PF=0.45 WR=31.0% R=-37.5\n    [FALLBACK] D conf=0\n    LLM: grade=D conf=0 → auto_apply=False\n    Diagnosis: [Rule-based - LLM unavailable] Underperf: PF=0.72 WR=41.9% R=+34.8\n    [FALLBACK] D conf=0\n    LLM: grade=D conf=0 → auto_apply=False\n    Diagnosis: [Rule-based - LLM unavailable] Underperf: PF=0.56 WR=36.0% R=-68.2\n    [FALLBACK] D conf=0\n    LLM: grade=D conf=0 → auto_apply=False\n    Diagnosis: [Rule-based - LLM unavailable] Underperf: PF=0.56 WR=36.0% R=-2.4\n    [FALLBACK] D conf=0\n    LLM: grade=D conf=0 → auto_apply=False\n    Diagnosis: [Rule-based - LLM unavailable] Underperf: PF=0.64 WR=39.0% R=+73.1\n    [FALLBACK] C conf=50\n    LLM: grade=C conf=50 → auto_apply=False\n    Diagnosis: [Rule-based - LLM unavailable] Marginal: PF=0.98 WR=49.5% R=+52.8\n    [FALLBACK] D conf=0\n    LLM: grade=D conf=0 → auto_apply=False\n    Diagnosis: [Rule-based - LLM unavailable] Underperf: PF=0.47 WR=31.9% R=-38.7\n\n[scientist] Saved: /home/runner/work/YW-concept-ki7409/YW-concept-ki7409/automation/reports/strategy_ranking/iterations/iteration_scientist_20261201_133001.json\n[scientist] Markdown: /home/runner/work/YW-concept-ki7409/YW-concept-ki7409/automation/reports/strategy_ranking/iterations/iteration_scientist_20261201_133001.md\n[scientist] TG: 200\n",
+    "stderr_tail": "",
+    "latest_report": "automation/reports/strategy_ranking/iterations/iteration_scientist_20261201_133001.json"
+  },
+  "drift_flags": [],
+  "ops_lessons": [
+    "Never treat Order Ticket Limit as sim last (MBT 83660 false OUT_OF_GATE) — use chart/DOM/explicit last.",
+    "Bracket SL/TP: prefer paper-anchored absolute levels vs fill-offset when fill ≠ paper; flag drift.",
+    "Handoff text must say QTY=1 Bracket (NOT Group QTY20). Ops-only Tradovate; A皮 coordinates.",
+    "Live allowlist only: 50-20-Pullback, CRT, Stair, H-Pattern.",
+    "Envelope defaults: −$100 DD hold / +$300 TP (historical). Change only with explicit user choice."
+  ],
+  "ops_briefing": [
+    "Settlement 2026-12-01 HKT · PAAPEX…091 · day P/L $-100.00 (src=paper_allowlisted_pnl_fallback) · DD -100.00 vs limit -100.0",
+    "⛔ DD HOLD active — no new entries (state: automation/state/ops_dd_hold.json). Tell Trading desk once. Unlock next session or --clear-hold.",
+    "Allowlist fills: n=2 pnl=$-100.00; signals allow n=6 gated=2",
+    "By strategy — crt: n=2 pnl=$-100.0",
+    "Policy: QTY=1 Bracket only (NOT Group QTY20); never use Order Ticket Limit as sim last.",
+    "LLM Scientist ran OK; report=automation/reports/strategy_ranking/iterations/iteration_scientist_20261201_133001.json",
+    "Never re-handoff stale/gated/null-position signals; stay quiet if nothing changed."
+  ],
+  "live_scan": {
+    "live_dir": "/home/runner/work/YW-concept-ki7409/YW-concept-ki7409/automation/reports/live_scan",
+    "n_positions": 1,
+    "positions": [
+      {
+        "signal_id": "CRT|MNQ=F|2026-11-30T21:08:30.427163+00:00",
+        "strategy": "CRT",
+        "ticker": "MNQ=F",
+        "direction": "bullish",
+        "grade": "B",
+        "entry": 27108.5,
+        "entry_time": "2026-11-30T21:08:30.427163+00:00",
+        "atr": 50.125,
+        "confidence": 94,
+        "reason": "動能與突破結構偏多，但收市未站穩27129確認位。",
+        "sl": 27028.3,
+        "t1": 27188.7,
+        "t2": 27349.1,
+        "t3": 27398.6636,
+        "t4": 27398.6636,
+        "t5": 27509.5,
+        "sl_dist": 80.2,
+        "units": 0.623441,
+        "usd_per_point": 2.0,
+        "risk_usd": 100.0,
+        "t2_r": 3.0,
+        "t1_r": 1.0,
+        "breakeven_at_r": 0.5,
+        "partial_at_r": 0.0,
+        "exit_arm": "RL",
+        "status": "open"
+      }
+    ],
+    "heartbeat_ts": "2026-11-30T23:41:06.204219+00:00",
+    "heartbeat": {
+      "timestamp": "2026-11-30T23:41:06.204219+00:00",
+      "n_detections": 54,
+      "n_signals": 7,
+      "n_errors": 1,
+      "n_fired": 0,
+      "n_gated": 4,
+      "n_pre_gate": 4,
+      "circuit_breaker": {
+        "consecutive_good_scans": 50,
+        "open": false,
+        "opened_at": "2026-11-01T23:05:44.450017+00:00",
+        "until": "2026-11-03T04:30:36.181821+00:00",
+        "reason": "analyst charts_failed/charts_total = 30/30 = 100%",
+        "cleared_at": "2026-11-03T05:20:00+00:00",
+        "cleared_reason": "manual: six dependency added (mplfinance needs six.moves); charts verified 5/5 OK on clean venv"
+      },
+      "elapsed_sec": 40.6,
+      "tickers": [
+        "MNQ=F",
+        "MES=F",
+        "M2K=F",
+        "MGC=F",
+        "GC=F",
+        "BTC-USD"
+      ]
+    },
+    "circuit_breaker": {
+      "consecutive_good_scans": 50,
+      "open": false,
+      "opened_at": "2026-11-01T23:05:44.450017+00:00",
+      "until": "2026-11-03T04:30:36.181821+00:00",
+      "reason": "analyst charts_failed/charts_total = 30/30 = 100%",
+      "cleared_at": "2026-11-03T05:20:00+00:00",
+      "cleared_reason": "manual: six dependency added (mplfinance needs six.moves); charts verified 5/5 OK on clean venv"
+    },
+    "n_day_trades": 2,
+    "n_day_signals": 12
+  },
+  "allowlist": [
+    "50-20-Pullback",
+    "CRT",
+    "Stair",
+    "H-Pattern"
+  ],
+  "book_path": null
+}
