@@ -1,8 +1,8 @@
 {
-  "ts": "2026-12-01T19:51:04.228850+08:00",
+  "ts": "2026-12-01T20:24:26.581630+08:00",
   "ticker": "MNQ=F",
-  "h4_bars": 149,
-  "m15_bars": 433,
+  "h4_bars": 150,
+  "m15_bars": 435,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
@@ -12,18 +12,53 @@
     },
     "TTrades-L13": {
       "fired": false,
-      "stage": "C2 not an expansion candle (wick too large)",
+      "stage": "C3 not an expansion candle (wick too large)",
       "strategy": "TTrades-L13",
       "has_levels": false
     },
     "TTrades-L14": {
-      "fired": false,
-      "stage": "no POI",
-      "detail": "C2 [27040, 27318] misses nearest swing 27424 by 106",
-      "direction": "short",
-      "closure": "c2_closure",
+      "fired": true,
       "strategy": "TTrades-L14",
-      "has_levels": false
+      "direction": "long",
+      "closure": "c3_closure",
+      "trade_candle": "C4",
+      "stage": "c3_closure \u2014 trade C4",
+      "poi": {
+        "found": true,
+        "basis": "structural pivots",
+        "prior_extreme": 26211.0,
+        "swing_levels": [
+          26211.0,
+          26659.0,
+          26870.0,
+          26921.5,
+          27180.5
+        ],
+        "pivot_count": 19,
+        "fvg_count": 18
+      },
+      "poi_note": "C2 range [27117, 27422] contains swing 27180",
+      "cisd": {
+        "confirmed": true,
+        "opposing_open": 25852.0,
+        "series_length": 1,
+        "last_close": 27368.5,
+        "reason": "cisd_long"
+      },
+      "c_eq": 27269.375,
+      "swing_level": 27116.75,
+      "entry_ref": 27368.5,
+      "target_r": 2.0,
+      "has_levels": true,
+      "entry": 27368.5,
+      "sl": 27082.93,
+      "t1": 27654.07,
+      "t2_close": 27830.56,
+      "t3": 28116.13,
+      "risk": 285.57,
+      "sl_basis": "beyond protected swing (C2/C3 extreme)",
+      "sl_buffer": 33.82,
+      "atr_h4": 225.48
     }
   }
 }
