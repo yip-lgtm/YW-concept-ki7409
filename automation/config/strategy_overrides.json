@@ -2,26 +2,25 @@
   "_meta": {
     "_comment": "Live strategy param overrides — written by param_optimizer.py, read by live_scan.py at import. Auto-optimization output (weight/min_strength/resample_tf per strategy).",
     "created": "2026-10-07T13:30:00+00:00",
-    "applications": 43,
-    "last_run": "2026-11-29T22:31:29.237865+00:00",
+    "applications": 44,
+    "last_run": "2026-12-01T06:02:14.149762+00:00",
     "note": "Empty = all strategies use live_scan.py hardcoded defaults. 2026-10-07: weight became LIVE config (was dead) — see param_optimizer.py.",
-    "last_source": "iteration_all_20261130_062956.json",
-    "last_applied_n": 5,
-    "last_rejected_n": 2,
+    "last_source": "iteration_all_20261201_140017.json",
+    "last_applied_n": 1,
+    "last_rejected_n": 4,
     "last_log": [
-      "  3-Pushes: APPLY [B/78] weight 0.9→0.8",
-      "  CRT: APPLY [B/82] resample_tf 15min→",
-      "  RSI-Div: APPLY [B/84] weight 0.6→0.7",
-      "  H-Pattern: SKIP grade=D (LLM has no useful suggestion; live n=181)",
-      "  Two-Yang: SKIP grade=D (LLM has no useful suggestion; live n=306)",
-      "  B1: grade=C accepted via high-conf+sample path (conf=82, n=26)",
-      "  B1: APPLY [C/82] weight 0.7→0.6",
-      "  OCS-BTC-5m: SKIP grade=D (LLM has no useful suggestion; live n=0)",
-      "  Stair: REJECT grade=C conf=72 < 75",
-      "  Kell-Cycle: grade=C accepted via high-conf+sample path (conf=82, n=194)",
-      "  Kell-Cycle: APPLY [C/82] weight 0.8→0.7",
       "  50-20-Pullback: SKIP grade=D (LLM has no useful suggestion; live n=1015)",
-      "  yw-argon-gold: no live_scan mapping (id=argon-gold)"
+      "  OCS-BTC-5m: REJECT grade=C conf=55 < 75",
+      "  RSI-Div: SKIP (on cooldown, applied 2026-11-29)",
+      "  H-Pattern: SKIP grade=D (LLM has no useful suggestion; live n=183)",
+      "  3-Pushes: SKIP (on cooldown, applied 2026-11-29)",
+      "  Stair: grade=C accepted via high-conf+sample path (conf=86, n=455)",
+      "  Stair: APPLY [C/86] weight 0.6→0.65",
+      "  yw-argon-gold: no live_scan mapping (id=argon-gold)",
+      "  CRT: SKIP (on cooldown, applied 2026-11-29)",
+      "  Kell-Cycle: REJECT grade=C conf=72 < 75",
+      "  B1: SKIP grade=D (LLM has no useful suggestion; live n=26)",
+      "  yw-two-yang: ERROR request failed: ReadTimeout: HTTPSConnectionPool(host='api.minimax.io', port=443): Read timed out. (read timeout=45)"
     ]
   },
   "RSI-Div": {
@@ -417,20 +416,20 @@
     ]
   },
   "Stair": {
-    "weight": 0.6,
+    "weight": 0.65,
     "resample_tf": "15min",
-    "last_applied": "2026-11-24T02:48:02.071197+00:00",
+    "last_applied": "2026-12-01T06:02:14.149762+00:00",
     "grade": "C",
     "confidence": 86,
-    "reason": "樣本足但PF僅1.01，勝率低且盈利高度集中",
-    "source_iteration": "iteration_all_20261124_104647.json",
+    "reason": "455單已足夠，但PF僅0.99且總R為負，暫無穩定優勢。",
+    "source_iteration": "iteration_all_20261201_140017.json",
     "changes": {
       "weight": {
-        "from": 0.55,
-        "to": 0.6
+        "from": 0.6,
+        "to": 0.65
       }
     },
-    "applications": 5,
+    "applications": 6,
     "history": [
       {
         "date": "2026-10-27T20:29:46.169679+00:00",
@@ -471,6 +470,14 @@
         "confidence": 86,
         "changes": {
           "weight": 0.6
+        }
+      },
+      {
+        "date": "2026-12-01T06:02:14.149762+00:00",
+        "grade": "C",
+        "confidence": 86,
+        "changes": {
+          "weight": 0.65
         }
       }
     ]

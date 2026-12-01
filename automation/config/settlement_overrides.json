@@ -2,12 +2,12 @@
   "_meta": {
     "_comment": "Per-agent settlement threshold overrides — managed by settlement_llm_intervene.py. Applied by daily_settlement.py BEFORE computing promote_ok / demote_ok. Currently empty: no agent has been stuck ≥3 consecutive days in the neutral zone yet (needs 3 days of history).",
     "created": "2026-10-07T13:00:00+00:00",
-    "runs": 49,
-    "last_run": "2026-11-29T22:29:09.599444+00:00",
+    "runs": 50,
+    "last_run": "2026-12-01T05:59:41.653015+00:00",
     "last_applied": 1,
     "last_log": [
       {
-        "agent": "Two-Yang",
+        "agent": "H-Pattern",
         "action": "relax"
       },
       {
@@ -15,7 +15,7 @@
         "action": "error"
       },
       {
-        "agent": "H-Pattern",
+        "agent": "B1-3in1",
         "action": "error"
       }
     ]
@@ -111,18 +111,18 @@
     "tightened_count": 0
   },
   "H-Pattern": {
-    "last_revised": "2026-11-08T20:13:05.115776+00:00",
+    "last_revised": "2026-12-01T05:59:41.653015+00:00",
     "stuck_days_at_revision": 3,
     "action": "relax",
-    "reasoning": "...\\n\\n{ ... }\". JSON only? They say \"請用 EXACT format 回覆 (JSON only, 唔好其他文字): REASONING: <一句話點解咲調>\\n\\n{...}\" contradictory JSON only plus reasoning line but exact follow line and valid JSON. Output re",
-    "response_raw": "<think>We need produce final exact requested format reasoning one sentence then JSON no other text. Need think through thresholds respecting hard ranges, max relax 2 metrics relative global promote PF>1.0 WR>50% RR>1.0 n≥10. Metrics PF 2.018 WR .538 RR 1.73 n 13. Need per agent override for structural reversal moderate WR moderate RR. Actual PF strong RR strong WR moderate n enough. Could relax WR to 0.48 or .50, hold others PF 1.0 RR 1.0 n 10; qualifies two metrics relaxed WR only so action relax. Need make sense structural reversal might high RR low WR but this one moderate. We can set min_WR 0.48 or .50, keep PF 1.0 RR 1.0 n 10. They explicitly thresholds ranges WR ∈ [.30,.70] etc and PF ∈ [.8,1.5] RR [.8,2]. Using min_PF 1.0 min_RR 1.0 n 10 is within ranges. Global thresholds PF >1 WR>",
+    "reasoning": "結構性反轉策略屬中低勝率、靠 RR 盈利型；15 筆樣本已足夠，故只放寬 WR 至 0.30，維持 PF ≥ 0.80、RR ≥ 1.00 以避免三項全放寬。</think>",
+    "response_raw": "<think>REASONING: 結構性反轉策略屬中低勝率、靠 RR 盈利型；15 筆樣本已足夠，故只放寬 WR 至 0.30，維持 PF ≥ 0.80、RR ≥ 1.00 以避免三項全放寬。</think>\n\nREASONING: 結構性反轉策略屬中低勝率型，15 筆樣本已足夠，故只放寬 WR 至 0.30，維持 PF ≥ 0.80、RR ≥ 1.00 以避免三項全放寬。\n{\n  \"min_PF\": 0.8,\n  \"min_WR\": 0.3,\n  \"min_RR\": 1.0,\n  \"min_trades\": 10,\n  \"action\": \"relax\"\n}",
     "overrides": {
-      "min_PF": 1.0,
-      "min_WR": 0.45,
+      "min_PF": 0.8,
+      "min_WR": 0.3,
       "min_RR": 1.0,
       "min_trades": 10
     },
-    "relaxed_count": 1,
+    "relaxed_count": 2,
     "tightened_count": 0
   },
   "TTrades-L12": {
