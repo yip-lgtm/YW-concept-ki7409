@@ -2,25 +2,21 @@
   "_meta": {
     "_comment": "Per-agent settlement threshold overrides — managed by settlement_llm_intervene.py. Applied by daily_settlement.py BEFORE computing promote_ok / demote_ok. Currently empty: no agent has been stuck ≥3 consecutive days in the neutral zone yet (needs 3 days of history).",
     "created": "2026-10-07T13:00:00+00:00",
-    "runs": 52,
-    "last_run": "2026-12-02T00:46:43.230488+00:00",
+    "runs": 53,
+    "last_run": "2026-12-02T13:35:51.533537+00:00",
     "last_applied": 1,
     "last_log": [
       {
-        "agent": "CRT",
-        "action": "error"
-      },
-      {
         "agent": "B1-3in1",
-        "action": "error"
+        "action": "hold"
       },
       {
         "agent": "TTrades-L13",
-        "action": "error"
+        "action": "relax"
       },
       {
-        "agent": "OCS-BTC-5m",
-        "action": "relax"
+        "agent": "CRT",
+        "action": "error"
       }
     ]
   },
@@ -85,19 +81,11 @@
     "tightened_count": 0
   },
   "B1-3in1": {
-    "last_revised": "2026-11-24T02:45:19.886965+00:00",
+    "last_revised": "2026-12-02T13:35:51.533537+00:00",
     "stuck_days_at_revision": 3,
-    "action": "relax",
-    "reasoning": "該策略屬多資產分散型，PF 1.199 已達標而 WR 49.0% 接近 50% 合理門檻，故只適度放寬 WR，並保留 RR 與樣本量要求。",
-    "response_raw": "<think>REASONING: 該策略屬多資產分散型，PF 1.199 已達標而 WR 49.0% 接近 50% 合理門檻，故只適度放寬 WR，並保留 RR 與樣本量要求。\n\n{\n  \"min_PF\": 1.0,\n  \"min_WR\": 0.48,\n  \"min_RR\": 1.0,\n  \"min_trades\": 10,\n  \"action\": \"relax\"\n} expect moderate both.\" Likely recommended thresholds PF >1.0, WR >0.5, RR >1.0, min trades 10. Actual metrics: PF 1.199 pass; WR 49% fail; RR 1.247 pass; n 51 pass. Only WR fails. To promote, relax only WR to <=.49. Could set .48. Why perhaps adjust PF down? No, not needed. Could tighten WR? That would make even less promotion; no. We should explain actual performance adequate, only WR narrowly misses and moderate strategy doesn't require 50%. Set min_WR .47 or .48. Need ensure no bizarre changes. \"最多只可以放寬 2 個指標\" we use one. Could also perhaps n min from 10 to 10 unchanged. The task says suggest per-agent o",
-    "overrides": {
-      "min_PF": 1.0,
-      "min_WR": 0.48,
-      "min_RR": 1.0,
-      "min_trades": 10
-    },
-    "relaxed_count": 1,
-    "tightened_count": 0
+    "action": "hold",
+    "reasoning": "樣本數 n=10 已達最低要求，但 PF 0.429、WR 30% 與 RR 1.000 的組合仍明顯反映表現偏弱；考慮 multi-asset strategy 對中度 WR 的耐受，維持原門檻而不放寬任何指標較合理。",
+    "response_raw": "<think>REASONING: 樣本數 n=10 已達最低要求，但 PF 0.429、WR 30% 與 RR 1.000 的組合仍明顯反映表現偏弱；考慮 multi-asset strategy 對中度 WR 的耐受，維持原門檻而不放寬任何指標較合理。\n{\n  \"min_PF\": 1.0,\n  \"min_WR\": 0.5,\n  \"min_RR\": 1.0,\n  \"min_trades\": 10,\n  \"action\": \"hold\"\n}</think>\n\nREASONING: 樣本數已達最低要求，但 PF 0.429 與 RR 1.000 顯示策略表現仍弱，雖然 multi-asset strategy 可接受較低 WR，現階段應維持門檻而不放寬。\n\n{\n  \"min_PF\": 1.0,\n  \"min_WR\": 0.5,\n  \"min_RR\": 1.0,\n  \"min_trades\": 10,\n  \"action\": \"hold\"\n}"
   },
   "CRT": {
     "last_revised": "2026-11-25T00:22:05.862823+00:00",
@@ -145,11 +133,19 @@
     "tightened_count": 0
   },
   "TTrades-L13": {
-    "last_revised": "2026-11-25T00:22:05.862823+00:00",
+    "last_revised": "2026-12-02T13:35:51.533537+00:00",
     "stuck_days_at_revision": 3,
-    "action": "hold",
-    "reasoning": "sentence\" then JSON, which isn't valid JSON if literal label outside. \"JSON only, 唔好其他文字\" likely expects perhaps response with REASONING then JSON? Contradiction. They specifically demand exact format",
-    "response_raw": "<think>We need answer exactly JSON only? User says EXACT format but shows \"REASONING: sentence\" then JSON, which isn't valid JSON if literal label outside. \"JSON only, 唔好其他文字\" likely expects perhaps response with REASONING then JSON? Contradiction. They specifically demand exact format including REASONING. Need follow likely output:\nREASONING: ...\n{\n...\n}\nBut says JSON only. Could include reasoning? Exact format perhaps standard benchmark expects reasoning label + JSON. They prohibit think. Need decide thresholds. Metrics PF 2.543 but allowed threshold max 1.5, WR .611, RR 1.618, n18. Unknown strategy character. Global thresholds mentioned PF &gt;1, WR &gt;.5, RR &gt;1, n&gt;=10. All actual metrics satisfy global! Yet stuck neutral means perhaps strict comparisons? They say promotion thres"
+    "action": "relax",
+    "reasoning": "... { ... }\" Contradiction JSON only vs exact includes reasoning. Need follow format likely reasoning sentence then JSON, no markdown. Need determine thresholds.",
+    "response_raw": "<think>We need answer exact JSON only, but asks REASONING line then JSON? \"用 EXACT format 回覆 (JSON only, 唔好其他文字): REASONING: ... { ... }\" Contradiction JSON only vs exact includes reasoning. Need follow format likely reasoning sentence then JSON, no markdown. Need determine thresholds.\n\nActual: n 8 below min 10, other metrics strongly exceed global. Unknown character. Need per-agent override, at most relax 2 indicators. We should likely lower min_trades from 10 to 8? But min_trades range says minimum only to 5. Is min_trades counted as indicator? They say max only relax 2 metrics (not 3 all). Here only blocking is n. We can retain PF >1, WR >50%, RR >1, and lower min_trades to 8 (not perhaps 5). That relaxes one. Could set PF 1, WR 0.5, RR 1, n 8. Metrics n=8 passes. Strategy character unk",
+    "overrides": {
+      "min_PF": 1.0,
+      "min_WR": 0.5,
+      "min_RR": 1.0,
+      "min_trades": 8
+    },
+    "relaxed_count": 1,
+    "tightened_count": 0
   },
   "TTrades-L14": {
     "last_revised": "2026-11-14T20:26:35.537739+00:00",
