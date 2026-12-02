@@ -1,7 +1,7 @@
 # Daily Settlement — 2026-12-02 (HKT)
 
 **Account:** PAAPEX…091  
-**Generated:** 2026-12-02 20:52:12 HKT  
+**Generated:** 2026-12-02 23:02:08 HKT  
 **DD state file:** `automation/state/ops_dd_hold.json`  
 
 ## Equity / DD
@@ -27,7 +27,7 @@
 ## LLM
 - status: **`ok`**
 - invoked: `True`
-- detail: automation/reports/strategy_ranking/iterations/iteration_scientist_20261202_205154.json
+- detail: automation/reports/strategy_ranking/iterations/iteration_scientist_20261202_230139.json
 
 ## Ops briefing bullets
 - Settlement 2026-12-02 HKT · PAAPEX…091 · day P/L $+200.00 (src=paper_allowlisted_pnl_fallback) · DD +200.00 vs limit -100.0
@@ -35,7 +35,7 @@
 - Allowlist fills: n=3 pnl=$+200.00; signals allow n=30 gated=23
 - By strategy — crt: n=2 pnl=$+300.0; stair: n=1 pnl=$-100.0
 - Policy: QTY=1 Bracket only (NOT Group QTY20); never use Order Ticket Limit as sim last.
-- LLM Scientist ran OK; report=automation/reports/strategy_ranking/iterations/iteration_scientist_20261202_205154.json
+- LLM Scientist ran OK; report=automation/reports/strategy_ranking/iterations/iteration_scientist_20261202_230139.json
 - Never re-handoff stale/gated/null-position signals; stay quiet if nothing changed.
 
 ## Ops lessons (folded)
