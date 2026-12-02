@@ -1,13 +1,50 @@
 {
-  "ts": "2026-12-02T02:57:24.957478-05:00",
+  "ts": "2026-12-02T05:10:59.938658-05:00",
   "ticker": "MGC=F",
-  "actionable": false,
-  "reason": "no H4 C3 closure (Fractal quiet)",
+  "strategy": "TTrades-Fractal",
+  "swing_type": "C3",
+  "side": "bullish",
+  "swing": {
+    "type": "c3_closure",
+    "side": "bullish",
+    "c2_low": 3594.699951171875,
+    "c2_eq": 3611.2999267578125,
+    "c4_close": 3649.89990234375,
+    "swing_level": 3594.699951171875,
+    "direction": "long"
+  },
+  "cisd": {
+    "confirmed": true,
+    "opposing_open": 3617.10009765625,
+    "series_length": 1,
+    "last_close": 3649.89990234375,
+    "reason": "cisd_long"
+  },
+  "eq_respected": true,
+  "d1_trend": {
+    "aligned": false,
+    "trend": "downtrend",
+    "d1_close": 3649.89990234375,
+    "d1_ema50": 3945.6125383505387,
+    "d1_ema20": 3759.3134716721556,
+    "reason": "D1 downtrend (counter-trend)"
+  },
   "weekly_profile": {
     "profile": "midweek_reversal",
     "valid_for_signal": true,
     "notes": ""
   },
+  "daily_profile": {
+    "london_expanded": false,
+    "london_range": 24.39990234375,
+    "skip_ny": false
+  },
   "account_size": 247000,
-  "risk_amount": 617.5
+  "risk_pct": 0.0025,
+  "risk_amount": 617.5,
+  "actionable": false,
+  "reason": "D1 counter-trend (downtrend)",
+  "paper_mode": true,
+  "trade_mode": "paper",
+  "paper_reason": "no paper trade history (default paper)"
 }

@@ -1,12 +1,14 @@
 {
-  "ts": "2026-12-02T15:57:23.867009+08:00",
+  "ts": "2026-12-02T18:10:58.762571+08:00",
   "ticker": "MNQ=F",
-  "h4_bars": 148,
-  "m15_bars": 418,
+  "h4_bars": 149,
+  "m15_bars": 427,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "no C2 closure (sweep+reclaim) on C2",
+      "stage": "no POI",
+      "detail": "C2 [27236, 27380] misses nearest swing 26922 by 315",
+      "direction": "long",
       "strategy": "TTrades-L12",
       "has_levels": false
     },
@@ -18,10 +20,7 @@
     },
     "TTrades-L14": {
       "fired": false,
-      "stage": "CISD not confirmed",
-      "detail": "no break",
-      "direction": "short",
-      "closure": "c2_closure",
+      "stage": "swept but did not close back inside C1 \u2014 continuation, not a closure",
       "strategy": "TTrades-L14",
       "has_levels": false
     }
