@@ -1,47 +1,29 @@
 {
-  "ts": "2026-12-03T17:26:18.714954+08:00",
+  "ts": "2026-12-03T20:36:01.021616+08:00",
   "ticker": "MNQ=F",
-  "h4_bars": 149,
-  "m15_bars": 424,
+  "h4_bars": 150,
+  "m15_bars": 436,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "CISD not confirmed",
-      "detail": "no break",
-      "direction": "short",
-      "poi": {
-        "found": true,
-        "basis": "structural pivots",
-        "prior_extreme": 27838.0,
-        "swing_levels": [
-          27318.25,
-          27424.25,
-          27553.75,
-          27613.5,
-          27838.0
-        ],
-        "pivot_count": 19,
-        "fvg_count": 18
-      },
-      "cisd": {
-        "confirmed": false,
-        "opposing_open": 25885.75,
-        "series_length": 1,
-        "last_close": 27425.0,
-        "reason": "no break"
-      },
+      "stage": "no C2 closure (sweep+reclaim) on C2",
       "strategy": "TTrades-L12",
       "has_levels": false
     },
     "TTrades-L13": {
       "fired": false,
-      "stage": "C2 not an expansion candle (wick too large)",
+      "stage": "CISD not confirmed",
+      "detail": "no break",
+      "direction": "short",
       "strategy": "TTrades-L13",
       "has_levels": false
     },
     "TTrades-L14": {
       "fired": false,
-      "stage": "swept but did not close back inside C1 \u2014 continuation, not a closure",
+      "stage": "CISD not confirmed",
+      "detail": "no break",
+      "direction": "short",
+      "closure": "c2_closure",
       "strategy": "TTrades-L14",
       "has_levels": false
     }
