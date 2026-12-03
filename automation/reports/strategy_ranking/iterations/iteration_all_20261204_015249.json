@@ -1,0 +1,340 @@
+{
+  "date": "2026-12-04",
+  "hkt_timestamp": "20261204_015249",
+  "n_strategies": 9,
+  "results": [
+    {
+      "grade": "C",
+      "confidence": 76,
+      "reason": "\u6a23\u672c\u8db3\u5920\u4f46PF\u8fd11\u4e14R\u70ba\u8ca0\uff0c\u5b9c\u6e1b\u5009\u964d\u983b",
+      "weight": 0.6,
+      "timeframe": "15min",
+      "r_multiples": [
+        1.0,
+        1.5,
+        2.0,
+        3.0,
+        5.0
+      ],
+      "indicators": [
+        "step_pattern"
+      ],
+      "rationale": "\u6574\u9ad4\u671f\u671b\u503c\u5fae\u8ca0\uff0c\u6539\u752815\u5206\u9418\u6e1b\u5c11\u96dc\u8a0a\u4e26\u964d\u4f4e\u5009\u4f4d",
+      "agent": "yw-stair-pattern",
+      "strategy_id": "stair-pattern",
+      "ticker": "MNQ=F",
+      "live_n": 458,
+      "live_pf": 0.98,
+      "live_wr": 35.8,
+      "live_R": -5.45,
+      "current_weight": 0.9,
+      "current_timeframe": "5min",
+      "response_raw": "GRADE: C | CONFIDENCE: 76 | REASON: \u6a23\u672c\u8db3\u5920\u4f46PF\u8fd11\u4e14R\u70ba\u8ca0\uff0c\u5b9c\u6e1b\u5009\u964d\u983b\n\nsuggested_params = {\n  \"weight\": 0.6,\n  \"timeframe\": \"15min\",\n  \"indicators\": [\"step_pattern\"],\n  \"r_multiples\": [1, 1.5, 2, 3, 5],\n  \"rationale\": \"\u6574\u9ad4\u671f\u671b\u503c\u5fae\u8ca0\uff0c\u6539\u752815\u5206\u9418\u6e1b\u5c11\u96dc\u8a0a\u4e26\u964d\u4f4e\u5009\u4f4d\"\n}"
+    },
+    {
+      "grade": "D",
+      "confidence": 78,
+      "reason": "PF 0.80\u3001WR 31%\u3001R -38.5\uff0cMES/BTC \u62d6\u7d2f\u660e\u986f\uff0c5min \u566a\u97f3\u904e\u5927\u9700\u964d\u5009",
+      "weight": 0.2,
+      "timeframe": "15min",
+      "r_multiples": [
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0
+      ],
+      "indicators": [
+        "candle_pattern",
+        "ema20",
+        "ema50",
+        "adx",
+        "rsi",
+        "volume",
+        "atr"
+      ],
+      "rationale": "MES/BTC \u8667\u640d\u6700\u91cd\uff0c5min \u5047\u8a0a\u865f\u591a\uff1b\u6539 15min \u52a0\u8da8\u52e2\u52d5\u80fd\u6307\u6a19\uff0c\u6e1b\u5009\u81f30.2\uff0c\u5148\u5c0f\u8cfa\u5feb\u8dd1",
+      "agent": "yw-two-yang",
+      "strategy_id": "two-yang",
+      "ticker": "MNQ=F",
+      "live_n": 307,
+      "live_pf": 0.8,
+      "live_wr": 30.9,
+      "live_R": -38.53,
+      "current_weight": 0.5,
+      "current_timeframe": "5min",
+      "response_raw": "GRADE: D | CONFIDENCE: 78 | REASON: PF 0.80\u3001WR 31%\u3001R -38.5\uff0cMES/BTC \u62d6\u7d2f\u660e\u986f\uff0c5min \u566a\u97f3\u904e\u5927\u9700\u964d\u5009\n\nsuggested_params = {\n  \"weight\": 0.2,\n  \"timeframe\": \"15min\",\n  \"indicators\": [\"candle_pattern\", \"ema20\", \"ema50\", \"adx\", \"rsi\", \"volume\", \"atr\"],\n  \"r_multiples\": [1, 1.5, 2, 2.5, 3],\n  \"rationale\": \"MES/BTC \u8667\u640d\u6700\u91cd\uff0c5min \u5047\u8a0a\u865f\u591a\uff1b\u6539 15min \u52a0\u8da8\u52e2\u52d5\u80fd\u6307\u6a19\uff0c\u6e1b\u5009\u81f30.2\uff0c\u5148\u5c0f\u8cfa\u5feb\u8dd1\"\n}"
+    },
+    {
+      "grade": "B",
+      "confidence": 72,
+      "reason": "194\u6a23\u672c\u4ecd\u6b63\u671f\u671b\uff0c\u4f46PF\u504f\u4f4e\u4e14MGC\u660e\u986f\u62d6\u7d2f",
+      "weight": 0.8,
+      "timeframe": "5min/15min",
+      "r_multiples": [
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5
+      ],
+      "indicators": [
+        "cycle",
+        "5_subdetectors"
+      ],
+      "rationale": "\u6b63\u671f\u671b\u4f46\u908a\u969b\u8584\uff1b\u96d9\u6642\u6bb5\u6e1b\u566a\u3001\u5206\u6bb5\u6b62\u76c8\u63d0\u5347PF\uff0cMGC\u9700\u53e6\u8a2d\u904e\u6ffe",
+      "agent": "yw-kell-cycle",
+      "strategy_id": "kell-cycle",
+      "ticker": "MNQ=F",
+      "live_n": 194,
+      "live_pf": 1.08,
+      "live_wr": 40.2,
+      "live_R": 9.59,
+      "current_weight": 0.9,
+      "current_timeframe": "5min",
+      "response_raw": "GRADE: B | CONFIDENCE: 72 | REASON: 194\u6a23\u672c\u4ecd\u6b63\u671f\u671b\uff0c\u4f46PF\u504f\u4f4e\u4e14MGC\u660e\u986f\u62d6\u7d2f\n\nsuggested_params = {\n  \"weight\": 0.8,\n  \"timeframe\": \"5min/15min\",\n  \"indicators\": [\"cycle\", \"5_subdetectors\"],\n  \"r_multiples\": [1.5, 2.0, 2.5, 3.0, 3.5],\n  \"rationale\": \"\u6b63\u671f\u671b\u4f46\u908a\u969b\u8584\uff1b\u96d9\u6642\u6bb5\u6e1b\u566a\u3001\u5206\u6bb5\u6b62\u76c8\u63d0\u5347PF\uff0cMGC\u9700\u53e6\u8a2d\u904e\u6ffe\"\n}"
+    },
+    {
+      "grade": "B",
+      "confidence": 78,
+      "reason": "\u7e3dR\u70ba\u6b63\u4e14PF>1\uff0c\u4f46\u76c8\u5229\u904e\u5ea6\u4f9d\u8cf4MNQ\uff0c\u7a69\u5065\u6027\u4e0d\u8db3",
+      "weight": 0.8,
+      "timeframe": "5min/15min",
+      "r_multiples": [
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0
+      ],
+      "indicators": [
+        "trend",
+        "push_count"
+      ],
+      "rationale": "\u7dad\u6301\u6b63\u671f\u671bsetup\u4e26\u964d\u6b0a\u91cd\uff0c\u6e1b\u4f4e\u4f4ePF\u53ca\u55ae\u4e00\u54c1\u7a2e\u96c6\u4e2d\u98a8\u96aa",
+      "agent": "yw-3-pushes",
+      "strategy_id": "3-pushes",
+      "ticker": "MNQ=F",
+      "live_n": 425,
+      "live_pf": 1.14,
+      "live_wr": 41.9,
+      "live_R": 34.82,
+      "current_weight": 1.0,
+      "current_timeframe": "5min/15min",
+      "response_raw": "GRADE: B | CONFIDENCE: 78 | REASON: \u7e3dR\u70ba\u6b63\u4e14PF>1\uff0c\u4f46\u76c8\u5229\u904e\u5ea6\u4f9d\u8cf4MNQ\uff0c\u7a69\u5065\u6027\u4e0d\u8db3\n\nsuggested_params = {\n  \"weight\": 0.8,\n  \"timeframe\": \"5min/15min\",\n  \"indicators\": [\"trend\", \"push_count\"],\n  \"r_multiples\": [1.0, 1.5, 2.0, 2.5, 3.0],\n  \"rationale\": \"\u7dad\u6301\u6b63\u671f\u671bsetup\u4e26\u964d\u6b0a\u91cd\uff0c\u6e1b\u4f4e\u4f4ePF\u53ca\u55ae\u4e00\u54c1\u7a2e\u96c6\u4e2d\u98a8\u96aa\"\n}"
+    },
+    {
+      "grade": "D",
+      "confidence": 91,
+      "reason": "\u6a23\u672c\u5145\u8db3\u4f46PF\u50c50.89\u3001\u7e3dR\u70ba\u8ca0\uff0c\u5148\u964d\u66dd\u96aa\u4e26\u52a0\u8da8\u52e2\u904e\u6ffe",
+      "weight": 0.6,
+      "timeframe": "5min/15min",
+      "r_multiples": [
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        4.0
+      ],
+      "indicators": [
+        "ema20",
+        "sma50",
+        "pullback",
+        "atr"
+      ],
+      "rationale": "15\u5206\u9418\u78ba\u8a8d\u6e1b\u5c11\u5047\u7a81\u7834\uff0cATR\u6ffe\u6ce2\u52d5\uff0c\u5206\u6bb5\u6b62\u76c8\u6539\u5584\u4f4e\u52dd\u7387\u56de\u5831",
+      "agent": "yw-50-20-pullback",
+      "strategy_id": "50-20-pullback",
+      "ticker": "MNQ=F",
+      "live_n": 1015,
+      "live_pf": 0.89,
+      "live_wr": 36.0,
+      "live_R": -68.17,
+      "current_weight": 1.0,
+      "current_timeframe": "5min",
+      "response_raw": "GRADE: D | CONFIDENCE: 91 | REASON: \u6a23\u672c\u5145\u8db3\u4f46PF\u50c50.89\u3001\u7e3dR\u70ba\u8ca0\uff0c\u5148\u964d\u66dd\u96aa\u4e26\u52a0\u8da8\u52e2\u904e\u6ffe\n\nsuggested_params = {\n  \"weight\": 0.6,\n  \"timeframe\": \"5min/15min\",\n  \"indicators\": [\"ema20\", \"sma50\", \"pullback\", \"atr\"],\n  \"r_multiples\": [1.5, 2, 2.5, 3, 4],\n  \"rationale\": \"15\u5206\u9418\u78ba\u8a8d\u6e1b\u5c11\u5047\u7a81\u7834\uff0cATR\u6ffe\u6ce2\u52d5\uff0c\u5206\u6bb5\u6b62\u76c8\u6539\u5584\u4f4e\u52dd\u7387\u56de\u5831\"\n}"
+    },
+    {
+      "grade": "D",
+      "confidence": 88,
+      "reason": "\u96f6\u4ea4\u6613\u4e14\u7121\u56de\u6e2c\u6a23\u672c\uff0c\u7b56\u7565\u6709\u6548\u6027\u672a\u7372\u9a57\u8b49",
+      "weight": 0.3,
+      "timeframe": "5min/15min",
+      "r_multiples": [
+        1.0,
+        1.5,
+        2.0,
+        3.0,
+        5.0
+      ],
+      "indicators": [
+        "8_features",
+        "knn_k5"
+      ],
+      "rationale": "KNN\u964d\u4f4e\u81f3K5\u63d0\u9ad8\u9069\u61c9\u6027\uff0c\u6df7\u5408\u9031\u671f\u6539\u5584\u89f8\u767c\uff1b\u964d\u5009\u63a7\u5236\u96f6\u6a23\u672c\u98a8\u96aa",
+      "agent": "ocs-btc-5m",
+      "strategy_id": "ocs-btc",
+      "ticker": "BTC-USD",
+      "live_n": 0,
+      "live_pf": 1.0,
+      "live_wr": 50,
+      "live_R": 0,
+      "current_weight": 1.0,
+      "current_timeframe": "5min",
+      "response_raw": "GRADE: D | CONFIDENCE: 88 | REASON: \u96f6\u4ea4\u6613\u4e14\u7121\u56de\u6e2c\u6a23\u672c\uff0c\u7b56\u7565\u6709\u6548\u6027\u672a\u7372\u9a57\u8b49\n\nsuggested_params = {\n  \"weight\": 0.3,\n  \"timeframe\": \"5min/15min\",\n  \"indicators\": [\"8_features\", \"knn_k5\"],\n  \"r_multiples\": [1.0, 1.5, 2.0, 3.0, 5.0],\n  \"rationale\": \"KNN\u964d\u4f4e\u81f3K5\u63d0\u9ad8\u9069\u61c9\u6027\uff0c\u6df7\u5408\u9031\u671f\u6539\u5584\u89f8\u767c\uff1b\u964d\u5009\u63a7\u5236\u96f6\u6a23\u672c\u98a8\u96aa\"\n}"
+    },
+    {
+      "grade": "D",
+      "confidence": 74,
+      "reason": "BTC \u4f54\u4e00\u534a\u4ea4\u6613\u537b\u8755 R5.15,PF 0.86 \u4f4e\u65bc 1,\u9700\u964d\u6b0a\u91cd\u53ca\u62c9\u95ca R:R",
+      "weight": 0.6,
+      "timeframe": "15min/1h",
+      "r_multiples": [
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0
+      ],
+      "indicators": [
+        "bbi",
+        "kdj",
+        "volume"
+      ],
+      "rationale": "\u52dd\u7387\u50c5 35% \u9760\u5c0f\u8cfa\u5927\u8755,\u6545\u63d0\u9ad8\u76ee\u6a19\u81f3 2R \u8d77,\u4e26\u964d\u6b0a\u91cd\u3001\u53ea\u505a 15min/1h \u6e1b\u5c11\u96dc\u8a0a;BTC \u6bb5\u66ab\u505c\u6216\u6e1b\u534a\u5009\u4f4d,MGC/MNQ \u8a0a\u865f\u4fdd\u7559",
+      "agent": "yw-b1",
+      "strategy_id": "b1",
+      "ticker": "MNQ=F",
+      "live_n": 26,
+      "live_pf": 0.86,
+      "live_wr": 34.6,
+      "live_R": -2.44,
+      "current_weight": 1.0,
+      "current_timeframe": "5min/15min/1h",
+      "response_raw": "GRADE: D | CONFIDENCE: 74 | REASON: BTC \u4f54\u4e00\u534a\u4ea4\u6613\u537b\u8755 R5.15,PF 0.86 \u4f4e\u65bc 1,\u9700\u964d\u6b0a\u91cd\u53ca\u62c9\u95ca R:R\n\nsuggested_params = {\n  \"weight\": 0.6,\n  \"timeframe\": \"15min/1h\",\n  \"indicators\": [\"bbi\", \"kdj\", \"volume\"],\n  \"r_multiples\": [2.0, 3.0, 4.0, 5.0, 6.0],\n  \"rationale\": \"\u52dd\u7387\u50c5 35% \u9760\u5c0f\u8cfa\u5927\u8755,\u6545\u63d0\u9ad8\u76ee\u6a19\u81f3 2R \u8d77,\u4e26\u964d\u6b0a\u91cd\u3001\u53ea\u505a 15min/1h \u6e1b\u5c11\u96dc\u8a0a;BTC \u6bb5\u66ab\u505c\u6216\u6e1b\u534a\u5009\u4f4d,MGC/MNQ \u8a0a\u865f\u4fdd\u7559\"\n}"
+    },
+    {
+      "grade": "C",
+      "confidence": 35,
+      "reason": "\u50c51\u55ae\u6a23\u672c\u4e14\u5168\u6557\uff0c\u52dd\u73870%\u6578\u64da\u4e0d\u8db3\uff0c\u5148\u964d\u6b0a\u91cd\u89c0\u5bdf",
+      "weight": 0.7,
+      "timeframe": "15min",
+      "r_multiples": [
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5
+      ],
+      "indicators": [
+        "box_break",
+        "engulfing",
+        "msb",
+        "hh_hl"
+      ],
+      "rationale": "\u6a23\u672c\u592a\u5c11\u4e0d\u5b9c\u5927\u6539\uff0cGC=F \u6ce2\u52d5\u5927\u6539\u752815min\u6e1b\u566a\uff0c\u79fb\u9664pin_bar\u907f\u514d\u8207engulfing\u8a0a\u865f\u91cd\u758a\uff0c\u6b0a\u91cd\u5148\u964d\u81f30.7",
+      "agent": "yw-argon-gold",
+      "strategy_id": "argon-gold",
+      "ticker": "MGC=F",
+      "live_n": 1,
+      "live_pf": 0.0,
+      "live_wr": 0.0,
+      "live_R": -1.0,
+      "current_weight": 1.0,
+      "current_timeframe": "5min/15min/1h",
+      "response_raw": "GRADE: C | CONFIDENCE: 35 | REASON: \u50c51\u55ae\u6a23\u672c\u4e14\u5168\u6557\uff0c\u52dd\u73870%\u6578\u64da\u4e0d\u8db3\uff0c\u5148\u964d\u6b0a\u91cd\u89c0\u5bdf\n\nsuggested_params = {\n  \"weight\": 0.7,\n  \"timeframe\": \"15min\",\n  \"indicators\": [\"box_break\", \"engulfing\", \"msb\", \"hh_hl\"],\n  \"r_multiples\": [1.5, 2.0, 2.5, 3.0, 3.5],\n  \"rationale\": \u6a23\u672c\u592a\u5c11\u4e0d\u5b9c\u5927\u6539\uff0cGC=F \u6ce2\u52d5\u5927\u6539\u752815min\u6e1b\u566a\uff0c\u79fb\u9664pin_bar\u907f\u514d\u8207engulfing\u8a0a\u865f\u91cd\u758a\uff0c\u6b0a\u91cd\u5148\u964d\u81f30.7\"\n}"
+    },
+    {
+      "grade": "B",
+      "confidence": 88,
+      "reason": "PF 1.56\u4e14R\u70ba\u6b63\uff0c\u4f46\u56de\u5831\u9ad8\u5ea6\u96c6\u4e2dBTC\uff0c\u5176\u4ed6\u5e02\u5834\u62d6\u7d2f\u3002",
+      "weight": 0.6,
+      "timeframe": "15min",
+      "r_multiples": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "indicators": [
+        "rsi",
+        "divergence",
+        "ema50",
+        "ema200",
+        "volume"
+      ],
+      "rationale": "\u4fdd\u7559RSI\u80cc\u96e2\uff0c\u52a0\u5165EMA200\u8da8\u52e2\u904e\u6ffe\u4e26\u5206\u6bb5\u6b62\u76c8\uff0c\u964d\u4f4e\u9006\u52e2\u53ca\u5047\u7a81\u7834\u8667\u640d\u3002",
+      "agent": "yw-rsi-div",
+      "strategy_id": "rsi-div",
+      "ticker": "MNQ=F",
+      "live_n": 186,
+      "live_pf": 1.56,
+      "live_wr": 49.5,
+      "live_R": 52.77,
+      "current_weight": 0.7,
+      "current_timeframe": "15min",
+      "response_raw": "GRADE: B | CONFIDENCE: 88 | REASON: PF 1.56\u4e14R\u70ba\u6b63\uff0c\u4f46\u56de\u5831\u9ad8\u5ea6\u96c6\u4e2dBTC\uff0c\u5176\u4ed6\u5e02\u5834\u62d6\u7d2f\u3002\n\nsuggested_params = {\n  \"weight\": 0.6,\n  \"timeframe\": \"15min\",\n  \"indicators\": [\"rsi\", \"divergence\", \"ema50\", \"ema200\", \"volume\"],\n  \"r_multiples\": [1, 2, 3, 4, 5],\n  \"rationale\": \"\u4fdd\u7559RSI\u80cc\u96e2\uff0c\u52a0\u5165EMA200\u8da8\u52e2\u904e\u6ffe\u4e26\u5206\u6bb5\u6b62\u76c8\uff0c\u964d\u4f4e\u9006\u52e2\u53ca\u5047\u7a81\u7834\u8667\u640d\u3002\"\n}"
+    },
+    {
+      "grade": "D",
+      "confidence": 95,
+      "reason": "\u52dd\u738733%\u3001PF\u4f4e\u65bc1\uff0cBTC\u4f5496%\u4e14\u70ba\u4e3b\u8981\u8667\u640d\u6e90",
+      "weight": 0.5,
+      "timeframe": "5min/15min",
+      "r_multiples": [
+        1.0,
+        1.5,
+        2.0,
+        3.0,
+        5.0
+      ],
+      "indicators": [
+        "pivot",
+        "momentum",
+        "support",
+        "trend"
+      ],
+      "rationale": "\u5ef6\u9577\u9031\u671f\u964d\u4f4e\u96dc\u8a0a\uff0c\u964d\u6b0a\u91cd\u63a7\u5236\u8667\u640d\uff0c\u52a0\u5165\u8da8\u52e2\u904e\u6ffe",
+      "agent": "yw-h-pattern",
+      "strategy_id": "h-pattern",
+      "ticker": "MNQ=F",
+      "live_n": 184,
+      "live_pf": 0.78,
+      "live_wr": 32.6,
+      "live_R": -25.86,
+      "current_weight": 1.2,
+      "current_timeframe": "3min/5min",
+      "response_raw": "GRADE: D | CONFIDENCE: 95 | REASON: \u52dd\u738733%\u3001PF\u4f4e\u65bc1\uff0cBTC\u4f5496%\u4e14\u70ba\u4e3b\u8981\u8667\u640d\u6e90\n\nsuggested_params = {\n  \"weight\": 0.5,\n  \"timeframe\": \"5min/15min\",\n  \"indicators\": [\"pivot\", \"momentum\", \"support\", \"trend\"],\n  \"r_multiples\": [1, 1.5, 2, 3, 5],\n  \"rationale\": \"\u5ef6\u9577\u9031\u671f\u964d\u4f4e\u96dc\u8a0a\uff0c\u964d\u6b0a\u91cd\u63a7\u5236\u8667\u640d\uff0c\u52a0\u5165\u8da8\u52e2\u904e\u6ffe\"\n}"
+    },
+    {
+      "grade": "B",
+      "confidence": 82,
+      "reason": "\u6574\u9ad4\u76c8\u5229\u4e14\u6a23\u672c\u8db3\uff0c\u4f46PF\u504f\u4f4e\u3001M2K\u62d6\u7d2f\uff0c\u9700\u964d\u98a8\u96aa",
+      "weight": 0.9,
+      "timeframe": "5min+4H",
+      "r_multiples": [
+        1.0,
+        1.5,
+        2.0,
+        3.0,
+        5.0
+      ],
+      "indicators": [
+        "candle_range",
+        "htf_confirm"
+      ],
+      "rationale": "\u4e3b\u7522\u54c1\u8868\u73fe\u76c8\u5229\uff1b\u964d\u6b0a\u91cd\u53ca\u5206\u6279\u6b62\u76c8\uff0c\u6e1b\u5c11\u4f4ePF\u8207M2K\u8667\u640d\u62d6\u7d2f",
+      "agent": "yw-crt",
+      "strategy_id": "crt",
+      "ticker": "MNQ=F",
+      "live_n": 1200,
+      "live_pf": 1.11,
+      "live_wr": 39.1,
+      "live_R": 81.34,
+      "current_weight": 1.1,
+      "current_timeframe": "5min+4H",
+      "response_raw": "GRADE: B | CONFIDENCE: 82 | REASON: \u6574\u9ad4\u76c8\u5229\u4e14\u6a23\u672c\u8db3\uff0c\u4f46PF\u504f\u4f4e\u3001M2K\u62d6\u7d2f\uff0c\u9700\u964d\u98a8\u96aa\n\nsuggested_params = {\n  \"weight\": 0.9,\n  \"timeframe\": \"5min+4H\",\n  \"indicators\": [\"candle_range\", \"htf_confirm\"],\n  \"r_multiples\": [1, 1.5, 2, 3, 5],\n  \"rationale\": \"\u4e3b\u7522\u54c1\u8868\u73fe\u76c8\u5229\uff1b\u964d\u6b0a\u91cd\u53ca\u5206\u6279\u6b62\u76c8\uff0c\u6e1b\u5c11\u4f4ePF\u8207M2K\u8667\u640d\u62d6\u7d2f\"\n}"
+    }
+  ]
+}
