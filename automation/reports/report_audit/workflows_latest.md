@@ -2,7 +2,7 @@
 
 Whether every step of the pipeline could still happen.
 
-**0 red** - 2 amber - 79 ok
+**0 red** - 2 amber - 84 ok
 
 red = the recomputed value disagrees with the reported value.
 amber = a number with no data file to check it against.
@@ -32,6 +32,10 @@ amber = a number with no data file to check it against.
 - ocs-btc-5m.yml -> scripts/ocs_position_tracker.py: script compiles
 - ocs-btc-5m.yml -> scripts/ocs_daily_report.py: script compiles
 - per-agent-iteration.yml -> scripts/llm_iterate_all.py: script compiles
+- report-audit.yml -> scripts/test_report_audit.py: script compiles
+- report-audit.yml -> scripts/audit_report_metrics.py: script compiles
+- report-audit.yml -> scripts/audit_workflow_steps.py: script compiles
+- report-audit.yml -> scripts/audit_strategy_fidelity.py: script compiles
 - strategy-ranking.yml -> scripts/clean_state_files.py: script compiles
 - strategy-ranking.yml -> scripts/strategy_ranking.py: script compiles
 - strategy-ranking.yml -> scripts/daily_settlement.py: script compiles
@@ -77,6 +81,7 @@ amber = a number with no data file to check it against.
 - llm-iteration-scientist.yml -> automation/src/: committed path exists
 - ocs-btc-5m.yml -> automation/reports/ocs_btc_5m/: committed path exists
 - per-agent-iteration.yml -> automation/reports/strategy_ranking/iterations/: committed path exists
+- report-audit.yml -> automation/reports/report_audit/: committed path exists
 - strategy-ranking.yml -> docs/dashboard-data.json: committed path exists
 - strategy-ranking.yml -> automation/reports/strategy_ranking/: committed path exists
 - strategy-reward.yml -> automation/reports/strategy_ranking/: committed path exists

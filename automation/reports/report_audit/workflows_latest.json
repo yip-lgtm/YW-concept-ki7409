@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-04T07:37:36.194238+00:00",
-  "generated_at_hkt": "2026-12-04 15:37 HKT",
+  "generated_at": "2026-12-04T07:44:38.766453+00:00",
+  "generated_at_hkt": "2026-12-04 15:44 HKT",
   "counts": {
     "red": 0,
     "amber": 2,
-    "ok": 79
+    "ok": 84
   },
   "findings": [
     {
@@ -120,6 +120,42 @@
       "check": "script compiles",
       "severity": "ok",
       "subject": "per-agent-iteration.yml -> scripts/llm_iterate_all.py",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "script compiles",
+      "severity": "ok",
+      "subject": "report-audit.yml -> scripts/test_report_audit.py",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "script compiles",
+      "severity": "ok",
+      "subject": "report-audit.yml -> scripts/audit_report_metrics.py",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "script compiles",
+      "severity": "ok",
+      "subject": "report-audit.yml -> scripts/audit_workflow_steps.py",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "script compiles",
+      "severity": "ok",
+      "subject": "report-audit.yml -> scripts/audit_strategy_fidelity.py",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -525,6 +561,15 @@
       "check": "committed path exists",
       "severity": "ok",
       "subject": "per-agent-iteration.yml -> automation/reports/strategy_ranking/iterations/",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "committed path exists",
+      "severity": "ok",
+      "subject": "report-audit.yml -> automation/reports/report_audit/",
       "expected": "",
       "actual": "",
       "detail": ""
