@@ -83,6 +83,9 @@ jobs:
         run: |
           git config --global user.name "Mavis"
           git config --global user.email "mavis@MiniMax"
+          # Keep the last few runs of each report; the history is a record,
+          # not an archive.
+          ls automation/reports/report_audit/*_2*.json 2>/dev/null | sort | head -n -3 | xargs -r rm -f
           git add automation/reports/report_audit/ || true
           git commit -m "auto(audit): report audit $(date -u +%Y-%m-%dT%H:%M)" --allow-empty || true
           git fetch origin main && git pull --rebase origin main || true
