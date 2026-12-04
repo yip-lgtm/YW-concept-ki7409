@@ -1,0 +1,91 @@
+name: 'Report Audit - does the report still match the data'
+
+# Three checks on the numbers the system publishes:
+#   metrics    every published number recomputed from the trade logs
+#   fidelity   whether each detector implements the SOP it is documented against
+#   workflows  whether every step of the pipeline could still happen
+#
+# The audit never blocks the trading pipeline. It writes a report, marks
+# what does not add up, and sends one message. A red finding is
+# information, not an outage.
+
+on:
+  schedule:
+    # 05:30 UTC = 13:30 HKT, after the board and the settlement have run
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+    inputs:
+      all_strategies:
+        description: 'judge every strategy in the manifest, not just the enabled ones'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  report-audit:
+    name: Audit the published numbers
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_PAT: ${{ secrets.APEX_PAT }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: automation/requirements.txt
+
+      - name: Install deps
+        working-directory: automation
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+
+      - name: Self test
+        working-directory: automation
+        run: .venv/bin/python scripts/test_report_audit.py
+
+      - name: Audit the published numbers
+        working-directory: automation
+        run: |
+          .venv/bin/python scripts/audit_report_metrics.py 2>&1 | tee /tmp/audit_metrics.log || true
+          .venv/bin/python scripts/audit_workflow_steps.py 2>&1 | tee /tmp/audit_workflows.log || true
+          if [ "${{ inputs.all_strategies }}" = "true" ]; then
+            .venv/bin/python scripts/audit_strategy_fidelity.py --all 2>&1 | tee /tmp/audit_fidelity.log || true
+          else
+            .venv/bin/python scripts/audit_strategy_fidelity.py 2>&1 | tee /tmp/audit_fidelity.log || true
+          fi
+
+      - name: Summary
+        run: |
+          for f in /tmp/audit_metrics.log /tmp/audit_fidelity.log /tmp/audit_workflows.log; do
+            echo "### $f"
+            grep -E "^\[audit\]|\[fidelity\]|\[workflows\]" "$f" || true
+          done
+
+      - name: Notify
+        working-directory: automation
+        run: |
+          .venv/bin/python scripts/audit_report_metrics.py --notify 2>&1 | tail -2 || true
+          .venv/bin/python scripts/audit_workflow_steps.py --notify 2>&1 | tail -2 || true
+          .venv/bin/python scripts/audit_strategy_fidelity.py --notify 2>&1 | tail -2 || true
+
+      - name: Commit the audit reports
+        run: |
+          git config --global user.name "Mavis"
+          git config --global user.email "mavis@MiniMax"
+          git add automation/reports/report_audit/ || true
+          git commit -m "auto(audit): report audit $(date -u +%Y-%m-%dT%H:%M)" --allow-empty || true
+          git fetch origin main && git pull --rebase origin main || true
+          git add automation/reports/report_audit/ || true
+          git commit --amend --no-edit || true
+          git push origin main || true

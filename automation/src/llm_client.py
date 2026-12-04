@@ -47,29 +47,40 @@ def json_dumps(obj):
     return json.dumps(obj, ensure_ascii=False)[:200]
 
 
-def chat(prompt, system="", max_tokens=2048, temperature=0.2, timeout=45):
-    """Call the chat endpoint. Returns (content_text, error_string)."""
+def chat(prompt, system="", max_tokens=2048, temperature=0.2, timeout=45,
+          thinking=None):
+    """Call the chat endpoint. Returns (content_text, error_string).
+
+    thinking: "enabled" or "disabled". Left alone by default, so the live
+    path behaves exactly as before. A judge that has to answer in a fixed
+    shape should turn the thinking off: with it on, the model can spend the
+    whole token budget reasoning and never emit the answer at all.
+    """
     api_key = os.environ.get("MINIMAX_API_KEY", "")
     if not api_key:
         return "", "MINIMAX_API_KEY not set"
+
+    payload = {
+        "model": MODEL,
+        "max_tokens": max_tokens,
+        "temperature": temperature,
+        "messages": [
+            {
+                "role": "system",
+                "content": system
+                or "你是策略 sub-agent。直接輸出 GRADE/CONFIDENCE/REASON + suggested_params。",
+            },
+            {"role": "user", "content": prompt},
+        ],
+    }
+    if thinking is not None:
+        payload["thinking"] = {"type": thinking}
 
     try:
         r = requests.post(
             API_URL,
             headers={"Authorization": f"Bearer {api_key}"},
-            json={
-                "model": MODEL,
-                "max_tokens": max_tokens,
-                "temperature": temperature,
-                "messages": [
-                    {
-                        "role": "system",
-                        "content": system
-                        or "你是策略 sub-agent。直接輸出 GRADE/CONFIDENCE/REASON + suggested_params。",
-                    },
-                    {"role": "user", "content": prompt},
-                ],
-            },
+            json=payload,
             timeout=timeout,
         )
     except Exception as e:  # network / DNS / timeout

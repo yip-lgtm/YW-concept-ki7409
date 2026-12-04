@@ -1,0 +1,54 @@
+{
+  "_comment": "Which SOP is implemented by which detector. The audit asks a model whether the code actually does what the document says. A strategy that is not listed here is not judged; adding one is a deliberate act, because a judge that guesses which file implements which document is worse than no judge.",
+  "strategies": [
+    {
+      "id": "argon-gold",
+      "name": "Argon Gold",
+      "sop": "docs/21-Argon-Gold-SOP.md",
+      "detector": "automation/src/yw_indicators_argon.py",
+      "enabled": true
+    },
+    {
+      "id": "h-pattern",
+      "name": "H-Pattern",
+      "sop": "docs/02-H-Pattern.md",
+      "detector": "automation/src/yw_indicators.py",
+      "enabled": false
+    },
+    {
+      "id": "crt",
+      "name": "CRT",
+      "sop": "docs/14-CRT-Candle-Range-Theory.md",
+      "detector": "automation/src/yw_indicators.py",
+      "enabled": false
+    },
+    {
+      "id": "three-pushes",
+      "name": "Three-Pushes",
+      "sop": "docs/03-Three-Pushes.md",
+      "detector": "automation/src/yw_indicators.py",
+      "enabled": false
+    },
+    {
+      "id": "stair-pattern",
+      "name": "Stair Pattern",
+      "sop": "docs/12-Stair-Pattern.md",
+      "detector": "automation/src/yw_indicators.py",
+      "enabled": false
+    },
+    {
+      "id": "rsi-div",
+      "name": "RSI Divergence",
+      "sop": "docs/08-RSI-Divergence.md",
+      "detector": "automation/src/yw_indicators.py",
+      "enabled": false
+    },
+    {
+      "id": "b1",
+      "name": "B1",
+      "sop": "docs/B1-STRATEGY.md",
+      "detector": "automation/src/yw_indicators_b1.py",
+      "enabled": false
+    }
+  ]
+}
