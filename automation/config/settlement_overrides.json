@@ -2,12 +2,16 @@
   "_meta": {
     "_comment": "Per-agent settlement threshold overrides — managed by settlement_llm_intervene.py. Applied by daily_settlement.py BEFORE computing promote_ok / demote_ok. Currently empty: no agent has been stuck ≥3 consecutive days in the neutral zone yet (needs 3 days of history).",
     "created": "2026-10-07T13:00:00+00:00",
-    "runs": 54,
-    "last_run": "2026-12-03T17:52:18.130305+00:00",
-    "last_applied": 0,
+    "runs": 55,
+    "last_run": "2026-12-04T22:59:55.279218+00:00",
+    "last_applied": 1,
     "last_log": [
       {
         "agent": "CRT",
+        "action": "relax"
+      },
+      {
+        "agent": "Stair",
         "action": "error"
       }
     ]
@@ -80,19 +84,19 @@
     "response_raw": "<think>REASONING: 樣本數 n=10 已達最低要求，但 PF 0.429、WR 30% 與 RR 1.000 的組合仍明顯反映表現偏弱；考慮 multi-asset strategy 對中度 WR 的耐受，維持原門檻而不放寬任何指標較合理。\n{\n  \"min_PF\": 1.0,\n  \"min_WR\": 0.5,\n  \"min_RR\": 1.0,\n  \"min_trades\": 10,\n  \"action\": \"hold\"\n}</think>\n\nREASONING: 樣本數已達最低要求，但 PF 0.429 與 RR 1.000 顯示策略表現仍弱，雖然 multi-asset strategy 可接受較低 WR，現階段應維持門檻而不放寬。\n\n{\n  \"min_PF\": 1.0,\n  \"min_WR\": 0.5,\n  \"min_RR\": 1.0,\n  \"min_trades\": 10,\n  \"action\": \"hold\"\n}"
   },
   "CRT": {
-    "last_revised": "2026-11-25T00:22:05.862823+00:00",
+    "last_revised": "2026-12-04T22:59:55.279218+00:00",
     "stuck_days_at_revision": 3,
     "action": "relax",
-    "reasoning": "&lt;一句話&gt;",
-    "response_raw": "<think>We need answer exact requested format, JSON only but they also specify REASONING line before JSON. \"JSON only, 唔好其他文字\" conflict with exact format includes reasoning outside JSON. They explicitly say EXACT format:\nREASONING: &lt;一句話&gt;\n\n{...}\nSo output that, no markdown. Need decide thresholds. Metrics PF 1.042, WR .335, RR 2.072, n 242. Current global &gt;1 PF, &gt;.5 WR, &gt;1 RR, min n &gt;=10. Their range constraints RR max 2.00, actual 2.072 so min_RR perhaps 1.00 or maybe 1.5. Strategy high RR range reversal, WR moderate normal. We can relax at most 2 indicators. Need infer promote when all threshold conditions. PF 1.042 can set min PF perhaps 1.0 still fails! Threshold hard range allows below 1, but promoting with PF &lt;1 contradict edge and actual slightly &gt;1. Need relax",
+    "reasoning": "<one sentence> then JSON. \"請用 EXACT format 回覆 (JSON only, 唔好其他文字)\" — but the template includes REASONING line. So output REASONING line + JSON.",
+    "response_raw": "<think>The agent: PF 2.021, WR 39.3%, RR 3.116, n=61. Strategy is high-RR range reversal: WR naturally moderate, RR is the edge.\n\nCurrent thresholds: PF > 1.0, WR > 50%, RR > 1.0, n ≥ 10. n=61 exceeds min_trades, but max n is 50 for thresholds? The threshold range hard limit says n ∈ [5, 50]. min_trades can go down to 5. The actual n is 61, so n constraint is satisfied either way. We can keep min_trades at 10 or lower it to 5. But n=61 already satisfies ≥10, so no need to relax n.\n\nKey conflict: WR threshold 50% vs actual 39.3%. For high-RR range reversal, WR 38-40% is normal. So relax WR to 0.35 (within [0.30,0.70]). PF actual 2.021, threshold 1.0 — passes. But wait, PF threshold can be raised up to 1.50 max. Since PF is high (2.021), we could tighten PF to 1.50 to make the gate more mean",
     "overrides": {
-      "min_PF": 1.0,
-      "min_WR": 0.3,
-      "min_RR": 1.0,
+      "min_PF": 1.5,
+      "min_WR": 0.35,
+      "min_RR": 1.5,
       "min_trades": 10
     },
     "relaxed_count": 1,
-    "tightened_count": 0
+    "tightened_count": 2
   },
   "H-Pattern": {
     "last_revised": "2026-12-01T05:59:41.653015+00:00",
