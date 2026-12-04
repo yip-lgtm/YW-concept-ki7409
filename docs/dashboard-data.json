@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-04 02:31 HKT",
-  "hkt_timestamp": "2026-12-04T02:31:25.132101+08:00",
+  "generated_at": "2026-12-04 17:48 HKT",
+  "hkt_timestamp": "2026-12-04T17:48:55.977099+08:00",
   "window": "last_24h + today",
   "aggregate": {
-    "trades_24h": 6,
-    "trades_today": 0,
-    "wins_24h": 2,
-    "R_24h": -0.76,
-    "signals_24h": 10,
-    "wr_24h": 33.3
+    "trades_24h": 10,
+    "trades_today": 3,
+    "wins_24h": 3,
+    "R_24h": -2.14,
+    "signals_24h": 14,
+    "wr_24h": 30.0
   },
   "ranking_24h": [
     {
-      "strategy": "CRT",
-      "ticker": "MGC=F",
+      "strategy": "Stair",
+      "ticker": "MNQ=F",
       "n_trades": 4,
       "n_wins": 2,
       "n_losses": 2,
@@ -23,20 +23,6 @@
       "total_pnl_usd": 123.6,
       "profit_factor": 1.62,
       "rank": 1,
-      "medal_eligible": false
-    },
-    {
-      "strategy": "Stair",
-      "ticker": "MNQ=F",
-      "n_trades": 1,
-      "n_wins": 0,
-      "n_losses": 1,
-      "win_rate": 0.0,
-      "total_R": -1.0,
-      "avg_R": -1.0,
-      "total_pnl_usd": -100.0,
-      "profit_factor": 0.0,
-      "rank": 2,
       "medal_eligible": false
     },
     {
@@ -50,18 +36,32 @@
       "avg_R": -1.0,
       "total_pnl_usd": -100.0,
       "profit_factor": 0.0,
+      "rank": 2,
+      "medal_eligible": false
+    },
+    {
+      "strategy": "CRT",
+      "ticker": "MES=F",
+      "n_trades": 5,
+      "n_wins": 1,
+      "n_losses": 4,
+      "win_rate": 20.0,
+      "total_R": -2.38,
+      "avg_R": -0.476,
+      "total_pnl_usd": -238.2,
+      "profit_factor": 0.4,
       "rank": 3,
       "medal_eligible": false
     }
   ],
   "ranking_24h_aggregate": {
-    "n_trades": 6,
-    "n_wins": 2,
-    "win_rate": 33.3,
-    "total_R": -0.76,
-    "total_pnl_usd": -76.4
+    "n_trades": 10,
+    "n_wins": 3,
+    "win_rate": 30.0,
+    "total_R": -2.14,
+    "total_pnl_usd": -214.6
   },
-  "ranking_24h_updated": "2026-12-03T18:31:25.132121+00:00",
+  "ranking_24h_updated": "2026-12-04T09:48:55.977120+00:00",
   "strategies": [
     {
       "id": "ocs-btc",
@@ -391,24 +391,24 @@
         5
       ],
       "live_24h": {
-        "n": 1,
-        "wins": 0,
-        "losses": 1,
-        "wr": 0.0,
-        "R": -1.0,
-        "pf": 0.0,
-        "pnl": -100.0
+        "n": 4,
+        "wins": 2,
+        "losses": 2,
+        "wr": 50.0,
+        "R": 1.24,
+        "pf": 1.62,
+        "pnl": 123.6
       },
       "live_today": {
-        "n": 0,
-        "wins": 0,
-        "losses": 0,
-        "wr": 0,
-        "R": 0,
-        "pf": 0.0,
-        "pnl": 0
+        "n": 3,
+        "wins": 2,
+        "losses": 1,
+        "wr": 66.7,
+        "R": 2.24,
+        "pf": 3.24,
+        "pnl": 223.6
       },
-      "signals_24h": 1,
+      "signals_24h": 5,
       "backtest_4d": {
         "n_trades": 12,
         "wr": 50.0,
@@ -443,13 +443,13 @@
         5
       ],
       "live_24h": {
-        "n": 4,
-        "wins": 2,
-        "losses": 2,
-        "wr": 50.0,
-        "R": 1.24,
-        "pf": 1.62,
-        "pnl": 123.6
+        "n": 5,
+        "wins": 1,
+        "losses": 4,
+        "wr": 20.0,
+        "R": -2.38,
+        "pf": 0.4,
+        "pnl": -238.2
       },
       "live_today": {
         "n": 0,
@@ -1004,12 +1004,12 @@
     "agents": [
       {
         "ticker": "MNQ=F",
-        "updated": "2026-12-03T21:37:15.373168+08:00",
+        "updated": "2026-12-04T16:23:48.540047+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "no H4 C3 closure (Fractal quiet)",
-          "ts": "2026-12-03T08:37:15.107229-05:00"
+          "ts": "2026-12-04T03:23:48.188907-05:00"
         },
         "l_series": [
           {
@@ -1035,7 +1035,7 @@
           {
             "strategy": "TTrades-L13",
             "fired": false,
-            "stage": "C3 not an expansion candle (wick too large)",
+            "stage": "C2 not an expansion candle (wick too large)",
             "detail": null,
             "direction": null,
             "closure": null,
@@ -1076,12 +1076,12 @@
       },
       {
         "ticker": "MGC=F",
-        "updated": "2026-12-03T21:37:16.694987+08:00",
+        "updated": "2026-12-04T16:23:50.384697+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "no H4 C3 closure (Fractal quiet)",
-          "ts": "2026-12-03T08:37:16.429448-05:00"
+          "ts": "2026-12-04T03:23:49.969930-05:00"
         },
         "l_series": [
           {
@@ -1106,82 +1106,10 @@
           },
           {
             "strategy": "TTrades-L13",
-            "fired": false,
-            "stage": "C3 not an expansion candle (wick too large)",
-            "detail": null,
-            "direction": null,
-            "closure": null,
-            "trade_candle": null,
-            "poi_note": null,
-            "entry_ref": null,
-            "swing_level": null,
-            "target_r": null,
-            "has_levels": false,
-            "entry": null,
-            "sl": null,
-            "t1": null,
-            "t2_close": null,
-            "risk": null,
-            "sl_basis": null
-          },
-          {
-            "strategy": "TTrades-L14",
             "fired": false,
             "stage": "CISD not confirmed",
             "detail": "no break",
             "direction": "short",
-            "closure": "c2_closure",
-            "trade_candle": null,
-            "poi_note": null,
-            "entry_ref": null,
-            "swing_level": null,
-            "target_r": null,
-            "has_levels": false,
-            "entry": null,
-            "sl": null,
-            "t1": null,
-            "t2_close": null,
-            "risk": null,
-            "sl_basis": null
-          }
-        ]
-      },
-      {
-        "ticker": "BTC-USD",
-        "updated": "2026-12-03T21:37:18.089624+08:00",
-        "base": {
-          "strategy": "TTrades-Fractal",
-          "actionable": false,
-          "reason": "no H4 C3 closure (Fractal quiet)",
-          "ts": "2026-12-03T08:37:17.801594-05:00"
-        },
-        "l_series": [
-          {
-            "strategy": "TTrades-L12",
-            "fired": false,
-            "stage": "no C2 closure (sweep+reclaim) on C2",
-            "detail": null,
-            "direction": null,
-            "closure": null,
-            "trade_candle": null,
-            "poi_note": null,
-            "entry_ref": null,
-            "swing_level": null,
-            "target_r": null,
-            "has_levels": false,
-            "entry": null,
-            "sl": null,
-            "t1": null,
-            "t2_close": null,
-            "risk": null,
-            "sl_basis": null
-          },
-          {
-            "strategy": "TTrades-L13",
-            "fired": false,
-            "stage": "C3 not an expansion candle (wick too large)",
-            "detail": null,
-            "direction": null,
             "closure": null,
             "trade_candle": null,
             "poi_note": null,
@@ -1203,6 +1131,78 @@
             "detail": null,
             "direction": null,
             "closure": null,
+            "trade_candle": null,
+            "poi_note": null,
+            "entry_ref": null,
+            "swing_level": null,
+            "target_r": null,
+            "has_levels": false,
+            "entry": null,
+            "sl": null,
+            "t1": null,
+            "t2_close": null,
+            "risk": null,
+            "sl_basis": null
+          }
+        ]
+      },
+      {
+        "ticker": "BTC-USD",
+        "updated": "2026-12-04T16:23:52.044923+08:00",
+        "base": {
+          "strategy": "TTrades-Fractal",
+          "actionable": false,
+          "reason": "no H4 C3 closure (Fractal quiet)",
+          "ts": "2026-12-04T03:23:51.694544-05:00"
+        },
+        "l_series": [
+          {
+            "strategy": "TTrades-L12",
+            "fired": false,
+            "stage": "no C2 closure (sweep+reclaim) on C2",
+            "detail": null,
+            "direction": null,
+            "closure": null,
+            "trade_candle": null,
+            "poi_note": null,
+            "entry_ref": null,
+            "swing_level": null,
+            "target_r": null,
+            "has_levels": false,
+            "entry": null,
+            "sl": null,
+            "t1": null,
+            "t2_close": null,
+            "risk": null,
+            "sl_basis": null
+          },
+          {
+            "strategy": "TTrades-L13",
+            "fired": false,
+            "stage": "C2 not an expansion candle (wick too large)",
+            "detail": null,
+            "direction": null,
+            "closure": null,
+            "trade_candle": null,
+            "poi_note": null,
+            "entry_ref": null,
+            "swing_level": null,
+            "target_r": null,
+            "has_levels": false,
+            "entry": null,
+            "sl": null,
+            "t1": null,
+            "t2_close": null,
+            "risk": null,
+            "sl_basis": null
+          },
+          {
+            "strategy": "TTrades-L14",
+            "fired": false,
+            "stage": "no POI",
+            "detail": "C2 [50085, 52548] misses nearest swing 60649 by 8102",
+            "direction": "short",
+            "closure": "c3_closure",
             "trade_candle": null,
             "poi_note": null,
             "entry_ref": null,
