@@ -1,35 +1,40 @@
 # Daily Settlement — 2026-12-04 (HKT)
 
 **Account:** PAAPEX…091  
-**Generated:** 2026-12-04 01:00:43 HKT  
+**Generated:** 2026-12-04 23:05:22 HKT  
 **DD state file:** `automation/state/ops_dd_hold.json`  
 
 ## Equity / DD
 - Equity start: `None`
 - Equity end: `None`
 - Open P/L: `None` · Working: `None`
-- Day P/L: **$+0.00** (source: `paper_allowlisted_pnl_fallback`)
-- DD amount: **$+0.00** vs `day_start` · limit **-100.0**
+- Day P/L: **$+123.60** (source: `paper_allowlisted_pnl_fallback`)
+- DD amount: **$+123.60** vs `day_start` · limit **-100.0**
 - **dd_hold: `False`** · tp_limit_usd (report-only default): `300.0`
 
 ## Fills (allowlist focus)
-- Total rows: 0 · allowlisted: 0 · non-allow: 0
-- Allowlisted PnL: **$+0.00**
+- Total rows: 4 · allowlisted: 4 · non-allow: 0
+- Allowlisted PnL: **$+123.60**
+
+| Strategy | n | wins | losses | pnl |
+|----------|---|------|--------|-----|
+| stair | 4 | 2 | 2 | $+123.60 |
 
 ## Allowlisted signal outcomes
-- n=0 · gated=0 · fired/ungated=0
+- n=14 · gated=8 · fired/ungated=6
 
 ## LLM
 - status: **`ok`**
 - invoked: `True`
-- detail: automation/reports/strategy_ranking/iterations/iteration_scientist_20261204_010025.json
+- detail: automation/reports/strategy_ranking/iterations/iteration_scientist_20261204_230509.json
 
 ## Ops briefing bullets
-- Settlement 2026-12-04 HKT · PAAPEX…091 · day P/L $+0.00 (src=paper_allowlisted_pnl_fallback) · DD +0.00 vs limit -100.0
+- Settlement 2026-12-04 HKT · PAAPEX…091 · day P/L $+123.60 (src=paper_allowlisted_pnl_fallback) · DD +123.60 vs limit -100.0
 - ✅ DD unlocked — under −$100 limit.
-- Allowlist fills: n=0 pnl=$+0.00; signals allow n=0 gated=0
+- Allowlist fills: n=4 pnl=$+123.60; signals allow n=14 gated=8
+- By strategy — stair: n=4 pnl=$+123.6
 - Policy: QTY=1 Bracket only (NOT Group QTY20); never use Order Ticket Limit as sim last.
-- LLM Scientist ran OK; report=automation/reports/strategy_ranking/iterations/iteration_scientist_20261204_010025.json
+- LLM Scientist ran OK; report=automation/reports/strategy_ranking/iterations/iteration_scientist_20261204_230509.json
 - Never re-handoff stale/gated/null-position signals; stay quiet if nothing changed.
 
 ## Ops lessons (folded)
@@ -41,8 +46,8 @@
 - Envelope defaults: −$100 DD hold / +$300 TP (historical). Change only with explicit user choice.
 
 ## Live scan snapshot
-- positions open: 2
-- heartbeat: `2026-12-03T13:46:25.030817+00:00`
+- positions open: 1
+- heartbeat: `2026-12-04T10:49:14.571751+00:00`
 - circuit_breaker: `{'consecutive_good_scans': 51, 'open': False, 'opened_at': '2026-11-01T23:05:44.450017+00:00', 'until': '2026-11-03T04:30:36.181821+00:00', 'reason': 'analyst charts_failed/charts_total = 30/30 = 100%', 'cleared_at': '2026-11-03T05:20:00+00:00', 'cleared_reason': 'manual: six dependency added (mplfinance needs six.moves); charts verified 5/5 OK on clean venv'}`
 
 ## Config defaults (documented)
