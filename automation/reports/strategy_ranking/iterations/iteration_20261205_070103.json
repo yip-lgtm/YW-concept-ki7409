@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-05",
+  "worst_strategy": {
+    "strategy_id": "3-pushes",
+    "name": "3-Pushes",
+    "rank": 10,
+    "pf": 0.0,
+    "total_R": 0.0,
+    "pnl_usd": 0.0,
+    "win_rate": 0.0,
+    "n_trades": 0,
+    "avg_pf": 0.0
+  },
+  "llm_response": "<think>The strategy has zero trades across 7 days \u2014 entry criteria too restrictive. Need to loosen: lower push count requirement to 2, add momentum/trend filters, adjust timeframe. Weight should decrease since strategy produces no trades and rank 10 \u2014 actually weight in daily reminder ranking: a strategy with zero trades contributes nothing but doesn't hurt either; however to free up ranking slots for working strategies, lower weight. I'd suggest 0.6-0.7.\n\nTimeframe: \"5min/15min\" multi-timeframe. Suggest \"15min\" primary, or \"5min/15min\" with 15min bias. Maybe keep \"5min/15min\" but that's fine. Perhaps switch to \"15min\" to get more signals and reduce noise. But zero trades likely from strict push_count >= 3 combined with trend filter on both timeframes. Recommend \"5min/15min\" \u2192 keep, but loosen. I'd suggest \"15min\" primary with 5min... The output format timeframe is a string. I'll go with \"5min/15min\" since that's what already exists but maybe it's the dual filter causing zero signals. Hmm. To be safe: \"15min\" \u2014 cleaner trend and more reliable push detection.\n\nActually, given zero trades in 7 days across presumably multiple symbols, the restrictive multi-timeframe push detection is likely the issue. I'll recommend \"5min/15min\" \u2192 \"15min\" and add indicators to loosen entry.\n\nIndicators: [\"trend\", \"push_count\", \"rsi\", \"ema\", \"atr\", \"volume\"] \u2014 but too many can over-restrict. The point is to increase trade frequency. Add \"rsi\", \"ema\", \"macd\", \"volume\", \"atr\". Rationale: replace st",
+  "suggested_params": {
+    "weight": 0.6,
+    "timeframe": "15min",
+    "indicators": [
+      "trend",
+      "push_count",
+      "rsi",
+      "ema",
+      "volume",
+      "atr"
+    ],
+    "r_multiples": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "rationale": "Zero trades across 7 consecutive days means this is a signal-supply problem, not an edge problem: the 3-push exhaustion trigger combined with dual-timeframe (5min/15min) trend alignment almost never fires, so no R can be earned and PF stays at 0. Changes: (1) Collapse the multi-timeframe pair to a single 15min chart so the push sequence is measured on one timeframe instead of requiring simultaneous agreement on two, which roughly doubles the frequency of qualifying pushes while keeping less noise than pure 5min; (2) Keep push_count but lower the qualifying threshold from 3 pushes to 2 pushes (a 3rd push becomes an optional confluence/extension signal rather than a hard entry gate) and add RSI (require pullback into 45-60 on the 15min, not an overbought/oversold trap) plus EMA (fast 9 over slow 21, use slope rather than strict price alignment) so a counter-trend push can still qualify when momentum is fading; (3) Add volume confirmation on the terminal push (declining volume into the push = exhaustion) and ATR to scale stops so wider-volatility names are not filtered out by fixed point distances, which is a common silent cause of zero-trade strategies; (4) Set the R ladder to [0.5, 1.0, 1.5, 2.0, 3.0] with T1 at 0.5R to bank a quick partial on an exhaustion reversal that often fails to reach the far targets, which lifts PF and win-rate credit on partial exits rather than waiting for a full 3.0R run that a 3-push setup rarely provides; (5) Drop weight to 0.6 to stop a dead strategy from occupying top-10 ranking priority and crowding out live performers, but keep it above zero so it can re-earn rank quickly once it produces a verifiable sample of 20+ trades with PF > 1.2; if trades still do not appear after loosening, the push_count definition itself must be re-parameterized (e.g., count pushes by ATR-normalized impulse size) before any weight increase."
+  }
+}
