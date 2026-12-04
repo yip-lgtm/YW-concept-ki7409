@@ -1,8 +1,8 @@
 {
-  "ts": "2026-12-03T21:37:18.089624+08:00",
+  "ts": "2026-12-04T16:14:23.186500+08:00",
   "ticker": "BTC-USD",
-  "h4_bars": 178,
-  "m15_bars": 631,
+  "h4_bars": 177,
+  "m15_bars": 609,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
@@ -12,13 +12,16 @@
     },
     "TTrades-L13": {
       "fired": false,
-      "stage": "C3 not an expansion candle (wick too large)",
+      "stage": "C2 not an expansion candle (wick too large)",
       "strategy": "TTrades-L13",
       "has_levels": false
     },
     "TTrades-L14": {
       "fired": false,
-      "stage": "swept but did not close back inside C1 \u2014 continuation, not a closure",
+      "stage": "no POI",
+      "detail": "C2 [50085, 52548] misses nearest swing 60649 by 8102",
+      "direction": "short",
+      "closure": "c3_closure",
       "strategy": "TTrades-L14",
       "has_levels": false
     }
