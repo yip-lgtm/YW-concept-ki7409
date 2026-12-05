@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-04T07:44:37.789557+00:00",
-  "generated_at_hkt": "2026-12-04 15:44 HKT",
+  "generated_at": "2026-12-05T14:36:40.824876+00:00",
+  "generated_at_hkt": "2026-12-05 22:36 HKT",
   "counts": {
-    "red": 6,
+    "red": 7,
     "amber": 13,
-    "ok": 23
+    "ok": 22
   },
   "findings": [
     {
       "family": "ranking_24h",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "CRT MGC=F",
+      "subject": "CRT BTC-USD",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -20,7 +20,7 @@
       "family": "ranking_24h",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "Stair MNQ=F",
+      "subject": "B1-3in1 BTC-USD",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -29,16 +29,7 @@
       "family": "ranking_24h",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "H-Pattern BTC-USD",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_daily",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "CRT (crt)",
+      "subject": "Two-Yang M2K=F",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -48,6 +39,24 @@
       "check": "row metrics",
       "severity": "ok",
       "subject": "Stair Pattern (stair-pattern)",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "ranking_daily",
+      "check": "row metrics",
+      "severity": "red",
+      "subject": "CRT (crt)",
+      "expected": "a prefix reproducing n_trades=192, wins=66, losses=126, win_rate=0.3438, profit_factor=1.287, total_R=32.484, total_pnl_usd=3248.4, rr_ratio=2.458",
+      "actual": "no prefix of the trade log reproduces this row",
+      "detail": "the numbers cannot be produced from the trade log at all"
+    },
+    {
+      "family": "ranking_daily",
+      "check": "row metrics",
+      "severity": "ok",
+      "subject": "OCS BTC 5m (ocs-btc)",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -65,15 +74,6 @@
       "family": "ranking_daily",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "OCS BTC 5m (ocs-btc)",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_daily",
-      "check": "row metrics",
-      "severity": "ok",
       "subject": "兩陽夾一陰 (two-yang)",
       "expected": "",
       "actual": "",
@@ -83,7 +83,7 @@
       "family": "ranking_daily",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "TTrades Fractal (ttrades-fractal)",
+      "subject": "TTrades L13 (ttrades-l13)",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -92,7 +92,7 @@
       "family": "ranking_daily",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "TTrades L13 (ttrades-l13)",
+      "subject": "TTrades Fractal (ttrades-fractal)",
       "expected": "",
       "actual": "",
       "detail": ""

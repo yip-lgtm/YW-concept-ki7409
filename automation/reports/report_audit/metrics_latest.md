@@ -2,7 +2,7 @@
 
 Every published number recomputed from the trade logs and compared with the number on the page.
 
-**6 red** - 13 amber - 23 ok
+**7 red** - 13 amber - 22 ok
 
 red = the recomputed value disagrees with the reported value.
 amber = a number with no data file to check it against.
@@ -11,6 +11,7 @@ amber = a number with no data file to check it against.
 
 | Family | Subject | Check | Expected | Reported |
 |---|---|---|---|---|
+| ranking_daily | CRT (crt) | row metrics | a prefix reproducing n_trades=192, wins=66, losses=126, win_rate=0.3438, profit_factor=1.287, total_R=32.484, total_pnl_usd=3248.4, rr_ratio=2.458 | no prefix of the trade log reproduces this row |
 | rl_iteration | rl arm | arm metrics | the canonical dollar result | the stored pnl_usd figure |
 | rl_iteration | control arm | arm metrics | the canonical dollar result | the stored pnl_usd figure |
 | weight_optimization | B1 | row metrics | the canonical dollar result | the stored pnl_usd figure |
@@ -18,6 +19,7 @@ amber = a number with no data file to check it against.
 | weight_optimization | RSI-Div | row metrics | the canonical dollar result | the stored pnl_usd figure |
 | weight_optimization | Two-Yang | row metrics | the canonical dollar result | the stored pnl_usd figure |
 
+- **CRT (crt)** - the numbers cannot be produced from the trade log at all
 - **rl arm** - the report sums the stored pnl_usd field, which for trades closed before the sizing fix was the bare price difference rather than dollars
 - **control arm** - the report sums the stored pnl_usd field, which for trades closed before the sizing fix was the bare price difference rather than dollars
 - **B1** - the report sums the stored pnl_usd field. Trades closed before the sizing fix recorded the bare price difference there, which was dollars only on BTC-USD, so the published dollar figure is not the dollar result.
@@ -59,16 +61,15 @@ amber = a number with no data file to check it against.
 
 ## Verified
 
-- CRT MGC=F: row metrics
-- Stair MNQ=F: row metrics
-- H-Pattern BTC-USD: row metrics
-- CRT (crt): row metrics
+- CRT BTC-USD: row metrics
+- B1-3in1 BTC-USD: row metrics
+- Two-Yang M2K=F: row metrics
 - Stair Pattern (stair-pattern): row metrics
-- B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1): row metrics
 - OCS BTC 5m (ocs-btc): row metrics
+- B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1): row metrics
 - 兩陽夾一陰 (two-yang): row metrics
-- TTrades Fractal (ttrades-fractal): row metrics
 - TTrades L13 (ttrades-l13): row metrics
+- TTrades Fractal (ttrades-fractal): row metrics
 - H-Pattern (h-pattern): row metrics
 - B1 战法 (BTC) (b1-btc): row metrics
 - 3-Pushes (3-pushes): row metrics
