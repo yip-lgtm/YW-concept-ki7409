@@ -1,16 +1,30 @@
 {
-  "generated_at": "2026-12-07 06:40 HKT",
-  "hkt_timestamp": "2026-12-07T06:40:28.533332+08:00",
+  "generated_at": "2026-12-07 06:58 HKT",
+  "hkt_timestamp": "2026-12-07T06:58:58.890247+08:00",
   "window": "last_24h + today",
   "aggregate": {
-    "trades_24h": 3,
+    "trades_24h": 2,
     "trades_today": 1,
     "wins_24h": 1,
-    "R_24h": -0.38,
-    "signals_24h": 5,
-    "wr_24h": 33.3
+    "R_24h": 0.62,
+    "signals_24h": 4,
+    "wr_24h": 50.0
   },
   "ranking_24h": [
+    {
+      "strategy": "CRT",
+      "ticker": "BTC-USD",
+      "n_trades": 2,
+      "n_wins": 1,
+      "n_losses": 1,
+      "win_rate": 50.0,
+      "total_R": 0.62,
+      "avg_R": 0.309,
+      "total_pnl_usd": 61.8,
+      "profit_factor": 1.62,
+      "rank": 1,
+      "medal_eligible": false
+    },
     {
       "strategy": "Two-Yang",
       "ticker": "BTC-USD",
@@ -22,32 +36,18 @@
       "avg_R": 0.0,
       "total_pnl_usd": 0.0,
       "profit_factor": 0,
-      "rank": 1,
-      "medal_eligible": false
-    },
-    {
-      "strategy": "CRT",
-      "ticker": "BTC-USD",
-      "n_trades": 3,
-      "n_wins": 1,
-      "n_losses": 2,
-      "win_rate": 33.3,
-      "total_R": -0.38,
-      "avg_R": -0.127,
-      "total_pnl_usd": -38.2,
-      "profit_factor": 0.81,
       "rank": 2,
       "medal_eligible": false
     }
   ],
   "ranking_24h_aggregate": {
-    "n_trades": 4,
+    "n_trades": 3,
     "n_wins": 1,
-    "win_rate": 25.0,
-    "total_R": -0.38,
-    "total_pnl_usd": -38.2
+    "win_rate": 33.3,
+    "total_R": 0.62,
+    "total_pnl_usd": 61.8
   },
-  "ranking_24h_updated": "2026-12-06T22:40:28.533348+00:00",
+  "ranking_24h_updated": "2026-12-06T22:58:58.890263+00:00",
   "strategies": [
     {
       "id": "ocs-btc",
@@ -429,13 +429,13 @@
         5
       ],
       "live_24h": {
-        "n": 3,
+        "n": 2,
         "wins": 1,
-        "losses": 2,
-        "wr": 33.3,
-        "R": -0.38,
-        "pf": 0.81,
-        "pnl": -38.2
+        "losses": 1,
+        "wr": 50.0,
+        "R": 0.62,
+        "pf": 1.62,
+        "pnl": 61.8
       },
       "live_today": {
         "n": 1,
@@ -446,7 +446,7 @@
         "pf": 10.0,
         "pnl": 161.8
       },
-      "signals_24h": 3,
+      "signals_24h": 2,
       "backtest_4d": {
         "n_trades": 0,
         "wr": 0,
