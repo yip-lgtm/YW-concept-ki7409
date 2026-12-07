@@ -1,16 +1,30 @@
 {
-  "generated_at": "2026-12-07 06:58 HKT",
-  "hkt_timestamp": "2026-12-07T06:58:58.890247+08:00",
+  "generated_at": "2026-12-07 12:10 HKT",
+  "hkt_timestamp": "2026-12-07T12:10:45.892424+08:00",
   "window": "last_24h + today",
   "aggregate": {
-    "trades_24h": 2,
-    "trades_today": 1,
-    "wins_24h": 1,
-    "R_24h": 0.62,
+    "trades_24h": 3,
+    "trades_today": 3,
+    "wins_24h": 2,
+    "R_24h": 2.24,
     "signals_24h": 4,
-    "wr_24h": 50.0
+    "wr_24h": 66.7
   },
   "ranking_24h": [
+    {
+      "strategy": "Stair",
+      "ticker": "MNQ=F",
+      "n_trades": 1,
+      "n_wins": 1,
+      "n_losses": 0,
+      "win_rate": 100.0,
+      "total_R": 1.62,
+      "avg_R": 1.618,
+      "total_pnl_usd": 161.8,
+      "profit_factor": 10.0,
+      "rank": 1,
+      "medal_eligible": false
+    },
     {
       "strategy": "CRT",
       "ticker": "BTC-USD",
@@ -22,32 +36,32 @@
       "avg_R": 0.309,
       "total_pnl_usd": 61.8,
       "profit_factor": 1.62,
-      "rank": 1,
+      "rank": 2,
       "medal_eligible": false
     },
     {
       "strategy": "Two-Yang",
       "ticker": "BTC-USD",
-      "n_trades": 1,
+      "n_trades": 3,
       "n_wins": 0,
-      "n_losses": 1,
+      "n_losses": 3,
       "win_rate": 0.0,
-      "total_R": 0.0,
-      "avg_R": 0.0,
-      "total_pnl_usd": 0.0,
-      "profit_factor": 0,
-      "rank": 2,
+      "total_R": -2.0,
+      "avg_R": -0.667,
+      "total_pnl_usd": -200.0,
+      "profit_factor": 0.0,
+      "rank": 3,
       "medal_eligible": false
     }
   ],
   "ranking_24h_aggregate": {
-    "n_trades": 3,
-    "n_wins": 1,
+    "n_trades": 6,
+    "n_wins": 2,
     "win_rate": 33.3,
-    "total_R": 0.62,
-    "total_pnl_usd": 61.8
+    "total_R": 0.24,
+    "total_pnl_usd": 23.6
   },
-  "ranking_24h_updated": "2026-12-06T22:58:58.890263+00:00",
+  "ranking_24h_updated": "2026-12-07T04:10:45.892438+00:00",
   "strategies": [
     {
       "id": "ocs-btc",
@@ -134,7 +148,7 @@
         "pf": 0.0,
         "pnl": 0
       },
-      "signals_24h": 2,
+      "signals_24h": 1,
       "backtest_4d": {
         "n_trades": 0,
         "wr": 0,
@@ -377,24 +391,24 @@
         5
       ],
       "live_24h": {
-        "n": 0,
-        "wins": 0,
+        "n": 1,
+        "wins": 1,
         "losses": 0,
-        "wr": 0,
-        "R": 0,
-        "pf": 0.0,
-        "pnl": 0
+        "wr": 100.0,
+        "R": 1.62,
+        "pf": 10.0,
+        "pnl": 161.8
       },
       "live_today": {
-        "n": 0,
-        "wins": 0,
+        "n": 1,
+        "wins": 1,
         "losses": 0,
-        "wr": 0,
-        "R": 0,
-        "pf": 0.0,
-        "pnl": 0
+        "wr": 100.0,
+        "R": 1.62,
+        "pf": 10.0,
+        "pnl": 161.8
       },
-      "signals_24h": 0,
+      "signals_24h": 1,
       "backtest_4d": {
         "n_trades": 12,
         "wr": 50.0,
@@ -438,13 +452,13 @@
         "pnl": 61.8
       },
       "live_today": {
-        "n": 1,
+        "n": 2,
         "wins": 1,
-        "losses": 0,
-        "wr": 100.0,
-        "R": 1.62,
-        "pf": 10.0,
-        "pnl": 161.8
+        "losses": 1,
+        "wr": 50.0,
+        "R": 0.62,
+        "pf": 1.62,
+        "pnl": 61.8
       },
       "signals_24h": 2,
       "backtest_4d": {
@@ -1134,12 +1148,12 @@
       },
       {
         "ticker": "BTC-USD",
-        "updated": "2026-12-07T04:50:36.463675+08:00",
+        "updated": "2026-12-07T10:29:19.944692+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "Monday skip (OSOK rule)",
-          "ts": "2026-12-06T15:50:36.198094-05:00"
+          "ts": "2026-12-06T21:29:19.582781-05:00"
         },
         "l_series": [
           {
@@ -1185,10 +1199,10 @@
           {
             "strategy": "TTrades-L14",
             "fired": false,
-            "stage": "swept but did not close back inside C1 \u2014 continuation, not a closure",
-            "detail": null,
-            "direction": null,
-            "closure": null,
+            "stage": "no POI",
+            "detail": "C2 [46451, 46905] misses nearest swing 58895 by 11990",
+            "direction": "long",
+            "closure": "c3_closure",
             "trade_candle": null,
             "poi_note": null,
             "entry_ref": null,
@@ -1258,18 +1272,7 @@
         }
       }
     ],
-    "open_positions": [
-      {
-        "strategy": "TTrades-L14",
-        "ticker": "MGC=F",
-        "direction": "long",
-        "entry": 3790.8,
-        "sl": 3646.28,
-        "t2": 4024.64,
-        "entry_time": "2026-12-05T01:02:50.580200+08:00",
-        "status": "open"
-      }
-    ],
+    "open_positions": [],
     "n_closed": 146,
     "note": "All four agents publish entry/SL/T1/T2 (T2 closes at 1.618R) as of 2026-10-09, so the whole family is trackable and scoreable. A fired row with has_levels=false means the stop reference sat on the wrong side of entry, which is reported rather than papered over."
   },
