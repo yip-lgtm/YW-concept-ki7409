@@ -1,0 +1,30 @@
+{
+  "source": "Yahoo Finance via yfinance; same-window MNQ=F 5m extracts from prior backtest",
+  "strategies": [
+    "50-20-Pullback",
+    "Stair-Pattern"
+  ],
+  "position_rule": "One MNQ contract per signal; overlapping positions allowed and not netted; each trade is an independent lot.",
+  "equity_method": "Bar-close mark-to-market for open trades; exit PnL realized at original simulator exit bar; same-bar SL/TP assumes SL first.",
+  "initial_capital": "not specified; results reported as cumulative PnL, not percentage return",
+  "costs": "Excluded: commissions, exchange fees, spread, slippage, roll and financing/margin costs.",
+  "contract_multiplier_usd_per_point": 2.0,
+  "trade_count": 792,
+  "trade_count_50_20": 451,
+  "trade_count_stair": 341,
+  "combined_gross_pnl_points": 5582.5,
+  "combined_gross_pnl_usd": 11165.0,
+  "combined_win_rate_pct": 45.45,
+  "combined_profit_factor": 1.1422,
+  "max_mark_to_market_drawdown_points": -3023.5,
+  "max_mark_to_market_drawdown_usd": -6047.0,
+  "mark_to_market_peak_time": "2026-12-03 12:45:00-05:00",
+  "max_drawdown_trough_time": "2026-10-29 09:05:00-04:00",
+  "max_drawdown_peak_before_trough_time": "2026-10-19 21:10:00-04:00",
+  "max_realized_only_drawdown_points": -2830.75,
+  "max_realized_only_drawdown_usd": -5661.5,
+  "max_concurrent_contracts": 7,
+  "max_position_time": "2026-10-12 03:30:00-04:00",
+  "end_equity_points": 5582.5,
+  "end_equity_usd": 11165.0
+}
