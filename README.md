@@ -30,6 +30,9 @@
 | 16 | YW Indicator (TradingView) | [docs/16-YW-Indicator.md](docs/16-YW-Indicator.md) |
 | 17 | TTrades Model (BTC) | [docs/17-TTrades-Model.md](docs/17-TTrades-Model.md) |
 
+### 策略總覽
+- [策略目錄：定義、訊號邏輯與程式實作差異](docs/STRATEGY-CATALOG.md) — 涵蓋 13 個策略家族，並標示文件與程式的已知落差。
+
 ### 圖示 / 實戰 / 種田流
 | # | 主題 | 文件 |
 |---|------|------|
