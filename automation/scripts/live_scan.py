@@ -1259,7 +1259,14 @@ def run_detector(name: str, cfg: dict, ticker: str, data: dict) -> dict:
                 return out
             feats = compute_features(df)
             labels = label_future(df["Close"], horizon=6)
-            knn = rolling_knn(feats, labels, k=OCS_K, train_window=160)
+            # rolling_knn(features, labels, k, min_train) has no
+            # train_window parameter. The 160-bar training window is the
+            # module-level TRAIN_WINDOW constant inside ocs_btc_5m.py, which
+            # the function already applies. Passing it here raised
+            # TypeError (unexpected keyword argument train_window) on every
+            # run, so OCS-BTC-5m never produced a signal in the live path.
+            # min_train=30 matches the call in ocs_btc_5m.py own main().
+            knn = rolling_knn(feats, labels, k=OCS_K, min_train=30)
             sig = ocs_compute_signal(knn.iloc[-1], feats, df["Close"], df["ATR"])
             out.update(sig)
             out["present"] = sig.get("signal") in ("buy", "sell")
