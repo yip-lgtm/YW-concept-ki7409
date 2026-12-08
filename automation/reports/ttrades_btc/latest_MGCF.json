@@ -1,13 +1,52 @@
 {
-  "ts": "2026-12-08T08:07:39.792123-05:00",
+  "ts": "2026-12-08T14:56:13.830036-05:00",
   "ticker": "MGC=F",
-  "actionable": false,
-  "reason": "no H4 C3 closure (Fractal quiet)",
+  "strategy": "TTrades-Fractal",
+  "swing_type": "C2",
+  "side": "bearish",
+  "swing": {
+    "type": "c2_closure",
+    "side": "bearish",
+    "c2_high": 3826.300048828125,
+    "c2_low": 3781.300048828125,
+    "c2_close": 3793.89990234375,
+    "c2_eq": 3803.800048828125,
+    "c3_close": 3793.699951171875,
+    "swing_level": 3826.300048828125,
+    "direction": "short"
+  },
+  "cisd": {
+    "confirmed": false,
+    "opposing_open": 3658.39990234375,
+    "series_length": 3,
+    "last_close": 3793.699951171875,
+    "reason": "no break"
+  },
+  "eq_respected": true,
+  "d1_trend": {
+    "aligned": true,
+    "trend": "downtrend",
+    "d1_close": 3793.699951171875,
+    "d1_ema50": 3918.799539560827,
+    "d1_ema20": 3761.315884007426,
+    "reason": "D1 downtrend"
+  },
   "weekly_profile": {
-    "profile": "early_week",
+    "profile": "midweek_reversal",
     "valid_for_signal": true,
-    "notes": "day 2 - too early, not blocking"
+    "notes": ""
+  },
+  "daily_profile": {
+    "london_expanded": true,
+    "london_range": 45.0,
+    "skip_ny": true
   },
   "account_size": 247000,
-  "risk_amount": 617.5
+  "risk_pct": 0.0025,
+  "risk_amount": 617.5,
+  "actionable": false,
+  "reason": "CISD not confirmed; London expanded (skip NY)",
+  "paper_mode": true,
+  "trade_mode": "paper",
+  "paper_reason": "no paper trade history (default paper)"
 }

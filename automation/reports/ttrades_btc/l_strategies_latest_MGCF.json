@@ -1,12 +1,35 @@
 {
-  "ts": "2026-12-08T21:07:40.072432+08:00",
+  "ts": "2026-12-09T03:56:14.150782+08:00",
   "ticker": "MGC=F",
-  "h4_bars": 148,
-  "m15_bars": 492,
+  "h4_bars": 150,
+  "m15_bars": 520,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "no C2 closure (sweep+reclaim) on C2",
+      "stage": "CISD not confirmed",
+      "detail": "no break",
+      "direction": "short",
+      "poi": {
+        "found": true,
+        "basis": "structural pivots",
+        "prior_extreme": 3848.0,
+        "swing_levels": [
+          3731.699951171875,
+          3778.60009765625,
+          3803.39990234375,
+          3820.800048828125,
+          3848.0
+        ],
+        "pivot_count": 24,
+        "fvg_count": 16
+      },
+      "cisd": {
+        "confirmed": false,
+        "opposing_open": 3658.39990234375,
+        "series_length": 3,
+        "last_close": 3793.699951171875,
+        "reason": "no break"
+      },
       "strategy": "TTrades-L12",
       "has_levels": false
     },
@@ -19,9 +42,9 @@
     "TTrades-L14": {
       "fired": false,
       "stage": "no POI",
-      "detail": "C2 [3794, 3816] misses nearest swing 3778 by 16",
+      "detail": "C2 [3790, 3812] misses nearest swing 3778 by 12",
       "direction": "long",
-      "closure": "c3_closure",
+      "closure": "c2_closure",
       "strategy": "TTrades-L14",
       "has_levels": false
     }
