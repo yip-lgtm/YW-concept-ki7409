@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-05T14:36:40.824876+00:00",
-  "generated_at_hkt": "2026-12-05 22:36 HKT",
+  "generated_at": "2026-12-08T16:59:15.452006+00:00",
+  "generated_at_hkt": "2026-12-09 00:59 HKT",
   "counts": {
-    "red": 7,
+    "red": 10,
     "amber": 13,
-    "ok": 22
+    "ok": 20
   },
   "findings": [
     {
       "family": "ranking_24h",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "CRT BTC-USD",
+      "subject": "CRT MNQ=F",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -20,7 +20,7 @@
       "family": "ranking_24h",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "B1-3in1 BTC-USD",
+      "subject": "B1 BTC-USD",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -29,16 +29,16 @@
       "family": "ranking_24h",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "Two-Yang M2K=F",
+      "subject": "Stair M2K=F",
       "expected": "",
       "actual": "",
       "detail": ""
     },
     {
-      "family": "ranking_daily",
+      "family": "ranking_24h",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "Stair Pattern (stair-pattern)",
+      "subject": "H-Pattern BTC-USD",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -48,7 +48,16 @@
       "check": "row metrics",
       "severity": "red",
       "subject": "CRT (crt)",
-      "expected": "a prefix reproducing n_trades=192, wins=66, losses=126, win_rate=0.3438, profit_factor=1.287, total_R=32.484, total_pnl_usd=3248.4, rr_ratio=2.458",
+      "expected": "a prefix reproducing n_trades=139, wins=54, losses=85, win_rate=0.3885, profit_factor=1.463, total_R=33.338, total_pnl_usd=3333.8, rr_ratio=2.303",
+      "actual": "no prefix of the trade log reproduces this row",
+      "detail": "the numbers cannot be produced from the trade log at all"
+    },
+    {
+      "family": "ranking_daily",
+      "check": "row metrics",
+      "severity": "red",
+      "subject": "Stair Pattern (stair-pattern)",
+      "expected": "a prefix reproducing n_trades=28, wins=11, losses=17, win_rate=0.3929, profit_factor=1.372, total_R=6.326, total_pnl_usd=632.6, rr_ratio=2.121",
       "actual": "no prefix of the trade log reproduces this row",
       "detail": "the numbers cannot be produced from the trade log at all"
     },
@@ -57,15 +66,6 @@
       "check": "row metrics",
       "severity": "ok",
       "subject": "OCS BTC 5m (ocs-btc)",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_daily",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1)",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -101,7 +101,7 @@
       "family": "ranking_daily",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "H-Pattern (h-pattern)",
+      "subject": "B1 战法 (BTC) (b1-btc)",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -109,11 +109,20 @@
     {
       "family": "ranking_daily",
       "check": "row metrics",
-      "severity": "ok",
-      "subject": "B1 战法 (BTC) (b1-btc)",
-      "expected": "",
-      "actual": "",
-      "detail": ""
+      "severity": "red",
+      "subject": "H-Pattern (h-pattern)",
+      "expected": "a prefix reproducing n_trades=13, wins=3, losses=10, win_rate=0.2308, profit_factor=0.582, total_R=-3.764, total_pnl_usd=-376.4, rr_ratio=1.939",
+      "actual": "no prefix of the trade log reproduces this row",
+      "detail": "the numbers cannot be produced from the trade log at all"
+    },
+    {
+      "family": "ranking_daily",
+      "check": "row metrics",
+      "severity": "red",
+      "subject": "B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1)",
+      "expected": "a prefix reproducing n_trades=14, wins=4, losses=10, win_rate=0.2857, profit_factor=0.4, total_R=-6.0, total_pnl_usd=-600.0, rr_ratio=1.0",
+      "actual": "no prefix of the trade log reproduces this row",
+      "detail": "the numbers cannot be produced from the trade log at all"
     },
     {
       "family": "ranking_daily",
