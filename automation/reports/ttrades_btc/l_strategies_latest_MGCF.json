@@ -1,35 +1,12 @@
 {
-  "ts": "2026-12-08T09:53:45.202689+08:00",
+  "ts": "2026-12-08T16:27:59.810337+08:00",
   "ticker": "MGC=F",
-  "h4_bars": 152,
-  "m15_bars": 539,
+  "h4_bars": 147,
+  "m15_bars": 473,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "CISD not confirmed",
-      "detail": "no break",
-      "direction": "short",
-      "poi": {
-        "found": true,
-        "basis": "structural pivots",
-        "prior_extreme": 3848.0,
-        "swing_levels": [
-          3706.300048828125,
-          3731.699951171875,
-          3778.60009765625,
-          3803.39990234375,
-          3848.0
-        ],
-        "pivot_count": 23,
-        "fvg_count": 19
-      },
-      "cisd": {
-        "confirmed": false,
-        "opposing_open": 3684.0,
-        "series_length": 1,
-        "last_close": 3804.39990234375,
-        "reason": "no break"
-      },
+      "stage": "no C2 closure (sweep+reclaim) on C2",
       "strategy": "TTrades-L12",
       "has_levels": false
     },
@@ -40,48 +17,13 @@
       "has_levels": false
     },
     "TTrades-L14": {
-      "fired": true,
-      "strategy": "TTrades-L14",
-      "direction": "long",
+      "fired": false,
+      "stage": "CISD not confirmed",
+      "detail": "no break",
+      "direction": "short",
       "closure": "c2_closure",
-      "trade_candle": "C3",
-      "stage": "c2_closure \u2014 trade C3",
-      "poi": {
-        "found": true,
-        "basis": "structural pivots",
-        "prior_extreme": 3634.300048828125,
-        "swing_levels": [
-          3634.300048828125,
-          3653.800048828125,
-          3654.0,
-          3662.800048828125,
-          3777.800048828125
-        ],
-        "pivot_count": 23,
-        "fvg_count": 19
-      },
-      "poi_note": "C2 range [3772, 3808] contains swing 3778",
-      "cisd": {
-        "confirmed": true,
-        "opposing_open": 3688.39990234375,
-        "series_length": 1,
-        "last_close": 3804.39990234375,
-        "reason": "cisd_long"
-      },
-      "c_eq": 3789.75,
-      "swing_level": 3771.5,
-      "entry_ref": 3804.39990234375,
-      "target_r": 2.0,
-      "has_levels": true,
-      "entry": 3804.4,
-      "sl": 3763.98,
-      "t1": 3844.82,
-      "t2_close": 3869.81,
-      "t3": 3910.23,
-      "risk": 40.42,
-      "sl_basis": "beyond protected swing (C2/C3 extreme)",
-      "sl_buffer": 7.52,
-      "atr_h4": 50.16
+      "strategy": "TTrades-L14",
+      "has_levels": false
     }
   }
 }
