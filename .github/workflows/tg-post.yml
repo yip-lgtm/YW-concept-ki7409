@@ -1,0 +1,55 @@
+name: 'TG Post — 發送訊息到 Telegram'
+
+# 用途：由 dispatch 觸發，將指定文字直接發到 Telegram。
+# 點解要有呢個：sandbox 環境變數入面嘅 TELEGRAM_BOT_TOKEN 係舊 bot
+# (@yip0802_bot, id 8976341017) 嘅 token —— 已被第三方 panel 洩露，
+# getMe 回 401，sandbox 根本發唔到訊息。CI 讀 GitHub secret（2026-10-28
+# 已換成新 bot @yip102721_bot），所以 TG 發送一律行 CI。
+
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: '訊息文字（純文字最安全；HTML parse_mode 會用到 <> & 嘅字元就唔好揀）'
+        required: true
+        type: string
+      parse_mode:
+        description: '留空 = 純文字；或填 HTML / Markdown'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    name: Send to Telegram
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send message
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MSG: ${{ inputs.message }}
+          PARSE_MODE: ${{ inputs.parse_mode }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TG_TOKEN}" ] || [ -z "${TG_CHAT_ID}" ]; then
+            echo "FATAL: TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID secret 缺失"
+            exit 1
+          fi
+          if [ -n "${PARSE_MODE}" ]; then
+            PAYLOAD=$(python3 -c "import json,sys; print(json.dumps({'chat_id': sys.argv[1], 'text': sys.argv[2], 'parse_mode': sys.argv[3], 'disable_web_page_preview': True}))" "${TG_CHAT_ID}" "${MSG}" "${PARSE_MODE}")
+          else
+            PAYLOAD=$(python3 -c "import json,sys; print(json.dumps({'chat_id': sys.argv[1], 'text': sys.argv[2], 'disable_web_page_preview': True}))" "${TG_CHAT_ID}" "${MSG}")
+          fi
+          echo "payload 字元數: ${#MSG}"
+          RESP=$(curl -sS --tlsv1.2 -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" -H "Content-Type: application/json" -d "${PAYLOAD}")
+          echo "${RESP}" | head -c 400; echo
+          if ! echo "${RESP}" | grep -q '"ok":true'; then
+            echo "::error::Telegram sendMessage failed"
+            exit 1
+          fi
+          echo "sent ok"
