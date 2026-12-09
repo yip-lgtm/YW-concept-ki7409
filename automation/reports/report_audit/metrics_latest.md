@@ -2,7 +2,7 @@
 
 Every published number recomputed from the trade logs and compared with the number on the page.
 
-**10 red** - 13 amber - 20 ok
+**11 red** - 13 amber - 21 ok
 
 red = the recomputed value disagrees with the reported value.
 amber = a number with no data file to check it against.
@@ -11,10 +11,11 @@ amber = a number with no data file to check it against.
 
 | Family | Subject | Check | Expected | Reported |
 |---|---|---|---|---|
-| ranking_daily | CRT (crt) | row metrics | a prefix reproducing n_trades=139, wins=54, losses=85, win_rate=0.3885, profit_factor=1.463, total_R=33.338, total_pnl_usd=3333.8, rr_ratio=2.303 | no prefix of the trade log reproduces this row |
-| ranking_daily | Stair Pattern (stair-pattern) | row metrics | a prefix reproducing n_trades=28, wins=11, losses=17, win_rate=0.3929, profit_factor=1.372, total_R=6.326, total_pnl_usd=632.6, rr_ratio=2.121 | no prefix of the trade log reproduces this row |
-| ranking_daily | H-Pattern (h-pattern) | row metrics | a prefix reproducing n_trades=13, wins=3, losses=10, win_rate=0.2308, profit_factor=0.582, total_R=-3.764, total_pnl_usd=-376.4, rr_ratio=1.939 | no prefix of the trade log reproduces this row |
-| ranking_daily | B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1) | row metrics | a prefix reproducing n_trades=14, wins=4, losses=10, win_rate=0.2857, profit_factor=0.4, total_R=-6.0, total_pnl_usd=-600.0, rr_ratio=1.0 | no prefix of the trade log reproduces this row |
+| ranking_daily | CRT (crt) | row metrics | a prefix reproducing n_trades=114, wins=47, losses=67, win_rate=0.4123, profit_factor=1.587, total_R=31.72, total_pnl_usd=3172.0, rr_ratio=2.263 | no prefix of the trade log reproduces this row |
+| ranking_daily | Stair Pattern (stair-pattern) | row metrics | a prefix reproducing n_trades=22, wins=8, losses=14, win_rate=0.3636, profit_factor=0.925, total_R=-1.056, total_pnl_usd=-105.6, rr_ratio=1.618 | no prefix of the trade log reproduces this row |
+| ranking_daily | 兩陽夾一陰 (two-yang) | row metrics | a prefix reproducing n_trades=25, wins=1, losses=24, win_rate=0.04, profit_factor=0.085, total_R=-17.382, total_pnl_usd=-1738.2, rr_ratio=2.044 | no prefix of the trade log reproduces this row |
+| ranking_daily | TTrades L13 (ttrades-l13) | row metrics | a prefix reproducing n_trades=14, wins=12, losses=2, win_rate=0.8571, profit_factor=9.708, total_R=17.416, total_pnl_usd=4798.65, rr_ratio=1.618 | no prefix of the trade log reproduces this row |
+| ranking_daily | OCS BTC 5m (ocs-btc) | row metrics | a prefix reproducing n_trades=19, wins=6, losses=13, win_rate=0.3158, profit_factor=0.747, total_R=-3.292, total_pnl_usd=-1351.96, rr_ratio=1.618 | no prefix of the trade log reproduces this row |
 | rl_iteration | rl arm | arm metrics | the canonical dollar result | the stored pnl_usd figure |
 | rl_iteration | control arm | arm metrics | the canonical dollar result | the stored pnl_usd figure |
 | weight_optimization | B1 | row metrics | the canonical dollar result | the stored pnl_usd figure |
@@ -24,8 +25,9 @@ amber = a number with no data file to check it against.
 
 - **CRT (crt)** - the numbers cannot be produced from the trade log at all
 - **Stair Pattern (stair-pattern)** - the numbers cannot be produced from the trade log at all
-- **H-Pattern (h-pattern)** - the numbers cannot be produced from the trade log at all
-- **B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1)** - the numbers cannot be produced from the trade log at all
+- **兩陽夾一陰 (two-yang)** - the numbers cannot be produced from the trade log at all
+- **TTrades L13 (ttrades-l13)** - the numbers cannot be produced from the trade log at all
+- **OCS BTC 5m (ocs-btc)** - the numbers cannot be produced from the trade log at all
 - **rl arm** - the report sums the stored pnl_usd field, which for trades closed before the sizing fix was the bare price difference rather than dollars
 - **control arm** - the report sums the stored pnl_usd field, which for trades closed before the sizing fix was the bare price difference rather than dollars
 - **B1** - the report sums the stored pnl_usd field. Trades closed before the sizing fix recorded the bare price difference there, which was dollars only on BTC-USD, so the published dollar figure is not the dollar result.
@@ -67,15 +69,16 @@ amber = a number with no data file to check it against.
 
 ## Verified
 
-- CRT MNQ=F: row metrics
-- B1 BTC-USD: row metrics
-- Stair M2K=F: row metrics
+- B1-3in1 M2K=F: row metrics
+- OCS-BTC-5m BTC-USD: row metrics
+- Two-Yang M2K=F: row metrics
 - H-Pattern BTC-USD: row metrics
-- OCS BTC 5m (ocs-btc): row metrics
-- 兩陽夾一陰 (two-yang): row metrics
-- TTrades L13 (ttrades-l13): row metrics
+- CRT MGC=F: row metrics
+- Stair MGC=F: row metrics
 - TTrades Fractal (ttrades-fractal): row metrics
 - B1 战法 (BTC) (b1-btc): row metrics
+- B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1): row metrics
+- H-Pattern (h-pattern): row metrics
 - 3-Pushes (3-pushes): row metrics
 - RSI Divergence (rsi-div): row metrics
 - 50/20 Pullback (50-20-pullback): row metrics
