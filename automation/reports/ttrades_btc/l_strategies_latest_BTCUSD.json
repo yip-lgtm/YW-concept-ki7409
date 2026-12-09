@@ -1,28 +1,27 @@
 {
-  "ts": "2026-12-09T15:15:19.129766+08:00",
+  "ts": "2026-12-09T16:28:17.300006+08:00",
   "ticker": "BTC-USD",
-  "h4_bars": 176,
-  "m15_bars": 606,
+  "h4_bars": 177,
+  "m15_bars": 610,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "no POI",
-      "detail": "C2 [46806, 47791] misses nearest swing 58753 by 10962",
-      "direction": "long",
+      "stage": "no C2 closure (sweep+reclaim) on C2",
       "strategy": "TTrades-L12",
       "has_levels": false
     },
     "TTrades-L13": {
       "fired": false,
-      "stage": "C2 not an expansion candle (wick too large)",
+      "stage": "C2 already swept the target \u2014 do not chase",
+      "direction": "long",
       "strategy": "TTrades-L13",
       "has_levels": false
     },
     "TTrades-L14": {
       "fired": false,
       "stage": "no POI",
-      "detail": "C2 [47184, 47842] misses nearest swing 60116 by 12274",
-      "direction": "short",
+      "detail": "C2 [46803, 47788] misses nearest swing 58721 by 10932",
+      "direction": "long",
       "closure": "c2_closure",
       "strategy": "TTrades-L14",
       "has_levels": false
