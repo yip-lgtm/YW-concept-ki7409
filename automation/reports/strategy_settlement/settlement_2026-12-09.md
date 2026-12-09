@@ -15,7 +15,7 @@ For each agent, over the **14d** rolling window:
 - `50-20-Pullback`: PF>1.0, WR>35%, RR>1.0, n≥10
 - `CRT`: PF>1.5, WR>35%, RR>1.5, n≥10
 - `H-Pattern`: PF>0.8, WR>30%, RR>1.0, n≥10
-- `OCS-BTC-5m`: PF>0.8, WR>30%, RR>1.0, n≥10
+- `OCS-BTC-5m`: PF>1.1, WR>40%, RR>1.0, n≥7
 - `RSI-Div`: PF>1.0, WR>50%, RR>1.0, n≥5
 - `Stair`: PF>0.8, WR>50%, RR>1.0, n≥10
 - `TTrades-Fractal`: PF>1.0, WR>50%, RR>1.0, n≥5

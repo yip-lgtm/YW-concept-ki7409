@@ -2,16 +2,16 @@
   "_meta": {
     "_comment": "Per-agent settlement threshold overrides — managed by settlement_llm_intervene.py. Applied by daily_settlement.py BEFORE computing promote_ok / demote_ok. Currently empty: no agent has been stuck ≥3 consecutive days in the neutral zone yet (needs 3 days of history).",
     "created": "2026-10-07T13:00:00+00:00",
-    "runs": 60,
-    "last_run": "2026-12-09T01:34:44.230793+00:00",
+    "runs": 61,
+    "last_run": "2026-12-09T01:40:34.463608+00:00",
     "last_applied": 1,
     "last_log": [
       {
-        "agent": "OCS-BTC-5m",
+        "agent": "Two-Yang",
         "action": "relax"
       },
       {
-        "agent": "Two-Yang",
+        "agent": "H-Pattern",
         "action": "error"
       }
     ]
@@ -32,18 +32,18 @@
     "tightened_count": 0
   },
   "Two-Yang": {
-    "last_revised": "2026-11-29T22:29:09.599444+00:00",
+    "last_revised": "2026-12-09T01:40:34.463608+00:00",
     "stuck_days_at_revision": 3,
     "action": "relax",
-    "reasoning": "蠟燭形態策略屬低樣本、high-RR 設計，RR 1.873 已達平均門檻，故放寬 PF、WR 兩項並把 n 下調至 10；PF 0.426 仍反映策略表現偏差，不能再收緊。</think>",
-    "response_raw": "<think>REASONING: 蠟燭形態策略屬低樣本、high-RR 設計，RR 1.873 已達平均門檻，故放寬 PF、WR 兩項並把 n 下調至 10；PF 0.426 仍反映策略表現偏差，不能再收緊。</think>\n\nREASONING: Candle pattern 屬低樣本、high-RR 設計，RR 1.873 已達門檻，故只放寬 PF、WR 兩項並將 min_trades 降至 10，而 PF 0.426 顯示表現仍明顯偏差。\n\n{\n  \"min_PF\": 0.8,\n  \"min_WR\": 0.3,\n  \"min_RR\": 1.0,\n  \"min_trades\": 10,\n  \"action\": \"relax\"\n}",
+    "reasoning": "Candle pattern...",
+    "response_raw": "<think>We need answer exact format, JSON only? User says exact format REASONING one sentence then JSON, despite \"JSON only, 唔好其他文字\" contradictory because REASONING outside JSON required. Likely need output:\n\nREASONING: Candle pattern... \n{\n...\n}\n\nNeed analyze actual data and strategy. Metrics PF .180, WR .083, RR 1.978, n12. We can relax max 2 indicators. Promotion currently PF >1, WR >.5, RR >1, n>=10. Actual RR passes, n passes. Only PF and WR fail, so can relax those two. Need agent-specific thresholds within ranges. Candle pattern low sample count typical, but actual performance terrible. Need perhaps relax WR substantially because candle patterns low win rate, while PF must reflect expectancy and shouldn't relax too much? PF .18 is atrocious. We can tighten? Tighten means making promo",
     "overrides": {
-      "min_PF": 0.8,
+      "min_PF": 1.0,
       "min_WR": 0.3,
       "min_RR": 1.0,
       "min_trades": 10
     },
-    "relaxed_count": 2,
+    "relaxed_count": 1,
     "tightened_count": 0
   },
   "Stair": {
