@@ -2,10 +2,14 @@
   "_meta": {
     "_comment": "Per-agent settlement threshold overrides — managed by settlement_llm_intervene.py. Applied by daily_settlement.py BEFORE computing promote_ok / demote_ok. Currently empty: no agent has been stuck ≥3 consecutive days in the neutral zone yet (needs 3 days of history).",
     "created": "2026-10-07T13:00:00+00:00",
-    "runs": 59,
-    "last_run": "2026-12-08T04:49:26.362526+00:00",
-    "last_applied": 0,
+    "runs": 60,
+    "last_run": "2026-12-09T01:34:44.230793+00:00",
+    "last_applied": 1,
     "last_log": [
+      {
+        "agent": "OCS-BTC-5m",
+        "action": "relax"
+      },
       {
         "agent": "Two-Yang",
         "action": "error"
@@ -155,19 +159,19 @@
     "tightened_count": 2
   },
   "OCS-BTC-5m": {
-    "last_revised": "2026-12-02T00:46:43.230488+00:00",
+    "last_revised": "2026-12-09T01:34:44.230793+00:00",
     "stuck_days_at_revision": 3,
     "action": "relax",
-    "reasoning": "ML/kNN 跑 BTC 24/7 本身 WR 偏低但 RR 1.618 尚可，而 PF 0.755 只差少少就触到全局門檻，所以只放寬 PF 去下限 0.80 同 WR 去 0.30 兩項（保留 RR ≥ 1.0、n ≥ 10 做質素閘），等佢 PF 稍為回升就可以升級。",
-    "response_raw": "<think>The agent: PF 0.755, WR 31.8%, RR 1.618, n=22. Current thresholds PF>1.0, WR>0.5, RR>1.0, n>=10.\n\nWe can relax at most 2 metrics. min_trades can only go down to 5.\n\nCurrent actual: PF 0.755 fails global 1.0. WR 0.318 fails 0.5. RR 1.618 passes 1.0. n 22 passes 10.\n\nRelaxation options: relax PF to 0.80 (within range) — but actual PF is 0.755, below 0.80, so that doesn't unstick. Hmm. PF range hard limit [0.80, 1.50] means cannot set PF below 0.80. So PF cannot be relaxed enough for this agent to pass with PF=0.755. That means PF stays at global (or tighter, e.g. 1.0). So PF must remain ≥ 0.80; but if we set min_PF=0.80, actual 0.755 still fails. So the agent can't be promoted on PF regardless — unless we keep... wait, we want to unstick the agent (allow promotion eventually). But if ",
+    "reasoning": "呢隻 BTC 24/7 ML/kNN 策略結構上 WR 偏低但 RR 高，42.9% WR 配 1.618 RR 已經係正期望（expectancy ≈ +0.12）而且 PF 1.214 實質唔差，所以放寬 WR 門檻同 min_trades 令佢終於升得，並略為收緊 PF 門檻守住質素。",
+    "response_raw": "<think>The agent: PF 1.214, WR 42.9%, RR 1.618, n=7. Current thresholds: PF>1.0, WR>50%, RR>1.0, n>=10. Stuck for 3 days.\n\nNeed per-agent override. Max relax 2 indicators. min_trades floor 5.\n\nStrategy is ML/kNN based, BTC 24/7, different session profile. Hmm, WR 42.9% for high-RR strategies is normal. The conflict mentions 50-20-Pullback is high-RR/low-WR designed. For ML/kNN on BTC 24/7, WR threshold of 50% may be too strict since it has high RR.\n\nActual metrics are genuinely decent: PF 1.214, RR 1.618, WR 42.9%. Profit factor 1.214 with RR 1.618 implies WR around 1.214/1.618... expectancy = WR*RR - (1-WR) = 0.429*1.618 - 0.571 = 0.694 - 0.571 = 0.123 positive. So the strategy is actually profitable — the WR 50% gate is blocking a profitable profile.\n\nSo relax: WR threshold (e.g., 0.40) ",
     "overrides": {
-      "min_PF": 0.8,
-      "min_WR": 0.3,
+      "min_PF": 1.1,
+      "min_WR": 0.4,
       "min_RR": 1.0,
-      "min_trades": 10
+      "min_trades": 7
     },
     "relaxed_count": 2,
-    "tightened_count": 0
+    "tightened_count": 1
   },
   "TTrades-Fractal": {
     "last_revised": "2026-11-24T02:45:19.886965+00:00",
