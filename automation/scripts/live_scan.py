@@ -181,18 +181,28 @@ B1_TICKERS = {"MNQ=F", "MGC=F", "BTC-USD"}
 # difference is $0.10 on ~$4,140, and every sample was inside 0.05%.)
 ARGON_GOLD_TICKERS = {"GC=F"}
 
+# --- 13x4 parameter search (2026-12-09) ---------------------------------------
+# Applied winners from
+#   automation/reports/strategy_ranking/13x4_parameter_search_2026-12-08/
+#   parameter_optimization_summary.csv
+# (13 strategies x 4 futures x 60 calendar days of 5m bars; 45-day training
+# in three 15-day folds, 15-day holdout used once, $5 round-turn cost.)
+#
+# Only the strategies that had an exposed, searched parameter are listed.
+# The remaining nine stay on their repository defaults, exactly as the
+# search reported them.
 # Strategy name → (detector_fn, required_args, weight, timeframe)
 STRATEGIES = {
     "H-Pattern":     {"fn": "h_pattern",     "args": {}, "weight": 1.2, "tf": "5m"},
     "3-Pushes":      {"fn": "3_pushes",      "args": {}, "weight": 1.0, "tf": "5m"},
-    "Two-Yang":      {"fn": "two_yang",      "args": {}, "weight": 0.8, "tf": "15m"},
-    "RSI-Div":       {"fn": "rsi_div",       "args": {"resample_15m": True}, "weight": 0.7, "tf": "15m", "llm_optimized": True},  # LLM-iter 2026-08-25: weight 1.1→0.7, 15min, +EMA+vol
-    "50-20-Pullback":{"fn": "pb_5020",       "args": {}, "weight": 1.0, "tf": "5m"},
+    "Two-Yang":      {"fn": "two_yang",      "args": {"body_ratio": 0.2, "allow_short": True}, "weight": 0.8, "tf": "15m"},
+    "RSI-Div":       {"fn": "rsi_div",       "args": {"resample_15m": True, "lookback": 20, "ema_filter": True, "volume_filter": True, "min_strength": 40}, "weight": 0.7, "tf": "15m", "llm_optimized": True},  # LLM-iter 2026-08-25: weight 1.1→0.7, 15min, +EMA+vol
+    "50-20-Pullback":{"fn": "pb_5020",       "args": {"lookback": 50}, "weight": 1.0, "tf": "5m"},
     "Stair":         {"fn": "stair",         "args": {}, "weight": 0.9, "tf": "5m"},
     "B1":            {"fn": "b1",            "args": {}, "weight": 1.0, "tf": "5m/15min/1h", "llm_optimized": True},
     "B1-3in1":       {"fn": "b1_3in1",       "args": {}, "weight": 1.0, "tf": "5m", "llm_optimized": True, "multi_asset": True},
     "Kell-Cycle":    {"fn": "kell",          "args": {}, "weight": 0.9, "tf": "5m"},
-    "CRT":           {"fn": "crt",           "args": {"needs_4h": True, "use_last_raid": True, "max_raid_depth_pct": 1.0}, "weight": 1.1, "tf": "5m+4h"},
+    "CRT":           {"fn": "crt",           "args": {"needs_4h": True, "use_last_raid": False, "max_raid_depth_pct": 0.1, "mss_bars": 1, "min_crt_range_pct": None}, "weight": 1.1, "tf": "5m+4h"},
     "OCS-BTC-5m":    {"fn": "ocs",           "args": {"needs_btc": True}, "weight": 1.0, "tf": "5m"},
     # Argon Gold SOP (docs/21): 15M box + M5 confirmation, gold only.
     # The absolute $5.00 stop cap in the SOP is spot-gold dollars; on MGC=F
@@ -221,6 +231,15 @@ for _sname, _cfg in STRATEGIES.items():
         _cfg["min_strength"] = int(_ov["min_strength"])
     if _ov.get("resample_tf"):
         _cfg.setdefault("args", {})["resample_tf"] = _ov["resample_tf"]
+
+# 13x4 parameter search (2026-12-09): min_strength is declared per strategy
+# in args. Lift it onto the strategy entry so the signal-build gate can
+# read it, and so the existing strategy_overrides path (which also sets
+# min_strength) stays live instead of dead config.
+for _sname, _cfg in STRATEGIES.items():
+    _ms = _cfg.get("args", {}).get("min_strength")
+    if isinstance(_ms, int):
+        _cfg["min_strength"] = int(_ms)
 
 # Data-driven overrides take precedence over LLM-proposed ones: the model
 # decides from realised PF/WR/RR with Bayesian shrinkage, the LLM only vetoes.
@@ -1301,12 +1320,30 @@ def run_detector(name: str, cfg: dict, ticker: str, data: dict) -> dict:
                     "Open": "first", "High": "max", "Low": "min",
                     "Close": "last", "Volume": "sum"
                 }).dropna()
-                res = detect_rsi_divergence(df_rsi)
+                _ra = cfg.get("args", {})
+                res = detect_rsi_divergence(
+                    df_rsi,
+                    lookback=int(_ra.get("lookback", 20)),
+                    ema_filter=bool(_ra.get("ema_filter", True)),
+                    volume_filter=bool(_ra.get("volume_filter", True)))
             else:
-                res = detect_rsi_divergence(df, ticker=ticker)
+                _ra = cfg.get("args", {})
+                res = detect_rsi_divergence(
+                    df,
+                    lookback=int(_ra.get("lookback", 20)),
+                    ema_filter=bool(_ra.get("ema_filter", True)),
+                    volume_filter=bool(_ra.get("volume_filter", True)),
+                    ticker=ticker)
             out["last_close"] = float(df["Close"].iloc[-1]) if not df.empty else 0
         elif cfg["fn"] == "pb_5020":
-            res = detect_5020_pullback(df, ticker=ticker)
+            # 13x4 parameter search: lookback is the window the last
+            # golden/death cross is searched for (same semantics as the
+            # search used). It was never passed through before, so the
+            # search's lookback could not have been applied live.
+            res = detect_5020_pullback(
+                df,
+                lookback=int(cfg.get("args", {}).get("lookback", 30)),
+                ticker=ticker)
             out["last_close"] = float(df["Close"].iloc[-1]) if not df.empty else 0
         elif cfg["fn"] == "stair":
             res = detect_stair_pattern(df, ticker=ticker)
@@ -1651,6 +1688,14 @@ def main() -> int:
         if det.get("skip"):
             continue
         if "err" in det:
+            continue
+        # 13x4 parameter search: min_strength is a floor on the detector's
+        # own strength, applied before the LLM grades the signal — the
+        # same order the parameter search used. Only strategies that
+        # declare it are affected (today: RSI-Div).
+        _ms = STRATEGIES.get(det.get("strategy"), {}).get("min_strength")
+        if _ms is not None and int(det.get("strength") or 0) < int(_ms):
+            print(f"    [skip] strength {det.get('strength')} < min_strength {_ms}")
             continue
         # OCS already has vote/conf
         if det.get("strategy") == "OCS-BTC-5m":
