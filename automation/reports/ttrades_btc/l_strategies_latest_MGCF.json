@@ -1,37 +1,54 @@
 {
-  "ts": "2026-12-10T02:58:59.821387+08:00",
+  "ts": "2026-12-10T06:28:43.673404+08:00",
   "ticker": "MGC=F",
-  "h4_bars": 150,
-  "m15_bars": 516,
+  "h4_bars": 151,
+  "m15_bars": 528,
   "strategies": {
     "TTrades-L12": {
-      "fired": false,
-      "stage": "CISD not confirmed",
-      "detail": "no break",
-      "direction": "short",
+      "fired": true,
+      "strategy": "TTrades-L12",
+      "direction": "long",
+      "stage": "all L12 gates passed",
       "poi": {
         "found": true,
         "basis": "structural pivots",
-        "prior_extreme": 3848.0,
+        "prior_extreme": 3662.800048828125,
         "swing_levels": [
-          3803.39990234375,
-          3809.39990234375,
-          3820.800048828125,
-          3826.300048828125,
-          3848.0
+          3662.800048828125,
+          3760.39990234375,
+          3771.5,
+          3777.800048828125,
+          3781.300048828125
         ],
-        "pivot_count": 24,
+        "pivot_count": 23,
         "fvg_count": 15
       },
+      "poi_note": "C2 range [3742, 3879] contains swing 3760",
       "cisd": {
-        "confirmed": false,
-        "opposing_open": 3621.10009765625,
-        "series_length": 3,
-        "last_close": 3806.39990234375,
-        "reason": "no break"
+        "confirmed": true,
+        "opposing_open": 3637.199951171875,
+        "series_length": 1,
+        "last_close": 3858.699951171875,
+        "reason": "cisd_long"
       },
-      "strategy": "TTrades-L12",
-      "has_levels": false
+      "c2_eq": 3810.25,
+      "c2_high": 3879.0,
+      "c2_low": 3741.5,
+      "c2_close": 3876.5,
+      "c3_close": 3858.699951171875,
+      "swing_level": 3741.5,
+      "entry_ref": 3858.699951171875,
+      "target_r": 2.0,
+      "has_levels": true,
+      "entry": 3858.7,
+      "sl": 3735.52,
+      "t1": 3981.88,
+      "t2_close": 4058.01,
+      "t3": 4181.19,
+      "risk": 123.18,
+      "sl_basis": "beyond protected swing (C2/C3 extreme)",
+      "sl_buffer": 5.98,
+      "atr_h4": 39.89
     },
     "TTrades-L13": {
       "fired": false,
@@ -41,8 +58,7 @@
     },
     "TTrades-L14": {
       "fired": false,
-      "stage": "CISD not confirmed",
-      "detail": "no break",
+      "stage": "prior high too close to be worth trading",
       "direction": "short",
       "closure": "c2_closure",
       "strategy": "TTrades-L14",
