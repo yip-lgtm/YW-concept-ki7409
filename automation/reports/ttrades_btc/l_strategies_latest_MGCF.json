@@ -1,8 +1,8 @@
 {
-  "ts": "2026-12-09T12:25:37.047222+08:00",
+  "ts": "2026-12-09T13:13:34.956871+08:00",
   "ticker": "MGC=F",
-  "h4_bars": 152,
-  "m15_bars": 550,
+  "h4_bars": 146,
+  "m15_bars": 445,
   "strategies": {
     "TTrades-L12": {
       "fired": true,
@@ -12,9 +12,9 @@
       "poi": {
         "found": true,
         "basis": "structural pivots",
-        "prior_extreme": 3653.800048828125,
+        "prior_extreme": 3653.5,
         "swing_levels": [
-          3653.800048828125,
+          3653.5,
           3654.0,
           3662.800048828125,
           3771.5,
@@ -26,29 +26,29 @@
       "poi_note": "C2 range [3774, 3796] contains swing 3778",
       "cisd": {
         "confirmed": true,
-        "opposing_open": 3657.5,
+        "opposing_open": 3637.199951171875,
         "series_length": 1,
-        "last_close": 3807.89990234375,
+        "last_close": 3802.39990234375,
         "reason": "cisd_long"
       },
       "c2_eq": 3785.300048828125,
       "c2_high": 3796.300048828125,
       "c2_low": 3774.300048828125,
-      "c2_close": 3786.199951171875,
-      "c3_close": 3807.89990234375,
+      "c2_close": 3794.0,
+      "c3_close": 3802.39990234375,
       "swing_level": 3774.300048828125,
-      "entry_ref": 3807.89990234375,
+      "entry_ref": 3802.39990234375,
       "target_r": 2.0,
       "has_levels": true,
-      "entry": 3807.9,
-      "sl": 3768.75,
-      "t1": 3847.05,
-      "t2_close": 3871.24,
-      "t3": 3910.39,
-      "risk": 39.15,
+      "entry": 3802.4,
+      "sl": 3769.14,
+      "t1": 3835.66,
+      "t2_close": 3856.22,
+      "t3": 3889.49,
+      "risk": 33.26,
       "sl_basis": "beyond protected swing (C2/C3 extreme)",
-      "sl_buffer": 5.55,
-      "atr_h4": 36.98
+      "sl_buffer": 5.16,
+      "atr_h4": 34.43
     },
     "TTrades-L13": {
       "fired": false,
@@ -58,10 +58,7 @@
     },
     "TTrades-L14": {
       "fired": false,
-      "stage": "CISD not confirmed",
-      "detail": "no break",
-      "direction": "short",
-      "closure": "c3_closure",
+      "stage": "no sweep and no body break \u2014 outside the model, no subjective fill",
       "strategy": "TTrades-L14",
       "has_levels": false
     }
