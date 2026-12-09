@@ -59,7 +59,10 @@ COOLDOWN_BARS = 12
 STOP_USD = 100.0
 TARGET_USD = 150.0
 COST_SCENARIOS = [0.0, 2.0, 5.0]  # assumed round-turn cost per one contract, not a broker quote
-RETRIEVED_AT = pd.Timestamp("2026-12-08T12:17:05Z")
+RETRIEVED_AT = pd.Timestamp(os.environ.get("BACKTEST_END_UTC", "2026-12-08T12:17:05Z"))
+if RETRIEVED_AT.tzinfo is None:
+    raise ValueError("BACKTEST_END_UTC must include a timezone, preferably Z/UTC.")
+RETRIEVED_AT = RETRIEVED_AT.tz_convert("UTC")
 START_CUT = RETRIEVED_AT - pd.Timedelta(days=60)
 END_CUT = RETRIEVED_AT
 
@@ -136,6 +139,10 @@ def download_daily(ticker: str) -> tuple[pd.DataFrame, dict]:
         x = x.sort_index()
         x = x[~x.index.duplicated(keep="last")]
         x = x.dropna(subset=["Open", "High", "Low", "Close"])
+        # Daily Yahoo bars are labelled by session date. Exclude the cutoff
+        # date itself so an incomplete current-session candle cannot leak.
+        x = x.loc[x.index < END_CUT.tz_convert(TZ).normalize()]
+        rec["daily_cutoff_rule"] = "exclude cutoff New York calendar date; use only prior dated daily bars"
         rec.update({"status": "ok", "rows": int(len(x)),
                     "first_et": str(x.index.min()) if len(x) else None,
                     "last_et": str(x.index.max()) if len(x) else None})
@@ -479,7 +486,7 @@ def write_outputs(all_summary: list[dict], all_trades: list[dict], data_manifest
         "window_calendar_days": 60, "start_cut_utc": START_CUT.isoformat(),
         "end_cut_utc": END_CUT.isoformat(), "timezone_display": TZ,
         "signal_interval": "5m", "execution_fill": "next available 5m bar open after closed signal bar",
-        "price_data": "Yahoo Finance via yfinance; 5m period=60d, interval=5m, auto_adjust=True; cached files retrieved at the inherited 2026-12-08T12:17:05Z snapshot",
+        "price_data": f"Yahoo Finance via yfinance; 5m period=60d, interval=5m, auto_adjust=True; common cutoff {END_CUT.isoformat()}",
         "warmup_data": daily_manifest,
         "input_5m_files": data_manifest,
         "symbols_usd_per_point": {k: v["mult"] for k, v in SYMBOLS.items()},
@@ -497,7 +504,7 @@ def write_outputs(all_summary: list[dict], all_trades: list[dict], data_manifest
             "Yahoo continuous futures may not match tradable specific expiries or the actual roll and does not provide historical bid/ask or fees.",
         "Cooldown is 12 signal bars and maximum holding is 48 bars, so trades may overlap within a strategy-symbol cell; exit-time drawdown is not a single-position equity curve.",
             "Results are separate strategy-symbol tests, not a combined portfolio.",
-            "No parameter optimization, out-of-sample period split, or robustness regime analysis was requested or performed.",
+            "This file records the baseline run only; parameter optimization and holdout comparison are in parameter_optimization_report.md.",
         ],
         "output_files": ["summary_13x4.csv", "trade_log.csv", "pnl_heatmap.png", "report.md"],
     }
@@ -543,7 +550,7 @@ def write_report(df: pd.DataFrame, data_manifest: dict, daily_manifest: list[dic
     lines = [
         "# 13 策略 × MNQ、MGC、MBT、M2K：60 日回測",
         "",
-        f"回測樣本為 **{START_CUT.tz_convert(TZ).strftime('%Y-%m-%d %H:%M %Z')} 至 {END_CUT.tz_convert(TZ).strftime('%Y-%m-%d %H:%M %Z')}**，共 60 個日曆日。訊號週期沿用倉庫設定的 5 分鐘。資料截點以 2026-12-08 12:17:05 UTC 的共同快照為準。策略×商品共 52 格；按 A 方案，沒有明確可執行規則或不適用的組合列為 N/A。",
+        f"回測樣本為 **{START_CUT.tz_convert(TZ).strftime('%Y-%m-%d %H:%M %Z')} 至 {END_CUT.tz_convert(TZ).strftime('%Y-%m-%d %H:%M %Z')}**，共 60 個日曆日。訊號週期沿用倉庫設定的 5 分鐘。資料截點為 {END_CUT.strftime('%Y-%m-%d %H:%M:%S UTC')}。策略×商品共 52 格；按 A 方案，沒有明確可執行規則或不適用的組合列為 N/A。",
         "",
         "## 回測結果",
         "",

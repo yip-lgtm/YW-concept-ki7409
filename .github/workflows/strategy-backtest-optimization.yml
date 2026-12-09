@@ -1,0 +1,137 @@
+name: 13-Strategy Backtest and Parameter Optimization
+
+on:
+  workflow_dispatch:
+    inputs:
+      as_of_utc:
+        description: 'Optional common cutoff in ISO-8601 with timezone; leave blank for now (Yahoo retains about 60 days of 5m data)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: strategy-backtest-optimization-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  backtest-and-optimize:
+    name: Fetch data, run 13x4 baseline, optimize and validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      BACKTEST_DIR: automation/reports/strategy_ranking/13x4_parameter_search_2026-12-08
+      YAHOO_CACHE_DIR: .ci-strategy-market-data
+      BACKTEST_OUTPUT_DIR: .ci-strategy-backtest-results
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: automation/requirements.txt
+
+      - name: Install project dependencies
+        run: python -m pip install -r automation/requirements.txt
+
+      - name: Choose common UTC cutoff
+        id: cutoff
+        env:
+          REQUESTED_END_UTC: ${{ inputs.as_of_utc }}
+        run: |
+          set -euo pipefail
+          if [ -n "$REQUESTED_END_UTC" ]; then
+            end_utc="$REQUESTED_END_UTC"
+          else
+            end_utc="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          fi
+          python - "$end_utc" <<'PY'
+          import sys
+          import pandas as pd
+          value = pd.Timestamp(sys.argv[1])
+          if value.tzinfo is None:
+              raise SystemExit('as_of_utc must include a timezone, preferably Z/UTC')
+          if value.tz_convert('UTC') > pd.Timestamp.now(tz='UTC') + pd.Timedelta(minutes=5):
+              raise SystemExit('as_of_utc cannot be in the future')
+          PY
+          echo "end_utc=$end_utc" >> "$GITHUB_OUTPUT"
+          echo "Common snapshot cutoff: $end_utc"
+
+      - name: Fetch and validate four futures data sets
+        env:
+          BACKTEST_END_UTC: ${{ steps.cutoff.outputs.end_utc }}
+        run: |
+          set -euo pipefail
+          python "$BACKTEST_DIR/prepare_market_data.py" \
+            --end-utc "$BACKTEST_END_UTC" \
+            --output-dir "$YAHOO_CACHE_DIR"
+
+      - name: Run 60-day 13-strategy x 4-contract baseline
+        env:
+          BACKTEST_END_UTC: ${{ steps.cutoff.outputs.end_utc }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$BACKTEST_OUTPUT_DIR"
+          python -u "$BACKTEST_DIR/backtest_13x4.py" 2>&1 \
+            | tee "$BACKTEST_OUTPUT_DIR/baseline_run.log"
+
+      - name: Run bounded training search and 15-day holdout
+        env:
+          BACKTEST_END_UTC: ${{ steps.cutoff.outputs.end_utc }}
+        run: |
+          set -euo pipefail
+          python -u "$BACKTEST_DIR/optimize_strategy_params.py" 2>&1 \
+            | tee "$BACKTEST_OUTPUT_DIR/parameter_search_progress.log"
+
+      - name: Validate reports and candidate ledger
+        run: |
+          set -euo pipefail
+          python - "$BACKTEST_OUTPUT_DIR" <<'PY'
+          import json
+          import pathlib
+          import sys
+          import pandas as pd
+
+          out = pathlib.Path(sys.argv[1])
+          required = [
+              'report.md', 'summary_13x4.csv', 'trade_log.csv', 'pnl_heatmap.png',
+              'run_manifest.json', 'parameter_optimization_report.md',
+              'parameter_optimization_summary.csv', 'parameter_search_trials.csv',
+              'parameter_optimization_manifest.json',
+          ]
+          missing = [name for name in required if not (out / name).is_file()]
+          if missing:
+              raise SystemExit(f'Missing output files: {missing}')
+
+          summary = pd.read_csv(out / 'parameter_optimization_summary.csv')
+          trials = pd.read_csv(out / 'parameter_search_trials.csv')
+          manifest = json.loads((out / 'parameter_optimization_manifest.json').read_text())
+          if len(summary) != 13:
+              raise SystemExit(f'Expected 13 strategy rows, got {len(summary)}')
+          if len(trials) != 48:
+              raise SystemExit(f'Expected 48 candidate records, got {len(trials)}')
+          if manifest['split']['holdout_used_for_selection'] is not False:
+              raise SystemExit('Holdout must not be used for parameter selection')
+          if set(trials['strategy']) != set(manifest['candidate_grids']):
+              raise SystemExit('Candidate ledger and declared grids do not match')
+          if not summary['strategy'].is_unique:
+              raise SystemExit('Strategy summary contains duplicate strategy rows')
+          print('Validated 13 strategy rows, 48 candidate records, and holdout isolation.')
+          PY
+
+      - name: Upload baseline and optimization artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 13x4-backtest-optimization-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .ci-strategy-backtest-results/
+            .ci-strategy-market-data/market_data_manifest.json
+          if-no-files-found: warn
+          retention-days: 30
