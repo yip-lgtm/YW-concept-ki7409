@@ -229,6 +229,21 @@ def rolling_knn(features: pd.DataFrame, labels: pd.Series, k: int = 7,
     return out
 
 
+def compute_atr_series(df: pd.DataFrame, period: int = 14) -> pd.Series:
+    """Rolling ATR series: mean of the true range over the last `period` bars.
+
+    Shared by this module's own main() and by live_scan's OCS branch so the
+    two paths cannot drift apart. live_scan used to pass df["ATR"], a column
+    that nothing ever assigns, so the OCS detector raised KeyError there.
+    """
+    tr = pd.concat([
+        df["High"] - df["Low"],
+        (df["High"] - df["Close"].shift(1)).abs(),
+        (df["Low"] - df["Close"].shift(1)).abs()
+    ], axis=1).max(axis=1)
+    return tr.rolling(period).mean()
+
+
 def compute_signal(knn_result: pd.Series, features: pd.DataFrame,
                    close: pd.Series, atr: pd.Series) -> dict:
     """Compute final signal from KNN + filters."""
@@ -308,12 +323,7 @@ def main():
     knn = rolling_knn(feats, labels, K, min_train=30)
 
     # ATR
-    tr = pd.concat([
-        df["High"] - df["Low"],
-        (df["High"] - df["Close"].shift(1)).abs(),
-        (df["Low"] - df["Close"].shift(1)).abs()
-    ], axis=1).max(axis=1)
-    atr = tr.rolling(14).mean()
+    atr = compute_atr_series(df)
 
     sig = compute_signal(knn.iloc[-1], feats, df["Close"], atr)
     print(f"\n[OCS] Last signal: {sig}")

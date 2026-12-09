@@ -1251,7 +1251,7 @@ def run_detector(name: str, cfg: dict, ticker: str, data: dict) -> dict:
                 out["present"] = False
                 out["skip"] = "BTC only"
                 return out
-            from ocs_btc_5m import compute_features, label_future, rolling_knn
+            from ocs_btc_5m import compute_features, label_future, rolling_knn, compute_atr_series
             df = data.get("df_5m")
             if df is None or len(df) < 200:
                 out["present"] = False
@@ -1267,7 +1267,12 @@ def run_detector(name: str, cfg: dict, ticker: str, data: dict) -> dict:
             # run, so OCS-BTC-5m never produced a signal in the live path.
             # min_train=30 matches the call in ocs_btc_5m.py own main().
             knn = rolling_knn(feats, labels, k=OCS_K, min_train=30)
-            sig = ocs_compute_signal(knn.iloc[-1], feats, df["Close"], df["ATR"])
+            # compute_signal reads atr.iloc[-1], so it needs the ATR
+            # series. df["ATR"] was never assigned anywhere in live_scan, so
+            # this branch raised KeyError('ATR') on every run. Use the
+            # module's own helper so the two paths cannot drift apart.
+            atr_series = compute_atr_series(df)
+            sig = ocs_compute_signal(knn.iloc[-1], feats, df["Close"], atr_series)
             out.update(sig)
             out["present"] = sig.get("signal") in ("buy", "sell")
             return out
