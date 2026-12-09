@@ -1,14 +1,36 @@
 {
   "agent": "OCS-BTC-5m",
   "level": 1,
-  "realised_usd": -238.2,
-  "last_day": "2026-12-08",
-  "positions": [],
+  "realised_usd": 70.8,
+  "last_day": "2026-12-09",
+  "positions": [
+    {
+      "id": "OCS-BTC-5m|BTC-USD|short|2026-12-09 17:55:00+00:00",
+      "strategy": "OCS-BTC-5m",
+      "ticker": "BTC-USD",
+      "direction": "short",
+      "entry": 50798.421875,
+      "sl": 51070.490625,
+      "t1": 50526.353125,
+      "t2": 50358.2146375,
+      "t3": 50086.1458875,
+      "sl_dist": 272.06874999999854,
+      "units": 0.36755415680779413,
+      "usd_per_point": 1.0,
+      "risk_usd": 100.0,
+      "atr": 170.04296875,
+      "opened": "2026-12-09 17:55:00+00:00",
+      "opened_bar": "2026-12-09 17:55:00+00:00",
+      "reason": "",
+      "mark": 50744.9296875,
+      "unrealised_usd": 19.661275872366925
+    }
+  ],
   "cursors": {
-    "BTC-USD": "2026-12-09 04:30:00+00:00"
+    "BTC-USD": "2026-12-09 18:25:00+00:00"
   },
   "cooldowns": {
-    "BTC-USD|live_scan": 4067
+    "BTC-USD|live_scan": 4247
   },
   "days": {
     "2026-11-09": {
@@ -309,8 +331,24 @@
       "pnl_usd": -238.2,
       "wins": 1,
       "losses": 4,
+      "old_level": 1,
+      "new_level": 1,
+      "action": "hold",
+      "reason": "n=5, PF 0.405, WR 20% \u2014 did not qualify",
+      "provisional": false
+    },
+    "2026-12-09": {
+      "n": 10,
+      "PF": 1.618,
+      "WR": 0.5,
+      "RR": 1.618,
+      "pnl_usd": 309.0,
+      "wins": 5,
+      "losses": 5,
       "provisional": true
     }
   },
-  "settled_days": []
+  "settled_days": [
+    "2026-12-08"
+  ]
 }

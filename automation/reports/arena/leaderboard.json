@@ -1,7 +1,7 @@
 {
-  "day": "2026-12-07",
-  "live_day": "2026-12-08",
-  "generated_at": "2026-12-09T04:35:22.322510+00:00",
+  "day": "2026-12-08",
+  "live_day": "2026-12-09",
+  "generated_at": "2026-12-09T18:25:27.113338+00:00",
   "rules": {
     "_meta": {
       "_comment": "Arena rules \u2014 the 15 strategy agents trade each other on virtual accounts. This is a PAPER competition: it never places a broker order, it only moves numbers in its own account files. The governance ladder in strategy_levels.json is NOT touched by the arena; the arena keeps its own level counter so the live promotion rules (n>=10 over 14 days, 2 consecutive days) stay intact.",
@@ -48,9 +48,9 @@
     {
       "agent": "TTrades-Fractal",
       "level": 8,
-      "level_before": 7,
-      "action": "promote",
-      "reason": "PF 99.0 > 1.0, WR 100%, n=1",
+      "level_before": 8,
+      "action": "hold",
+      "reason": "no settled day yet",
       "equity_usd": 919.51,
       "live": {
         "n": 0,
@@ -65,12 +65,12 @@
       "open_positions": 0,
       "unrealised_usd": 0,
       "today": {
-        "n": 1,
-        "PF": 99.0,
-        "WR": 1.0,
-        "RR": 99.0,
-        "pnl_usd": 62.0,
-        "wins": 1,
+        "n": 0,
+        "PF": 0.0,
+        "WR": 0.0,
+        "RR": 0.0,
+        "pnl_usd": 0,
+        "wins": 0,
         "losses": 0
       },
       "instruments": [],
@@ -387,12 +387,45 @@
       "rank": 11
     },
     {
+      "agent": "OCS-BTC-5m",
+      "level": 1,
+      "level_before": 1,
+      "action": "hold",
+      "reason": "n=5, PF 0.405, WR 20% \u2014 did not qualify",
+      "equity_usd": 90.46,
+      "live": {
+        "n": 10,
+        "PF": 1.618,
+        "WR": 0.5,
+        "RR": 1.618,
+        "pnl_usd": 309.0,
+        "wins": 5,
+        "losses": 5
+      },
+      "realised_usd": 70.8,
+      "open_positions": 1,
+      "unrealised_usd": 19.66,
+      "today": {
+        "n": 5,
+        "PF": 0.405,
+        "WR": 0.2,
+        "RR": 1.618,
+        "pnl_usd": -238.2,
+        "wins": 1,
+        "losses": 4
+      },
+      "instruments": [
+        "BTC-USD"
+      ],
+      "rank": 12
+    },
+    {
       "agent": "TTrades-L13",
       "level": 1,
       "level_before": 1,
       "action": "hold",
       "reason": "no settled day yet",
-      "equity_usd": 9763.91,
+      "equity_usd": 8750.27,
       "live": {
         "n": 0,
         "PF": 0.0,
@@ -404,7 +437,7 @@
       },
       "realised_usd": -600.0,
       "open_positions": 1,
-      "unrealised_usd": 10363.91,
+      "unrealised_usd": 9350.27,
       "today": {
         "n": 0,
         "PF": 0.0,
@@ -417,7 +450,7 @@
       "instruments": [
         "BTC-USD"
       ],
-      "rank": 12
+      "rank": 13
     },
     {
       "agent": "TTrades-L12",
@@ -425,7 +458,7 @@
       "level_before": 1,
       "action": "hold",
       "reason": "no settled day yet",
-      "equity_usd": 195.41,
+      "equity_usd": 135.54,
       "live": {
         "n": 0,
         "PF": 0.0,
@@ -437,7 +470,7 @@
       },
       "realised_usd": -400.0,
       "open_positions": 1,
-      "unrealised_usd": 595.41,
+      "unrealised_usd": 535.54,
       "today": {
         "n": 0,
         "PF": 0.0,
@@ -450,37 +483,6 @@
       "instruments": [
         "MNQ=F"
       ],
-      "rank": 13
-    },
-    {
-      "agent": "OCS-BTC-5m",
-      "level": 1,
-      "level_before": 1,
-      "action": "hold",
-      "reason": "no settled day yet",
-      "equity_usd": -238.2,
-      "live": {
-        "n": 5,
-        "PF": 0.405,
-        "WR": 0.2,
-        "RR": 1.618,
-        "pnl_usd": -238.2,
-        "wins": 1,
-        "losses": 4
-      },
-      "realised_usd": -238.2,
-      "open_positions": 0,
-      "unrealised_usd": 0,
-      "today": {
-        "n": 0,
-        "PF": 0.0,
-        "WR": 0.0,
-        "RR": 0.0,
-        "pnl_usd": 0,
-        "wins": 0,
-        "losses": 0
-      },
-      "instruments": [],
       "rank": 14
     },
     {
