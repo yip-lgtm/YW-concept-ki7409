@@ -1,0 +1,14 @@
+strategy,status,applicable_symbols,selected_params,train_n,train_net_after_5,train_avg_net_per_trade,train_pf_after_5,fold_avg_net_scores,holdout_n,holdout_net_after_5,holdout_avg_net_per_trade,holdout_pf_after_5,baseline_holdout_n,baseline_holdout_net_after_5,baseline_holdout_pf_after_5,candidate_count,eligible_candidate_count
+Two-Yang-One-Yin,Optimized within declared grid,"MNQ=F, MGC=F, MBT=F, M2K=F","{""body_ratio"": 0.2, ""allow_short"": true}",1340.0,-4148.003173828125,-3.095524756588153,0.9298191662537004,"[-3.697723943536932, 2.91011016502809, -6.57354045885181]",407.0,2463.004638671875,6.051608448825245,1.143056536806092,218.0,200.50341796875,1.0208825103439065,8.0,8.0
+RSI-Divergence,Optimized within declared grid,"MNQ=F, MGC=F, MBT=F, M2K=F","{""lookback"": 20, ""ema_filter"": true, ""volume_filter"": true, ""min_strength"": 40}",1106.0,-5843.4814453125,-5.2834371114941225,0.8790832722756458,"[-10.143178173953006, -2.3245514094480995, -1.5153665382768855]",318.0,-1722.494873046875,-5.416650544172563,0.8879823525192218,697.0,-4546.508544921875,0.8674158894473792,16.0,16.0
+50-20-Pullback,Optimized within declared grid,"MNQ=F, MGC=F, MBT=F, M2K=F","{""lookback"": 50}",2020.0,-11039.518310546875,-5.465108074528156,0.8736962118486502,"[-1.4187180333857914, -8.265073845185428, -4.957939742138824]",507.0,788.994873046875,1.5562029054178994,1.0360897875182398,383.0,-567.5009765625,0.966890252889132,5.0,5.0
+CRT,Optimized within declared grid,"MNQ=F, MGC=F, MBT=F, M2K=F","{""max_raid_depth_pct"": 0.1, ""mss_bars"": 1, ""use_last_raid"": false, ""min_crt_range_pct"": null}",2234.0,6188.48681640625,2.77013733948355,1.0704061170759682,"[7.350940174661624, -4.1121641416807435, 6.246344672309028]",420.0,-288.500244140625,-0.6869053431919643,0.9829973893149464,703.0,3550.492919921875,1.1175874037492308,16.0,8.0
+Argon Gold SOP,No eligible parameter set: minimum sample/fold floor not met,MGC=F,,,,,,,,,,,,,,3.0,0.0
+TTFM,N/A: no distinct executable TTFM rule set; TTrades is not substituted.,,,,,,,,,,,,,,,,
+YW Indicator,N/A: no executable YW Indicator rule set; B1 is not substituted.,,,,,,,,,,,,,,,,
+OCS BTC 5m,N/A: BTC-USD-specific implementation is not ported to these futures.,,,,,,,,,,,,,,,,
+TTrades Model,No trades in baseline on MNQ/MGC/M2K; MBT daily history insufficient. Repository provides no exposed tuning parameters for this adaptation.,,,,,,,,,,,,,,,,
+H-Pattern,Fixed: detector thresholds are hard-coded; no search parameter is exposed.,,,,,,,,,,,,,,,,
+3-Pushes,Fixed: detector thresholds are hard-coded; no search parameter is exposed.,,,,,,,,,,,,,,,,
+Stair-Pattern,Fixed: detector thresholds are hard-coded; no search parameter is exposed.,,,,,,,,,,,,,,,,
+Kell-Cycle,Fixed: detector thresholds are hard-coded; no search parameter is exposed.,,,,,,,,,,,,,,,,

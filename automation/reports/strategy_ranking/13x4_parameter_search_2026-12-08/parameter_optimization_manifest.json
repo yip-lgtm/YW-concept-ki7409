@@ -1,0 +1,293 @@
+{
+  "created_utc": "2026-12-08T19:10:01.707192+00:00",
+  "data_snapshot": "Same cached 60d Yahoo 5m files as baseline report.",
+  "strategy_level_shared_params": true,
+  "fixed_execution": {
+    "stop_usd": 100.0,
+    "target_usd": 150.0,
+    "cooldown_bars": 12,
+    "max_holding_bars": 48,
+    "round_turn_cost_usd": 5.0
+  },
+  "split": {
+    "training_calendar_days": 45,
+    "holdout_calendar_days": 15,
+    "train_folds_calendar_days": [
+      15,
+      15,
+      15
+    ],
+    "holdout_used_for_selection": false
+  },
+  "selection_objective": "Maximize mean across three training folds of mean per-trade net USD P&L after assumed $5 round-turn cost; require at least 8 trades in each fold and 30 pooled training trades.",
+  "candidate_grids": {
+    "Two-Yang-One-Yin": [
+      {
+        "body_ratio": 0.2,
+        "allow_short": false
+      },
+      {
+        "body_ratio": 0.2,
+        "allow_short": true
+      },
+      {
+        "body_ratio": 0.3,
+        "allow_short": false
+      },
+      {
+        "body_ratio": 0.3,
+        "allow_short": true
+      },
+      {
+        "body_ratio": 0.4,
+        "allow_short": false
+      },
+      {
+        "body_ratio": 0.4,
+        "allow_short": true
+      },
+      {
+        "body_ratio": 0.5,
+        "allow_short": false
+      },
+      {
+        "body_ratio": 0.5,
+        "allow_short": true
+      }
+    ],
+    "RSI-Divergence": [
+      {
+        "lookback": 20,
+        "ema_filter": true,
+        "volume_filter": true,
+        "min_strength": 30
+      },
+      {
+        "lookback": 20,
+        "ema_filter": true,
+        "volume_filter": true,
+        "min_strength": 40
+      },
+      {
+        "lookback": 20,
+        "ema_filter": true,
+        "volume_filter": false,
+        "min_strength": 30
+      },
+      {
+        "lookback": 20,
+        "ema_filter": true,
+        "volume_filter": false,
+        "min_strength": 40
+      },
+      {
+        "lookback": 20,
+        "ema_filter": false,
+        "volume_filter": true,
+        "min_strength": 30
+      },
+      {
+        "lookback": 20,
+        "ema_filter": false,
+        "volume_filter": true,
+        "min_strength": 40
+      },
+      {
+        "lookback": 20,
+        "ema_filter": false,
+        "volume_filter": false,
+        "min_strength": 30
+      },
+      {
+        "lookback": 20,
+        "ema_filter": false,
+        "volume_filter": false,
+        "min_strength": 40
+      },
+      {
+        "lookback": 30,
+        "ema_filter": true,
+        "volume_filter": true,
+        "min_strength": 30
+      },
+      {
+        "lookback": 30,
+        "ema_filter": true,
+        "volume_filter": true,
+        "min_strength": 40
+      },
+      {
+        "lookback": 30,
+        "ema_filter": true,
+        "volume_filter": false,
+        "min_strength": 30
+      },
+      {
+        "lookback": 30,
+        "ema_filter": true,
+        "volume_filter": false,
+        "min_strength": 40
+      },
+      {
+        "lookback": 30,
+        "ema_filter": false,
+        "volume_filter": true,
+        "min_strength": 30
+      },
+      {
+        "lookback": 30,
+        "ema_filter": false,
+        "volume_filter": true,
+        "min_strength": 40
+      },
+      {
+        "lookback": 30,
+        "ema_filter": false,
+        "volume_filter": false,
+        "min_strength": 30
+      },
+      {
+        "lookback": 30,
+        "ema_filter": false,
+        "volume_filter": false,
+        "min_strength": 40
+      }
+    ],
+    "50-20-Pullback": [
+      {
+        "lookback": 15
+      },
+      {
+        "lookback": 20
+      },
+      {
+        "lookback": 30
+      },
+      {
+        "lookback": 40
+      },
+      {
+        "lookback": 50
+      }
+    ],
+    "CRT": [
+      {
+        "max_raid_depth_pct": null,
+        "mss_bars": 1,
+        "use_last_raid": false,
+        "min_crt_range_pct": null
+      },
+      {
+        "max_raid_depth_pct": null,
+        "mss_bars": 1,
+        "use_last_raid": false,
+        "min_crt_range_pct": 0.05
+      },
+      {
+        "max_raid_depth_pct": null,
+        "mss_bars": 1,
+        "use_last_raid": true,
+        "min_crt_range_pct": null
+      },
+      {
+        "max_raid_depth_pct": null,
+        "mss_bars": 1,
+        "use_last_raid": true,
+        "min_crt_range_pct": 0.05
+      },
+      {
+        "max_raid_depth_pct": null,
+        "mss_bars": 2,
+        "use_last_raid": false,
+        "min_crt_range_pct": null
+      },
+      {
+        "max_raid_depth_pct": null,
+        "mss_bars": 2,
+        "use_last_raid": false,
+        "min_crt_range_pct": 0.05
+      },
+      {
+        "max_raid_depth_pct": null,
+        "mss_bars": 2,
+        "use_last_raid": true,
+        "min_crt_range_pct": null
+      },
+      {
+        "max_raid_depth_pct": null,
+        "mss_bars": 2,
+        "use_last_raid": true,
+        "min_crt_range_pct": 0.05
+      },
+      {
+        "max_raid_depth_pct": 0.1,
+        "mss_bars": 1,
+        "use_last_raid": false,
+        "min_crt_range_pct": null
+      },
+      {
+        "max_raid_depth_pct": 0.1,
+        "mss_bars": 1,
+        "use_last_raid": false,
+        "min_crt_range_pct": 0.05
+      },
+      {
+        "max_raid_depth_pct": 0.1,
+        "mss_bars": 1,
+        "use_last_raid": true,
+        "min_crt_range_pct": null
+      },
+      {
+        "max_raid_depth_pct": 0.1,
+        "mss_bars": 1,
+        "use_last_raid": true,
+        "min_crt_range_pct": 0.05
+      },
+      {
+        "max_raid_depth_pct": 0.1,
+        "mss_bars": 2,
+        "use_last_raid": false,
+        "min_crt_range_pct": null
+      },
+      {
+        "max_raid_depth_pct": 0.1,
+        "mss_bars": 2,
+        "use_last_raid": false,
+        "min_crt_range_pct": 0.05
+      },
+      {
+        "max_raid_depth_pct": 0.1,
+        "mss_bars": 2,
+        "use_last_raid": true,
+        "min_crt_range_pct": null
+      },
+      {
+        "max_raid_depth_pct": 0.1,
+        "mss_bars": 2,
+        "use_last_raid": true,
+        "min_crt_range_pct": 0.05
+      }
+    ],
+    "Argon Gold SOP": [
+      {
+        "max_age_bars": 3
+      },
+      {
+        "max_age_bars": 6
+      },
+      {
+        "max_age_bars": 9
+      }
+    ]
+  },
+  "limitations": [
+    "Only detector parameters exposed by repository functions are searched; other implemented detectors remain at their repository defaults.",
+    "Strategies with N/A or insufficient data/no baseline trades are not assigned invented parameters.",
+    "The 15-day holdout is reported once; a positive holdout does not establish future profitability.",
+    "No initial capital was supplied; no percentage return is calculated."
+  ],
+  "outputs": [
+    "parameter_optimization_summary.csv",
+    "parameter_search_trials.csv"
+  ]
+}

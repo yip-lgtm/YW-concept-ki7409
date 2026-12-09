@@ -1,0 +1,156 @@
+{
+  "run_time_utc": "2026-12-08T13:00:19.720328+00:00",
+  "repository": "/home/ubuntu/YW-concept-ki7409",
+  "git": {
+    "head": "d9ee3599e1d222dcc973ccc6ad71835698446e90",
+    "status": "clean"
+  },
+  "window_calendar_days": 60,
+  "start_cut_utc": "2026-10-09T12:17:05+00:00",
+  "end_cut_utc": "2026-12-08T12:17:05+00:00",
+  "timezone_display": "America/New_York",
+  "signal_interval": "5m",
+  "execution_fill": "next available 5m bar open after closed signal bar",
+  "price_data": "Yahoo Finance via yfinance; 5m period=60d, interval=5m, auto_adjust=True; cached files retrieved at the inherited 2026-12-08T12:17:05Z snapshot",
+  "warmup_data": [
+    {
+      "ticker": "MNQ=F",
+      "provider": "Yahoo Finance via yfinance",
+      "period": "2y",
+      "interval": "1d",
+      "auto_adjust": true,
+      "status": "ok",
+      "rows": 503,
+      "first_et": "2024-12-09 00:00:00-05:00",
+      "last_et": "2026-12-08 00:00:00-05:00"
+    },
+    {
+      "ticker": "MGC=F",
+      "provider": "Yahoo Finance via yfinance",
+      "period": "2y",
+      "interval": "1d",
+      "auto_adjust": true,
+      "status": "ok",
+      "rows": 503,
+      "first_et": "2024-12-09 00:00:00-05:00",
+      "last_et": "2026-12-08 00:00:00-05:00"
+    },
+    {
+      "ticker": "MBT=F",
+      "provider": "Yahoo Finance via yfinance",
+      "period": "2y",
+      "interval": "1d",
+      "auto_adjust": true,
+      "status": "ok",
+      "rows": 1,
+      "first_et": "2026-12-08 00:00:00-05:00",
+      "last_et": "2026-12-08 00:00:00-05:00"
+    },
+    {
+      "ticker": "M2K=F",
+      "provider": "Yahoo Finance via yfinance",
+      "period": "2y",
+      "interval": "1d",
+      "auto_adjust": true,
+      "status": "ok",
+      "rows": 503,
+      "first_et": "2024-12-09 00:00:00-05:00",
+      "last_et": "2026-12-08 00:00:00-05:00"
+    }
+  ],
+  "input_5m_files": {
+    "MNQ=F": {
+      "path": "/home/ubuntu/MNQ_F_60d_5m_yahoo.csv",
+      "sha256": "231cf1c0d3ecbebff0f63b5272b8c2081500d851e56f5cd5dd6cb23ba62ced6c",
+      "raw_rows": 13367,
+      "usable_rows": 13367,
+      "first_usable_et": "2026-09-29 00:05:00-04:00",
+      "last_usable_et": "2026-12-08 07:05:00-05:00",
+      "missing_ohlc_rows_removed": 0,
+      "volume_missing_rows": 0
+    },
+    "MGC=F": {
+      "path": "/home/ubuntu/MGC_F_60d_5m_yahoo.csv",
+      "sha256": "93af7522fc8eed3ef90a4f3bea7b31a8f25aea686e158f10512587119b2666cd",
+      "raw_rows": 13404,
+      "usable_rows": 13404,
+      "first_usable_et": "2026-09-29 00:00:00-04:00",
+      "last_usable_et": "2026-12-08 07:05:00-05:00",
+      "missing_ohlc_rows_removed": 0,
+      "volume_missing_rows": 0
+    },
+    "MBT=F": {
+      "path": "/home/ubuntu/MBT_F_60d_5m_yahoo.csv",
+      "sha256": "dabfac832790f14543dcc280f9babc88696bc6a217ca8b3f03e1a6f18869502d",
+      "raw_rows": 15914,
+      "usable_rows": 15914,
+      "first_usable_et": "2026-09-29 00:05:00-04:00",
+      "last_usable_et": "2026-12-08 07:05:00-05:00",
+      "missing_ohlc_rows_removed": 0,
+      "volume_missing_rows": 0
+    },
+    "M2K=F": {
+      "path": "/home/ubuntu/M2K_F_60d_5m_yahoo.csv",
+      "sha256": "96ef20fdfcdca48a0734b0ee6894b36e7992126e47e8bcec186ffc239feb9760",
+      "raw_rows": 13360,
+      "usable_rows": 13360,
+      "first_usable_et": "2026-09-29 00:05:00-04:00",
+      "last_usable_et": "2026-12-08 07:05:00-05:00",
+      "missing_ohlc_rows_removed": 0,
+      "volume_missing_rows": 0
+    }
+  },
+  "symbols_usd_per_point": {
+    "MNQ=F": 2.0,
+    "MGC=F": 10.0,
+    "MBT=F": 0.1,
+    "M2K=F": 5.0
+  },
+  "stop_target_usd_per_contract": {
+    "stop": 100.0,
+    "target": 150.0
+  },
+  "stop_target_price_points": {
+    "MNQ=F": {
+      "stop": 50.0,
+      "target": 75.0
+    },
+    "MGC=F": {
+      "stop": 10.0,
+      "target": 15.0
+    },
+    "MBT=F": {
+      "stop": 1000.0,
+      "target": 1500.0
+    },
+    "M2K=F": {
+      "stop": 20.0,
+      "target": 30.0
+    }
+  },
+  "max_holding_bars": 48,
+  "cooldown_bars": 12,
+  "trade_overlap_note": "Cooldown is measured from signal bars, while holding can last 48 bars; trades within a strategy-symbol cell may overlap. Drawdown orders realized trade P&L by exit timestamp and is not a single-position equity curve.",
+  "same_bar_stop_and_target": "stop first",
+  "gap_handling": "stop-market gap fills at bar open; target fills conservatively at target level",
+  "cost_scenarios_usd_per_round_turn": [
+    0.0,
+    2.0,
+    5.0
+  ],
+  "cost_note": "0/2/5 USD per single-contract round trip; 2/5 are illustrative sensitivity inputs, not broker quotes; summary contains gross and cost-adjusted arithmetic",
+  "initial_capital": null,
+  "warnings": [
+    "No initial capital was supplied; no percentage return is reported.",
+    "Yahoo continuous futures may not match tradable specific expiries or the actual roll and does not provide historical bid/ask or fees.",
+    "Cooldown is 12 signal bars and maximum holding is 48 bars, so trades may overlap within a strategy-symbol cell; exit-time drawdown is not a single-position equity curve.",
+    "Results are separate strategy-symbol tests, not a combined portfolio.",
+    "This baseline run does not include parameter optimization, an out-of-sample split, or robustness regime analysis."
+  ],
+  "output_files": [
+    "summary_13x4.csv",
+    "trade_log.csv",
+    "pnl_heatmap.png",
+    "report.md"
+  ]
+}
