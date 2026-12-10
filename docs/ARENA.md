@@ -27,6 +27,12 @@ LLM 評級、升級要十四日內十單。**Arena 全部照抄 detector，但�
 因為競賽要成交量：
 
 - 每個 agent 最多同時 5 個倉，跨全部 6 個標的（MNQ/MES/M2K/MGC/GC/BTC）
+- **同一個標的同時只可以有一個倉，方向唔論**（2026-12-11 修正：之前只擋同方向，
+  所以反手可以開第二個相反倉 —— OCS-BTC-5m 同時揸住 BTC 空倉同 BTC 多倉）
+- **同一個 underlying 只可以有一個倉**：GC=F 同 MGC=F 係同一種金屬、同一個價，
+  一個黃金訊號唔可以開兩個倉（live 書早就封殺其中一個，arena 冇跟）
+- **止損必須喺入場價嘅蝕嗰邊**：long 嘅 SL 高過入場價（或者 short 嘅 SL 低過入場價）
+  一律唔開倉 —— 嗰種倉一開就已經穿咗止損，必然 -1R
 - 每單風險 $100（用 `contract_specs.size_position`，所以 GC 會自動變 0.17 張）
 - 冇 LLM 喺 loop 入面：detector 自己嘅 strength 就係 grade（同一個
   `detector_proxy` 近似，historical backtest 都係咁標）

@@ -424,6 +424,38 @@ def detect_at(spec: dict, ticker: str, fr: dict, hub: "DataHub",
 
 # ------------------------------------------------------------- position ops
 
+# GC=F and MGC=F are the same metal quoted per troy ounce. The live book
+# gates one of them out for every strategy that trades both (see
+# test_crt_gold_dedup.py); the arena kept them as two independent
+# instruments, so a single gold signal opened two gold positions and the
+# risk was counted twice.
+SAME_UNDERLYING = {"GC=F": "GOLD", "MGC=F": "GOLD"}
+
+
+def _underlying(ticker: str) -> str:
+    """The instrument behind a ticker, collapsing same-metal contracts."""
+    return SAME_UNDERLYING.get(ticker, ticker)
+
+
+def _stop_on_wrong_side(sig: dict) -> bool:
+    """True when the stop sits on the winning side of the entry.
+
+    A long whose stop is above its entry - or a short whose stop is below
+    it - is a guaranteed loss: the position is already through its stop
+    when it opens, and the close logic fills it at the stop for -1R. One
+    TTrades-L13 trade did exactly that (long, entry 4082.0, stop
+    4087.95), and the arena booked it like any other.
+    """
+    direction = sig.get("direction")
+    entry = sig.get("entry")
+    sl = sig.get("sl")
+    if direction not in ("long", "short") or entry is None or sl is None:
+        return False
+    if direction == "long":
+        return sl >= entry
+    return sl <= entry
+
+
 def close_positions_against(acct: dict, agent: str, ticker: str,
                              bar, ts) -> list:
     """Resolve this agent's open positions on this instrument against one bar."""
@@ -548,7 +580,24 @@ def replay_agent(spec: dict, acct: dict, hub: "DataHub", rules: dict) -> dict:
                 continue
             if not sig:
                 continue
-            if any(p["ticker"] == ticker and p["direction"] == sig["direction"]
+            # A stop on the wrong side of the entry is a losing position
+            # from the moment it opens. Reject the signal instead of
+            # booking a trade that can only ever be -1R.
+            if _stop_on_wrong_side(sig):
+                log(f"  {agent} {ticker} {ts}: rejected - {sig['direction']} "
+                    f"stop {sig['sl']:.2f} is on the wrong side of entry "
+                    f"{sig['entry']:.2f}")
+                continue
+            # One position per instrument, in either direction. The old
+            # check only blocked a repeat in the same direction, so a flip
+            # opened a second, opposite position on the same ticker:
+            # OCS-BTC-5m held a BTC short and a BTC long at the same time.
+            if any(p["ticker"] == ticker for p in acct["positions"]):
+                continue
+            # One position per underlying: GC=F and MGC=F are the same
+            # metal, so one gold signal must not open two gold positions.
+            _und = _underlying(ticker)
+            if any(_underlying(p["ticker"]) == _und
                    for p in acct["positions"]):
                 continue
             pos = open_position(agent, sig, acct, ts, rules)
