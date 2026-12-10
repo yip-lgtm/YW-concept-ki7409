@@ -147,11 +147,31 @@ def count_signals_window(agent: str, hours: int) -> int:
     return count
 
 
-def find_lazy_agents() -> list[dict]:
+def load_paused() -> set:
+    """The strategies the live scanner deliberately does not run.
+
+    Same file live_scan reads. A paused strategy has zero signals because
+    it is not being asked for any, which is not the same thing as a
+    strategy that stopped firing.
+    """
+    p = REPO / "automation/config/strategy_pause.json"
+    try:
+        d = json.loads(p.read_text())
+    except Exception:
+        return set()
+    paused = d.get("paused") if isinstance(d, dict) else None
+    return set(paused) if isinstance(paused, (dict, list)) else set()
+
+
+def find_lazy_agents() -> tuple:
     """Find agents that are LAZY (0 signals in 24h but had signals in past 7d).
-    
+
     Truly lazy: had signals in 7d, none in 24h = conditions may have changed
     Always quiet: 0 in both = strategy may not match market
+
+    Returns (lazy, paused). A paused strategy is returned separately and is
+    not an issue: it has no signals because nobody is running it, and
+    reporting it as lazy every day trains the reader to ignore the report.
     """
     # B1/B1-3in1 are STRUCTURAL (require BTC j<20). Skip from lazy check.
     agents = [
@@ -160,8 +180,13 @@ def find_lazy_agents() -> list[dict]:
         # "B1", "B1-3in1",  # STRUCTURAL: skipped
         "Kell-Cycle", "CRT"
     ]
+    paused_names = load_paused()
     lazy = []
+    paused = []
     for a in agents:
+        if a in paused_names:
+            paused.append(a)
+            continue
         n_24h = count_signals_window(a, 24)
         n_7d = count_signals_window(a, 24 * 7)
         # Lazy: had signals in past 7d but 0 in 24h
@@ -169,7 +194,7 @@ def find_lazy_agents() -> list[dict]:
             lazy.append({"agent": a, "n_signals_24h": 0, "n_signals_7d": n_7d, "severity": "lazy"})
         elif n_24h == 0 and n_7d == 0:
             lazy.append({"agent": a, "n_signals_24h": 0, "n_signals_7d": 0, "severity": "quiet"})
-    return lazy
+    return lazy, sorted(paused)
 
 
 def diagnose_with_llm(issue: dict) -> str:
@@ -366,8 +391,9 @@ def main():
                     "diagnosis": diag[:300],
                 })
     
-    # Step 3: Find lazy agents (0 signals 24h)
-    lazy = find_lazy_agents()
+    # Step 3: Find lazy agents (0 signals 24h). Paused strategies are
+    # reported separately: they are not an issue.
+    lazy, paused_agents = find_lazy_agents()
     print(f"[sys-eng] Lazy agents (0 signals/24h): {len(lazy)}")
     for a in lazy:
         print(f"  - {a['agent']}")
@@ -376,6 +402,8 @@ def main():
             "agent": a["agent"],
             "n_signals_24h": 0,
         })
+    if paused_agents:
+        print(f"[sys-eng] Paused by design (not running): {', '.join(paused_agents)}")
     
     # Step 4: Save report
     out_path = REPO / "automation/reports/sys_engineer" / f"sys_eng_{datetime.now(HKT).strftime('%Y%m%d_%H%M%S')}.json"
@@ -386,6 +414,7 @@ def main():
         "n_bugs": report.get("n_bug", 0) if report else 0,
         "n_warns": report.get("n_warn", 0) if report else 0,
         "n_lazy": len(lazy),
+        "paused": paused_agents,
     }, indent=2, default=str))
     print(f"[sys-eng] Saved: {out_path}")
     
@@ -411,9 +440,12 @@ def main():
     
     has_bugs = any(a.get("type") in BUG_DIAGNOSIS_TYPES for a in actions_taken)
     current_lazy = sorted([a["agent"] for a in lazy]) if lazy else []
-    last_lazy = load_last_lazy()
-    lazy_changed = current_lazy != last_lazy
-    save_last_lazy(current_lazy)
+    current_paused = list(paused_agents)
+    last_state = load_last_state()
+    last_lazy = last_state.get("lazy", [])
+    last_paused = last_state.get("paused", [])
+    lazy_changed = current_lazy != last_lazy or current_paused != last_paused
+    save_last_state(current_lazy, current_paused)
     
     now_hkt = datetime.now(HKT)
     is_summary_time = now_hkt.hour in (0, 6, 12, 18) and now_hkt.minute < 5
@@ -430,9 +462,12 @@ def main():
                 msg += f"😴 Lazy agents:\n"
                 for a in lazy[:5]:
                     msg += f"  - {a['agent']}\n"
+            if paused_agents:
+                msg += f"⏸️ Paused by design, not running: {', '.join(paused_agents)}\n"
             if lazy_changed and last_lazy:
                 added = set(current_lazy) - set(last_lazy)
-                removed = set(last_lazy) - set(current_lazy)
+                # An agent that moved from lazy to paused did not recover.
+                removed = (set(last_lazy) - set(current_lazy)) - set(current_paused)
                 if added:
                     msg += f"  🆕 Added: {', '.join(added)}\n"
                 if removed:
@@ -452,27 +487,37 @@ def main():
     return 0
 
 
-def load_last_lazy() -> list:
-    """Load last reported lazy list to detect changes."""
-    f_path = REPO / "automation" / "reports" / "sys_engineer" / "last_lazy.json"
-    if not f_path.exists():
-        return []
+STATE_FILE = REPO / "automation" / "reports" / "sys_engineer" / "last_lazy.json"
+
+
+def load_last_state() -> dict:
+    """Load what the last run reported, to detect changes."""
+    if not STATE_FILE.exists():
+        return {"lazy": [], "paused": []}
     try:
-        with open(f_path) as f:
-            return json.load(f).get("lazy", [])
+        with open(STATE_FILE) as f:
+            d = json.load(f)
     except Exception:
-        return []
+        return {"lazy": [], "paused": []}
+    if isinstance(d, list):
+        return {"lazy": d, "paused": []}
+    return {"lazy": d.get("lazy", []) or [], "paused": d.get("paused", []) or []}
 
 
-def save_last_lazy(lazy: list):
-    """Save current lazy list for next-run change detection."""
-    f_path = REPO / "automation" / "sys_engineer_last_lazy.json"
-    f_path.parent.mkdir(parents=True, exist_ok=True)
+def save_last_state(lazy: list, paused: list):
+    """Save what this run reported, for next-run change detection.
+
+    Read and written to the same path. They used to differ, so the loader
+    never found the file the saver wrote and every run looked like a
+    change - which is why this report arrived several times a day.
+    """
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
     try:
-        with open(f_path, "w") as f:
-            json.dump({"lazy": lazy, "ts": datetime.now(HKT).isoformat()}, f)
+        with open(STATE_FILE, "w") as f:
+            json.dump({"lazy": lazy, "paused": paused,
+                       "ts": datetime.now(HKT).isoformat()}, f)
     except Exception as e:
-        print(f"[sys-eng] Save last_lazy failed: {e}")
+        print(f"[sys-eng] Save state failed: {e}")
 
 
 if __name__ == "__main__":
