@@ -1,48 +1,16 @@
 {
   "agent": "OCS-BTC-5m",
-  "level": 1,
-  "realised_usd": 70.8,
-  "last_day": "2026-12-09",
-  "positions": [
-    {
-      "id": "OCS-BTC-5m|BTC-USD|short|2026-12-09 17:55:00+00:00",
-      "strategy": "OCS-BTC-5m",
-      "ticker": "BTC-USD",
-      "direction": "short",
-      "entry": 50798.421875,
-      "sl": 51070.490625,
-      "t1": 50526.353125,
-      "t2": 50358.2146375,
-      "t3": 50086.1458875,
-      "sl_dist": 272.06874999999854,
-      "units": 0.36755415680779413,
-      "usd_per_point": 1.0,
-      "risk_usd": 100.0,
-      "atr": 170.04296875,
-      "opened": "2026-12-09 17:55:00+00:00",
-      "opened_bar": "2026-12-09 17:55:00+00:00",
-      "reason": "",
-      "mark": 50744.9296875,
-      "unrealised_usd": 19.661275872366925
-    }
-  ],
+  "level": 2,
+  "realised_usd": 232.6,
+  "last_day": "2026-12-10",
+  "positions": [],
   "cursors": {
-    "BTC-USD": "2026-12-09 18:25:00+00:00"
+    "BTC-USD": "2026-12-10 07:20:00+00:00"
   },
   "cooldowns": {
     "BTC-USD|live_scan": 4247
   },
   "days": {
-    "2026-11-09": {
-      "n": 0,
-      "PF": 0.0,
-      "WR": 0.0,
-      "RR": 0.0,
-      "pnl_usd": 0,
-      "wins": 0,
-      "losses": 0,
-      "provisional": true
-    },
     "2026-11-10": {
       "n": 0,
       "PF": 0.0,
@@ -338,17 +306,32 @@
       "provisional": false
     },
     "2026-12-09": {
-      "n": 10,
-      "PF": 1.618,
-      "WR": 0.5,
+      "n": 11,
+      "PF": 1.942,
+      "WR": 0.5455,
       "RR": 1.618,
-      "pnl_usd": 309.0,
-      "wins": 5,
+      "pnl_usd": 470.8,
+      "wins": 6,
       "losses": 5,
+      "old_level": 1,
+      "new_level": 2,
+      "action": "promote",
+      "reason": "PF 1.942 > 1.0, WR 55%, n=11",
+      "provisional": false
+    },
+    "2026-12-10": {
+      "n": 0,
+      "PF": 0.0,
+      "WR": 0.0,
+      "RR": 0.0,
+      "pnl_usd": 0,
+      "wins": 0,
+      "losses": 0,
       "provisional": true
     }
   },
   "settled_days": [
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
   ]
 }
