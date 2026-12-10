@@ -1,16 +1,30 @@
 {
-  "generated_at": "2026-12-10 00:21 HKT",
-  "hkt_timestamp": "2026-12-10T00:21:41.063930+08:00",
+  "generated_at": "2026-12-10 12:26 HKT",
+  "hkt_timestamp": "2026-12-10T12:26:04.871946+08:00",
   "window": "last_24h + today",
   "aggregate": {
-    "trades_24h": 9,
-    "trades_today": 0,
-    "wins_24h": 2,
-    "R_24h": -3.76,
-    "signals_24h": 13,
-    "wr_24h": 22.2
+    "trades_24h": 5,
+    "trades_today": 1,
+    "wins_24h": 0,
+    "R_24h": -5.0,
+    "signals_24h": 6,
+    "wr_24h": 0.0
   },
   "ranking_24h": [
+    {
+      "strategy": "Two-Yang",
+      "ticker": "BTC-USD",
+      "n_trades": 3,
+      "n_wins": 2,
+      "n_losses": 1,
+      "win_rate": 66.7,
+      "total_R": 6.0,
+      "avg_R": 2.0,
+      "total_pnl_usd": 600.0,
+      "profit_factor": 10.0,
+      "rank": 1,
+      "medal_eligible": false
+    },
     {
       "strategy": "B1-3in1",
       "ticker": "M2K=F",
@@ -22,25 +36,25 @@
       "avg_R": 1.618,
       "total_pnl_usd": 485.4,
       "profit_factor": 10.0,
-      "rank": 1,
-      "medal_eligible": false
-    },
-    {
-      "strategy": "OCS-BTC-5m",
-      "ticker": "BTC-USD",
-      "n_trades": 1,
-      "n_wins": 1,
-      "n_losses": 0,
-      "win_rate": 100.0,
-      "total_R": 1.62,
-      "avg_R": 1.618,
-      "total_pnl_usd": 161.8,
-      "profit_factor": 10.0,
       "rank": 2,
       "medal_eligible": false
     },
     {
-      "strategy": "H-Pattern",
+      "strategy": "RSI-Div",
+      "ticker": "MES=F",
+      "n_trades": 2,
+      "n_wins": 2,
+      "n_losses": 0,
+      "win_rate": 100.0,
+      "total_R": 3.24,
+      "avg_R": 1.618,
+      "total_pnl_usd": 323.6,
+      "profit_factor": 10.0,
+      "rank": 3,
+      "medal_eligible": false
+    },
+    {
+      "strategy": "OCS-BTC-5m",
       "ticker": "BTC-USD",
       "n_trades": 2,
       "n_wins": 1,
@@ -50,60 +64,60 @@
       "avg_R": 0.309,
       "total_pnl_usd": 61.8,
       "profit_factor": 1.62,
-      "rank": 3,
-      "medal_eligible": false
-    },
-    {
-      "strategy": "Two-Yang",
-      "ticker": "M2K=F",
-      "n_trades": 2,
-      "n_wins": 0,
-      "n_losses": 2,
-      "win_rate": 0.0,
-      "total_R": 0.0,
-      "avg_R": 0.0,
-      "total_pnl_usd": 0.0,
-      "profit_factor": 0,
       "rank": 4,
       "medal_eligible": false
     },
     {
       "strategy": "Stair",
-      "ticker": "MGC=F",
-      "n_trades": 2,
+      "ticker": "GC=F",
+      "n_trades": 1,
       "n_wins": 0,
-      "n_losses": 2,
+      "n_losses": 1,
       "win_rate": 0.0,
-      "total_R": -2.0,
+      "total_R": -1.0,
       "avg_R": -1.0,
-      "total_pnl_usd": -200.0,
+      "total_pnl_usd": -100.0,
       "profit_factor": 0.0,
       "rank": 5,
       "medal_eligible": false
     },
     {
-      "strategy": "CRT",
+      "strategy": "H-Pattern",
       "ticker": "BTC-USD",
-      "n_trades": 5,
-      "n_wins": 1,
-      "n_losses": 4,
-      "win_rate": 20.0,
-      "total_R": -2.38,
-      "avg_R": -0.476,
-      "total_pnl_usd": -238.2,
-      "profit_factor": 0.4,
+      "n_trades": 1,
+      "n_wins": 0,
+      "n_losses": 1,
+      "win_rate": 0.0,
+      "total_R": -1.0,
+      "avg_R": -1.0,
+      "total_pnl_usd": -100.0,
+      "profit_factor": 0.0,
       "rank": 6,
+      "medal_eligible": false
+    },
+    {
+      "strategy": "CRT",
+      "ticker": "MGC=F",
+      "n_trades": 3,
+      "n_wins": 0,
+      "n_losses": 3,
+      "win_rate": 0.0,
+      "total_R": -3.0,
+      "avg_R": -1.0,
+      "total_pnl_usd": -300.0,
+      "profit_factor": 0.0,
+      "rank": 7,
       "medal_eligible": false
     }
   ],
   "ranking_24h_aggregate": {
     "n_trades": 15,
-    "n_wins": 6,
-    "win_rate": 40.0,
-    "total_R": 2.71,
-    "total_pnl_usd": 270.8
+    "n_wins": 8,
+    "win_rate": 53.3,
+    "total_R": 9.71,
+    "total_pnl_usd": 970.8
   },
-  "ranking_24h_updated": "2026-12-09T16:21:41.063949+00:00",
+  "ranking_24h_updated": "2026-12-10T04:26:04.871962+00:00",
   "strategies": [
     {
       "id": "ocs-btc",
@@ -152,9 +166,9 @@
         "pf": 0
       },
       "iteration": {
-        "grade": "C",
-        "confidence": 30,
-        "reason": "\u96f6\u4ea4\u6613\u672a\u80fd\u9a57\u8b49\u52dd\u7387\u3001\u76c8\u8667\u56e0\u5b50\u53ca\u7b56\u7565\u7a69\u5065\u6027"
+        "grade": "D",
+        "confidence": 35,
+        "reason": "\u96f6\u4ea4\u6613\u4e14\u7121\u7968\u7a2e\u62c6\u5206\uff0c\u7e3e\u6548\u4e0d\u53ef\u9a57\u8b49\uff0c\u9700\u4fdd\u5b88\u64f4\u5c55\u8a0a\u865f"
       }
     },
     {
@@ -173,24 +187,24 @@
         5
       ],
       "live_24h": {
-        "n": 2,
-        "wins": 1,
+        "n": 1,
+        "wins": 0,
         "losses": 1,
-        "wr": 50.0,
-        "R": 0.62,
-        "pf": 1.62,
-        "pnl": 61.8
+        "wr": 0.0,
+        "R": -1.0,
+        "pf": 0.0,
+        "pnl": -100.0
       },
       "live_today": {
-        "n": 0,
+        "n": 1,
         "wins": 0,
-        "losses": 0,
-        "wr": 0,
-        "R": 0,
+        "losses": 1,
+        "wr": 0.0,
+        "R": -1.0,
         "pf": 0.0,
-        "pnl": 0
+        "pnl": -100.0
       },
-      "signals_24h": 4,
+      "signals_24h": 1,
       "backtest_4d": {
         "n_trades": 0,
         "wr": 0,
@@ -205,8 +219,8 @@
       },
       "iteration": {
         "grade": "D",
-        "confidence": 88,
-        "reason": "\u52dd\u738733%\u3001PF 0.78\uff0c\u5009\u4f4d\u96c6\u4e2dBTC\u62d6\u7d2f\uff1b\u4f4e\u9031\u671f\u96dc\u8a0a\u591a\uff0c\u5b9c\u6e1b\u5009\u8f49\u9ad8\u9031\u671f"
+        "confidence": 96,
+        "reason": "\u52dd\u7387\u50c533%\u3001PF 0.79\uff0c\u9577\u671f\u671f\u671b\u70ba\u8ca0\uff0c\u9808\u964d\u6b0a\u53ca\u52a0\u5f37\u904e\u6ffe"
       }
     },
     {
@@ -257,8 +271,8 @@
       },
       "iteration": {
         "grade": "B",
-        "confidence": 84,
-        "reason": "\u6a23\u672c\u5145\u8db3\u4e14\u7e3dR\u70ba\u6b63\uff0c\u4f46PF\u504f\u4f4e\uff0c\u76c8\u5229\u96c6\u4e2d\u65bcMNQ"
+        "confidence": 80,
+        "reason": "\u6b63\u671f\u671b\u4f46PF\u504f\u4f4e\u3001\u52dd\u738742%\uff0c\u4e14\u76c8\u5229\u96c6\u4e2dMNQ"
       }
     },
     {
@@ -309,8 +323,8 @@
       },
       "iteration": {
         "grade": "D",
-        "confidence": 97,
-        "reason": "\u52dd\u738730%\u3001PF 0.78\u4e14\u6a23\u672c\u8db3\uff0c\u7b56\u7565\u9577\u671f\u8ca0\u671f\u671b"
+        "confidence": 94,
+        "reason": "PF\u4f4e\u65bc1\u4e14\u6a23\u672c\u5145\u8db3\uff0c5\u5206\u9418\u566a\u97f3\u53ca\u5047\u8a0a\u865f\u62d6\u7d2f\u8868\u73fe"
       }
     },
     {
@@ -361,8 +375,8 @@
       },
       "iteration": {
         "grade": "B",
-        "confidence": 86,
-        "reason": "PF 1.56\u4e14\u6a23\u672c\u8db3\uff0c\u6de8R\u70ba\u6b63\uff1b\u4f46\u52dd\u7387\u8fd1\u4e94\u6210\uff0c\u76c8\u5229\u96c6\u4e2dBTC"
+        "confidence": 88,
+        "reason": "PF\u53ca\u6a23\u672c\u7406\u60f3\uff0c\u4f46\u76c8\u5229\u9ad8\u5ea6\u96c6\u4e2dBTC"
       }
     },
     {
@@ -413,8 +427,8 @@
       },
       "iteration": {
         "grade": "D",
-        "confidence": 94,
-        "reason": "\u52dd\u738736%\u3001PF 0.89\u4e14\u7e3dR\u70ba\u8ca0\uff0c\u9577\u671f\u671f\u671b\u660e\u986f\u4e0d\u8db3"
+        "confidence": 96,
+        "reason": "\u52dd\u7387\u4f4e\u4e14PF\u4f4e\u65bc1\uff0c\u4ea4\u6613\u6210\u672c\u5f8c\u56b4\u91cd\u5931\u8840"
       }
     },
     {
@@ -433,13 +447,13 @@
         5
       ],
       "live_24h": {
-        "n": 2,
+        "n": 1,
         "wins": 0,
-        "losses": 2,
+        "losses": 1,
         "wr": 0.0,
-        "R": -2.0,
+        "R": -1.0,
         "pf": 0.0,
-        "pnl": -200.0
+        "pnl": -100.0
       },
       "live_today": {
         "n": 0,
@@ -450,7 +464,7 @@
         "pf": 0.0,
         "pnl": 0
       },
-      "signals_24h": 3,
+      "signals_24h": 2,
       "backtest_4d": {
         "n_trades": 12,
         "wr": 50.0,
@@ -464,9 +478,9 @@
         "pf": 0
       },
       "iteration": {
-        "grade": "D",
-        "confidence": 82,
-        "reason": "\u6574\u9ad4R\u70ba\u8ca0\uff0c\u53ea\u6709MNQ\u53caGC\u76c8\u5229\uff0c\u9700\u964d\u4f4e\u4ea4\u6613\u983b\u7387\u8207\u98a8\u96aa"
+        "grade": "C",
+        "confidence": 86,
+        "reason": "PF\u63a5\u8fd11\u4f46\u7e3dR\u70ba\u8ca0\uff0c\u53ea\u6709MNQ/GC\u6709\u6548\uff0c\u9700\u964d\u6b0a\u53ca\u52a0\u5f37\u904e\u6ffe"
       }
     },
     {
@@ -485,13 +499,13 @@
         5
       ],
       "live_24h": {
-        "n": 5,
-        "wins": 1,
-        "losses": 4,
-        "wr": 20.0,
-        "R": -2.38,
-        "pf": 0.4,
-        "pnl": -238.2
+        "n": 3,
+        "wins": 0,
+        "losses": 3,
+        "wr": 0.0,
+        "R": -3.0,
+        "pf": 0.0,
+        "pnl": -300.0
       },
       "live_today": {
         "n": 0,
@@ -502,7 +516,7 @@
         "pf": 0.0,
         "pnl": 0
       },
-      "signals_24h": 6,
+      "signals_24h": 3,
       "backtest_4d": {
         "n_trades": 0,
         "wr": 0,
@@ -517,8 +531,8 @@
       },
       "iteration": {
         "grade": "B",
-        "confidence": 68,
-        "reason": "\u6a23\u672c\u5927\u4e14\u6b63R\uff0c\u4f46PF\u50c51.11\uff1bM2K\u62d6\u7d2f\uff0cMES/MGC/BTC\u660e\u986f\u5f37"
+        "confidence": 86,
+        "reason": "\u6574\u9ad4\u6b63\u671f\u671b\u4f46PF\u504f\u5f31\uff0c\u61c9\u5254\u9664M2K\u53caGC"
       }
     },
     {
@@ -569,8 +583,8 @@
       },
       "iteration": {
         "grade": "C",
-        "confidence": 82,
-        "reason": "\u6574\u9ad4\u4ecd\u6b63\u671f\u671b\uff0c\u4f46PF\u50c51.08\uff0cMES\u53caMGC\u62d6\u7d2f\u8868\u73fe"
+        "confidence": 84,
+        "reason": "194\u55ae\u6a23\u672c\u8db3\u4e14\u6b63R\uff0c\u4f46PF\u50c51.08\uff0c\u512a\u52e2\u504f\u8584"
       }
     },
     {
@@ -620,9 +634,9 @@
         "pf": 0
       },
       "iteration": {
-        "grade": "C",
-        "confidence": 76,
-        "reason": "\u6a23\u672c\u504f\u5c11\u4e14PF\u50c50.77\uff0cBTC\u8667\u640d\u62d6\u7d2f\u6574\u9ad4\u8868\u73fe"
+        "grade": "D",
+        "confidence": 90,
+        "reason": "\u52dd\u7387\u53caPF\u504f\u4f4e\uff0cBTC\u62d6\u7d2f\u660e\u986f\uff0c\u5b9c\u964d\u6b0a\u4e26\u5ef6\u9577\u9031\u671f"
       }
     },
     {
@@ -672,9 +686,9 @@
         "pf": 0
       },
       "iteration": {
-        "grade": "C",
-        "confidence": 76,
-        "reason": "\u6a23\u672c\u504f\u5c11\u4e14PF\u50c50.77\uff0cBTC\u8667\u640d\u62d6\u7d2f\u6574\u9ad4\u8868\u73fe"
+        "grade": "D",
+        "confidence": 90,
+        "reason": "\u52dd\u7387\u53caPF\u504f\u4f4e\uff0cBTC\u62d6\u7d2f\u660e\u986f\uff0c\u5b9c\u964d\u6b0a\u4e26\u5ef6\u9577\u9031\u671f"
       }
     },
     {
@@ -724,9 +738,9 @@
         "pf": 0
       },
       "iteration": {
-        "grade": "C",
-        "confidence": 76,
-        "reason": "\u6a23\u672c\u504f\u5c11\u4e14PF\u50c50.77\uff0cBTC\u8667\u640d\u62d6\u7d2f\u6574\u9ad4\u8868\u73fe"
+        "grade": "D",
+        "confidence": 90,
+        "reason": "\u52dd\u7387\u53caPF\u504f\u4f4e\uff0cBTC\u62d6\u7d2f\u660e\u986f\uff0c\u5b9c\u964d\u6b0a\u4e26\u5ef6\u9577\u9031\u671f"
       }
     },
     {
@@ -776,9 +790,9 @@
         "pf": 0
       },
       "iteration": {
-        "grade": "C",
-        "confidence": 76,
-        "reason": "\u6a23\u672c\u504f\u5c11\u4e14PF\u50c50.77\uff0cBTC\u8667\u640d\u62d6\u7d2f\u6574\u9ad4\u8868\u73fe"
+        "grade": "D",
+        "confidence": 90,
+        "reason": "\u52dd\u7387\u53caPF\u504f\u4f4e\uff0cBTC\u62d6\u7d2f\u660e\u986f\uff0c\u5b9c\u964d\u6b0a\u4e26\u5ef6\u9577\u9031\u671f"
       }
     },
     {
@@ -1036,9 +1050,9 @@
         "pf": 0
       },
       "iteration": {
-        "grade": "D",
-        "confidence": 65,
-        "reason": "\u53ea\u67091\u7b46\u4e14\u5168\u6557\uff0c\u6a23\u672c\u4e0d\u8db3\uff0c\u5b9c\u964d\u6b0a\u91cd\u89c0\u5bdf"
+        "grade": "C",
+        "confidence": 35,
+        "reason": "\u6a23\u672c\u53ea\u5f97\u4e00\u55ae\u4e14\u5168\u6557\uff0c\u6578\u64da\u4e0d\u8db3\uff0c\u66ab\u6642\u964d\u6b0a\u907f\u514d\u566a\u97f3\u3002"
       }
     }
   ],
@@ -1046,61 +1060,21 @@
     "agents": [
       {
         "ticker": "MNQ=F",
-        "updated": "2026-12-09T16:28:14.511455+08:00",
+        "updated": "2026-12-10T09:36:50.075974+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
-          "reason": "no H4 C3 closure (Fractal quiet)",
-          "ts": "2026-12-09T03:28:14.226946-05:00"
+          "reason": "London expanded (skip NY)",
+          "ts": "2026-12-09T20:36:49.657152-05:00"
         },
         "l_series": [
           {
             "strategy": "TTrades-L12",
-            "fired": false,
-            "stage": "no C2 closure (sweep+reclaim) on C2",
-            "detail": null,
-            "direction": null,
-            "closure": null,
-            "trade_candle": null,
-            "poi_note": null,
-            "entry_ref": null,
-            "swing_level": null,
-            "target_r": null,
-            "has_levels": false,
-            "entry": null,
-            "sl": null,
-            "t1": null,
-            "t2_close": null,
-            "risk": null,
-            "sl_basis": null
-          },
-          {
-            "strategy": "TTrades-L13",
-            "fired": false,
-            "stage": "C3 not an expansion candle (wick too large)",
-            "detail": null,
-            "direction": null,
-            "closure": null,
-            "trade_candle": null,
-            "poi_note": null,
-            "entry_ref": null,
-            "swing_level": null,
-            "target_r": null,
-            "has_levels": false,
-            "entry": null,
-            "sl": null,
-            "t1": null,
-            "t2_close": null,
-            "risk": null,
-            "sl_basis": null
-          },
-          {
-            "strategy": "TTrades-L14",
             "fired": false,
             "stage": "no POI",
-            "detail": "C2 [26546, 26718] misses nearest swing 27012 by 294",
-            "direction": "long",
-            "closure": "c2_closure",
+            "detail": "C2 [26334, 27072] misses nearest swing 27554 by 482",
+            "direction": "short",
+            "closure": null,
             "trade_candle": null,
             "poi_note": null,
             "entry_ref": null,
@@ -1113,38 +1087,6 @@
             "t2_close": null,
             "risk": null,
             "sl_basis": null
-          }
-        ]
-      },
-      {
-        "ticker": "MGC=F",
-        "updated": "2026-12-09T16:28:15.924324+08:00",
-        "base": {
-          "strategy": "TTrades-Fractal",
-          "actionable": false,
-          "reason": "D1 counter-trend (downtrend)",
-          "ts": "2026-12-09T03:28:15.642682-05:00"
-        },
-        "l_series": [
-          {
-            "strategy": "TTrades-L12",
-            "fired": true,
-            "stage": "all L12 gates passed",
-            "detail": null,
-            "direction": "long",
-            "closure": null,
-            "trade_candle": null,
-            "poi_note": "C2 range [3760, 3809] contains swing 3772",
-            "entry_ref": 3788.0,
-            "swing_level": 3760.39990234375,
-            "target_r": 2.0,
-            "has_levels": true,
-            "entry": 3788.0,
-            "sl": 3755.19,
-            "t1": 3820.81,
-            "t2_close": 3841.09,
-            "risk": 32.81,
-            "sl_basis": "beyond protected swing (C2/C3 extreme)"
           },
           {
             "strategy": "TTrades-L13",
@@ -1168,34 +1110,106 @@
           },
           {
             "strategy": "TTrades-L14",
+            "fired": false,
+            "stage": "no POI",
+            "detail": "C2 [26370, 26896] misses nearest swing 27012 by 116",
+            "direction": "long",
+            "closure": "c2_closure",
+            "trade_candle": null,
+            "poi_note": null,
+            "entry_ref": null,
+            "swing_level": null,
+            "target_r": null,
+            "has_levels": false,
+            "entry": null,
+            "sl": null,
+            "t1": null,
+            "t2_close": null,
+            "risk": null,
+            "sl_basis": null
+          }
+        ]
+      },
+      {
+        "ticker": "MGC=F",
+        "updated": "2026-12-10T09:36:52.178435+08:00",
+        "base": {
+          "strategy": "TTrades-Fractal",
+          "actionable": false,
+          "reason": "CISD not confirmed; London expanded (skip NY)",
+          "ts": "2026-12-09T20:36:51.804470-05:00"
+        },
+        "l_series": [
+          {
+            "strategy": "TTrades-L12",
+            "fired": false,
+            "stage": "C2 already expansion (shallow wick, big body)",
+            "detail": null,
+            "direction": "short",
+            "closure": null,
+            "trade_candle": null,
+            "poi_note": null,
+            "entry_ref": null,
+            "swing_level": null,
+            "target_r": null,
+            "has_levels": false,
+            "entry": null,
+            "sl": null,
+            "t1": null,
+            "t2_close": null,
+            "risk": null,
+            "sl_basis": null
+          },
+          {
+            "strategy": "TTrades-L13",
+            "fired": false,
+            "stage": "C2 already swept the target \u2014 do not chase",
+            "detail": null,
+            "direction": "short",
+            "closure": null,
+            "trade_candle": null,
+            "poi_note": null,
+            "entry_ref": null,
+            "swing_level": null,
+            "target_r": null,
+            "has_levels": false,
+            "entry": null,
+            "sl": null,
+            "t1": null,
+            "t2_close": null,
+            "risk": null,
+            "sl_basis": null
+          },
+          {
+            "strategy": "TTrades-L14",
             "fired": true,
             "stage": "c2_closure \u2014 trade C3",
             "detail": null,
             "direction": "long",
             "closure": "c2_closure",
             "trade_candle": "C3",
-            "poi_note": "C2 range [3774, 3796] contains swing 3778",
-            "entry_ref": 3788.0,
-            "swing_level": 3774.300048828125,
+            "poi_note": "C2 range [3742, 3879] contains swing 3760",
+            "entry_ref": 3809.699951171875,
+            "swing_level": 3741.5,
             "target_r": 2.0,
             "has_levels": true,
-            "entry": 3788.0,
-            "sl": 3769.09,
-            "t1": 3806.91,
-            "t2_close": 3818.6,
-            "risk": 18.91,
+            "entry": 3809.7,
+            "sl": 3735.42,
+            "t1": 3883.98,
+            "t2_close": 3929.88,
+            "risk": 74.28,
             "sl_basis": "beyond protected swing (C2/C3 extreme)"
           }
         ]
       },
       {
         "ticker": "BTC-USD",
-        "updated": "2026-12-09T16:28:17.300006+08:00",
+        "updated": "2026-12-10T09:36:55.058283+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "no H4 C3 closure (Fractal quiet)",
-          "ts": "2026-12-09T03:28:17.019898-05:00"
+          "ts": "2026-12-09T20:36:54.686002-05:00"
         },
         "l_series": [
           {
@@ -1221,9 +1235,9 @@
           {
             "strategy": "TTrades-L13",
             "fired": false,
-            "stage": "C2 already swept the target \u2014 do not chase",
+            "stage": "C2 not an expansion candle (wick too large)",
             "detail": null,
-            "direction": "long",
+            "direction": null,
             "closure": null,
             "trade_candle": null,
             "poi_note": null,
@@ -1242,8 +1256,8 @@
             "strategy": "TTrades-L14",
             "fired": false,
             "stage": "no POI",
-            "detail": "C2 [46803, 47788] misses nearest swing 58721 by 10932",
-            "direction": "long",
+            "detail": "C2 [49133, 51015] misses nearest swing 59847 by 8831",
+            "direction": "short",
             "closure": "c2_closure",
             "trade_candle": null,
             "poi_note": null,
@@ -1277,13 +1291,13 @@
       },
       {
         "strategy": "TTrades-L12",
-        "n": 17,
-        "pf": 0.35,
-        "wr": 17.6,
-        "total_r": -9.15,
-        "pnl": -537.06,
+        "n": 20,
+        "pf": 0.69,
+        "wr": 30.0,
+        "total_r": -4.29,
+        "pnl": 167.41,
         "tickers": {
-          "MGC=F": 10,
+          "MGC=F": 13,
           "MNQ=F": 7
         }
       },
@@ -1302,13 +1316,13 @@
       },
       {
         "strategy": "TTrades-L14",
-        "n": 24,
-        "pf": 0.67,
-        "wr": 29.2,
-        "total_r": -5.67,
-        "pnl": -2175.09,
+        "n": 25,
+        "pf": 0.76,
+        "wr": 32.0,
+        "total_r": -4.06,
+        "pnl": -2022.11,
         "tickers": {
-          "MGC=F": 13,
+          "MGC=F": 14,
           "BTC-USD": 5,
           "MNQ=F": 6
         }
@@ -1319,14 +1333,24 @@
         "strategy": "TTrades-L12",
         "ticker": "MGC=F",
         "direction": "long",
-        "entry": 3807.9,
-        "sl": 3768.75,
-        "t2": 3871.24,
-        "entry_time": "2026-12-09T12:25:37.047222+08:00",
+        "entry": 3858.7,
+        "sl": 3735.52,
+        "t2": 4058.01,
+        "entry_time": "2026-12-10T06:28:43.673404+08:00",
+        "status": "open"
+      },
+      {
+        "strategy": "TTrades-L14",
+        "ticker": "MGC=F",
+        "direction": "long",
+        "entry": 3809.7,
+        "sl": 3735.42,
+        "t2": 3929.88,
+        "entry_time": "2026-12-10T09:36:52.178435+08:00",
         "status": "open"
       }
     ],
-    "n_closed": 148,
+    "n_closed": 152,
     "note": "All four agents publish entry/SL/T1/T2 (T2 closes at 1.618R) as of 2026-10-09, so the whole family is trackable and scoreable. A fired row with has_levels=false means the stop reference sat on the wrong side of entry, which is reported rather than papered over."
   },
   "agent_control": {
@@ -1334,7 +1358,7 @@
       {
         "strategy": "CRT",
         "level": 19,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 18,
         "last_action": "promote",
         "last_reason": "PF>1.05 & WR>0.35 & RR>1.5, n=243 (new evidence), 2 consecutive qualifying day(s)",
@@ -1344,7 +1368,7 @@
       {
         "strategy": "Stair",
         "level": 7,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 6,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.38 & RR>1.0, n=72 (new evidence), 2 consecutive qualifying day(s)",
@@ -1354,7 +1378,7 @@
       {
         "strategy": "H-Pattern",
         "level": 6,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 5,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.4 & RR>1.0, n=13 (new evidence), 3 consecutive qualifying day(s)",
@@ -1364,7 +1388,7 @@
       {
         "strategy": "OCS-BTC-5m",
         "level": 6,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 5,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.4 & RR>1.0, n=51 (new evidence), 2 consecutive qualifying day(s)",
@@ -1374,7 +1398,7 @@
       {
         "strategy": "TTrades-L13",
         "level": 6,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 5,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.39 & RR>1.0, n=35 (new evidence), 3 consecutive qualifying day(s)",
@@ -1384,7 +1408,7 @@
       {
         "strategy": "Two-Yang",
         "level": 5,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 4,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.38 & RR>1.0, n=17 (new evidence), 2 consecutive qualifying day(s)",
@@ -1394,7 +1418,7 @@
       {
         "strategy": "3-Pushes",
         "level": 2,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 1,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.45 & RR>1.0, n=12 (new evidence), 2 consecutive qualifying day(s)",
@@ -1404,7 +1428,7 @@
       {
         "strategy": "50-20-Pullback",
         "level": 2,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 1,
         "last_action": "promote",
         "last_reason": "PF>0.95 & WR>0.35 & RR>1.0, n=77 (new evidence), 2 consecutive qualifying day(s)",
@@ -1414,7 +1438,7 @@
       {
         "strategy": "RSI-Div",
         "level": 2,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 1,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.5 & RR>1.0, n=5 (new evidence), 2 consecutive qualifying day(s)",
@@ -1424,7 +1448,7 @@
       {
         "strategy": "TTrades-Fractal",
         "level": 2,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 1,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.5 & RR>1.0, n=5 (new evidence), 2 consecutive qualifying day(s)",
@@ -1434,7 +1458,7 @@
       {
         "strategy": "TTrades-L14",
         "level": 2,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 1,
         "last_action": "promote",
         "last_reason": "PF>0.8 & WR>0.3 & RR>1.0, n=12 (new evidence), 2 consecutive qualifying day(s)",
@@ -1444,7 +1468,7 @@
       {
         "strategy": "Argon-Gold",
         "level": 1,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 0,
         "last_action": null,
         "last_reason": null,
@@ -1454,7 +1478,7 @@
       {
         "strategy": "B1",
         "level": 1,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 0,
         "last_action": null,
         "last_reason": null,
@@ -1464,7 +1488,7 @@
       {
         "strategy": "B1-3in1",
         "level": 1,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 8,
         "last_action": "demote",
         "last_reason": "PF\u22641 & WR\u22640.5 & RR\u22641 \u2014 demoted (\u5514\u9054\u6a19)",
@@ -1474,7 +1498,7 @@
       {
         "strategy": "Kell-Cycle",
         "level": 1,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 0,
         "last_action": null,
         "last_reason": null,
@@ -1484,7 +1508,7 @@
       {
         "strategy": "TTrades-L12",
         "level": 1,
-        "last_settled": "2026-12-09",
+        "last_settled": "2026-12-10",
         "n_changes": 0,
         "last_action": null,
         "last_reason": null,
@@ -1548,9 +1572,9 @@
       {
         "strategy": "B1-3in1",
         "action": "hold",
-        "reasoning": "\u6a23\u672c\u6578 n=10 \u5df2\u9054\u6700\u4f4e\u8981\u6c42\uff0c\u4f46 PF 0.429\u3001WR 30% \u8207 RR 1.000 \u7684\u7d44\u5408\u4ecd\u660e\u986f\u53cd\u6620\u8868\u73fe\u504f\u5f31\uff1b\u8003\u616e multi-asset strategy \u5c0d\u4e2d\u5ea6 WR \u7684\u8010\u53d7\uff0c\u7dad\u6301\u539f\u9580\u6abb\u800c\u4e0d\u653e\u5bec\u4efb\u4f55\u6307\u6a19\u8f03\u5408\u7406\u3002",
+        "reasoning": "... { ... }\". They call \"JSON only\" but include reasoning outside JSON, exact format. We should follow exact format with reasoning line and JSON. No Markdown fences. \"\u76f4\u63a5\u8f38\u51fa\". Traditional Cantonese perh",
         "overrides": {},
-        "last_revised": "2026-12-02T13:35:51.533537+00:00",
+        "last_revised": "2026-12-10T04:24:20.630838+00:00",
         "stuck_days_at_revision": 3
       },
       {
@@ -1595,14 +1619,14 @@
       {
         "strategy": "TTrades-L13",
         "action": "relax",
-        "reasoning": "... { ... }\" Contradiction JSON only vs exact includes reasoning. Need follow format likely reasoning sentence then JSON, no markdown. Need determine thresholds.",
+        "reasoning": "sentence\" then JSON, contradictory \"JSON only, no other text\" but exact format includes reasoning line. We should follow exact format likely REASONING then JSON. Need assess metrics. PF 10, WR 1.0, RR",
         "overrides": {
           "min_PF": 1.0,
           "min_WR": 0.5,
           "min_RR": 1.0,
           "min_trades": 8
         },
-        "last_revised": "2026-12-02T13:35:51.533537+00:00",
+        "last_revised": "2026-12-10T04:24:20.630838+00:00",
         "stuck_days_at_revision": 3
       },
       {
