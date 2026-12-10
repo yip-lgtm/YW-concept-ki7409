@@ -176,12 +176,13 @@ def main() -> int:
         print("getMe:", json.dumps(me)[:300], flush=True)
         wh = tg("getWebhookInfo", token=token)
         print("getWebhookInfo:", json.dumps(wh)[:400], flush=True)
-        up = tg("getUpdates", token=token, offset="-1", limit="20", timeout="0")
+        up = tg("getUpdates", token=token, offset="-50", limit="50", timeout="0")
         print("getUpdates ok:", up.get("ok"), "count:", len(up.get("result", [])), flush=True)
         for u in up.get("result", []):
             ch = u.get("chat") or (u.get("my_chat_member") or {}).get("chat") or {}
             print("  update", u.get("update_id"), "type", u.get("type"),
                   "chat", ch.get("id"), ch.get("type"), ch.get("title"), flush=True)
+        print("RAW:", json.dumps(up.get("result", []), ensure_ascii=False)[:3000], flush=True)
         return 0
     d_from = (os.environ.get("TG_FROM") or "").strip()
     d_to = (os.environ.get("TG_TO") or "").strip()
