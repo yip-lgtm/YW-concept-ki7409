@@ -35,6 +35,11 @@ on:
         required: false
         default: 'false'
         type: string
+      probe:
+        description: 'true = 只查 bot 身份 / webhook / pending updates，唔做任何嘢'
+        required: false
+        default: 'false'
+        type: string
 
 permissions:
   contents: read
@@ -53,6 +58,7 @@ jobs:
       TG_TO: ${{ inputs.to }}
       TG_LIMIT_DAYS: ${{ inputs.limit_days }}
       TG_DRY_RUN: ${{ inputs.dry_run }}
+      TG_PROBE: ${{ inputs.probe }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
