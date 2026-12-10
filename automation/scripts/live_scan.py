@@ -74,6 +74,58 @@ def _llm_fail(reason: str) -> None:
         LLM_CALL_STATS["errors"].append(err[:400])
 
 
+GRADER_NOTICE_COOLDOWN_SEC = 6 * 3600
+
+
+def _grader_notice_path() -> Path:
+    """Where the notice marker lives. Resolved lazily: REPO is defined
+    further down this module."""
+    return REPO / "automation" / "reports" / "live_scan" / "grader_notice.json"
+
+
+def _clear_grader_notice() -> None:
+    """Forget that the grader was reported down, so the next outage tells
+    the user again."""
+    try:
+        notice = _grader_notice_path()
+        if notice.exists():
+            notice.unlink()
+    except Exception:
+        pass
+
+
+def _notify_grader_down(err: str) -> None:
+    """Tell the user once that the grader is dead.
+
+    A red CI job is not a notification. The user was watching the Telegram
+    channel for signals and found silence; the reason - an exhausted
+    five-hour Token Plan window - was only ever in the job log. The window
+    resets on its own, so this is a status note, not an alarm.
+    """
+    now = datetime.now(timezone.utc)
+    notice = _grader_notice_path()
+    try:
+        if notice.exists():
+            last = datetime.fromisoformat(
+                notice.read_text().strip().replace("Z", "+00:00"))
+            if (now - last).total_seconds() < GRADER_NOTICE_COOLDOWN_SEC:
+                return
+    except Exception:
+        pass
+    try:
+        notice.parent.mkdir(parents=True, exist_ok=True)
+        notice.write_text(now.isoformat())
+    except Exception:
+        pass
+    send_telegram(
+        "\U0001f6d1 LLM 評分死咗\n"
+        "signal 有偵測到，但每一個評分 call 都失敗，"
+        "所以今輪冇任何單可以開。\n"
+        "原因：%s\n"
+        "5 個鐘嘅 Token Plan 窗口用完會自己回，唔使加值；"
+        "窗口一開就會自動接住出 signal。" % str(err)[:220])
+
+
 def llm_health_gate() -> int:
     """Return a non-zero exit code when the LLM grading path is dead.
 
@@ -83,6 +135,7 @@ def llm_health_gate() -> int:
     """
     s = LLM_CALL_STATS
     if s["failures"] == 0:
+        _clear_grader_notice()
         return 0
     if s["success"] > 0:
         # Partial degradation: some grades came back, so the scan still
@@ -94,6 +147,7 @@ def llm_health_gate() -> int:
     print("::error::LLM grading is completely unavailable - every LLM call failed, so no graded signal could be produced")
     for err in s["errors"][:5]:
         print("::error::LLM error: %s" % err)
+    _notify_grader_down(s["errors"][0] if s["errors"] else "unknown error")
     return 1
 
 

@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -159,6 +160,48 @@ def audit_artifacts(audit):
         audit.ok("workflow_steps", "artifact present", what)
 
 
+def audit_banter_freshness(audit):
+    """The arena banter is written by a host session, not by CI.
+
+    When that session dies the digests keep being written, they just stop
+    carrying the banter section - so nothing fails and nothing says so. It
+    died that way for eight days in November, on a Token Plan error that
+    also paused the cron. This is the only thing that notices.
+    """
+    marker = REPO / "automation/reports/arena/last_posted_banter"
+    arena = REPO / "automation/reports/arena"
+    if not marker.exists():
+        audit.amber("workflow_steps", "banter freshness", "arena banter",
+                    "a marker file", "missing",
+                    "no banter round has ever been posted")
+        return
+    try:
+        posted = marker.read_text().strip()
+    except Exception:
+        return
+    digests = sorted(arena.glob("arena_digest_*.md"))
+    if not digests or not posted:
+        return
+    newest = digests[-1].stem.replace("arena_digest_", "")
+    try:
+        gap = (datetime.strptime(newest, "%Y-%m-%d")
+               - datetime.strptime(posted, "%Y-%m-%d")).days
+    except ValueError:
+        audit.amber("workflow_steps", "banter freshness", "arena banter",
+                    "readable dates", "posted %s / digest %s" % (posted, newest))
+        return
+    if gap > 2:
+        audit.red("workflow_steps", "banter freshness", "arena banter",
+                  "within 2 days of the newest digest",
+                  "%d days behind (last %s, newest digest %s)"
+                  % (gap, posted, newest),
+                  "the host session that writes the taunts is not running: "
+                  "the digests are still being written, they just have no "
+                  "banter section in them")
+    else:
+        audit.ok("workflow_steps", "banter freshness", "arena banter")
+
+
 def audit_timeouts(audit):
     """A workflow with no timeout can hang a runner forever."""
     for wf in workflow_files():
@@ -183,6 +226,7 @@ def main() -> int:
     audit_scripts(audit)
     audit_commit_paths(audit)
     audit_artifacts(audit)
+    audit_banter_freshness(audit)
     audit_timeouts(audit)
 
     json_path, md_path = write_outputs(
