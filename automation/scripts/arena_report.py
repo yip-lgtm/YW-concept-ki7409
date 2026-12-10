@@ -58,8 +58,36 @@ def _find_repo() -> Path:
 REPO = _find_repo()
 ARENA_DIR = REPO / "automation" / "reports" / "arena"
 
+
+def _tg_chat() -> str | None:
+    """Resolve the destination chat.
+
+    The repo is the source of truth for where the arena publishes. A sandbox
+    injects TELEGRAM_CHAT_ID when a session starts, so the arena host
+    session kept the value that was live when it launched - it was still
+    pointing at the old chat after the destination moved to the new
+    channel, and the arena board and banter would have gone there instead.
+    CI reads the GitHub Actions secret, which an agent session never sees,
+    so the environment could not be trusted to be current either.
+    """
+    cfg = REPO / "automation" / "config" / "tg_channel.json"
+    try:
+        if cfg.exists():
+            value = json.loads(cfg.read_text()).get("chat_id")
+            if value:
+                env_value = os.environ.get("TELEGRAM_CHAT_ID")
+                if env_value and str(env_value) != str(value):
+                    print("[arena-report] TELEGRAM_CHAT_ID env is %s but the repo "
+                          "target is %s - using the repo target"
+                          % (env_value, value))
+                return str(value)
+    except Exception:
+        pass
+    return os.environ.get("TELEGRAM_CHAT_ID")
+
+
 TG_TOKEN = _tg_token()
-TG_CHAT = os.environ.get("TELEGRAM_CHAT_ID")
+TG_CHAT = _tg_chat()
 
 
 def load_board() -> dict | None:
