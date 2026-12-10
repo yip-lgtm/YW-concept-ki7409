@@ -53,6 +53,50 @@ try:
 except ImportError:
     NY_TZ = timezone(timedelta(hours=-5))  # EST fallback
 
+# --- LLM health tracking ---------------------------------------------------
+# 2026-12-10: the MiniMax Token Plan ran out mid-day. chat() then returned
+# an error string instead of content, llm_grade() turned that into
+# {"grade": "?", "confidence": 0}, and every candidate was dropped with
+# "[skip] conf 0 < 40". The workflow still reported success because the
+# exit code was swallowed by "python ... | tee log". A dead LLM therefore
+# looked exactly like a quiet market: zero signals, green CI, no clue.
+#
+# These counters let the scan tell the two apart. Every grading call is
+# counted; llm_health_gate() turns the job red when *all* of them failed.
+LLM_CALL_STATS = {"attempts": 0, "success": 0, "failures": 0, "errors": []}
+
+
+def _llm_fail(reason: str) -> None:
+    """Record one failed LLM grading call, keeping the real error text."""
+    LLM_CALL_STATS["failures"] += 1
+    err = " ".join(str(reason).split())
+    if err and err not in LLM_CALL_STATS["errors"]:
+        LLM_CALL_STATS["errors"].append(err[:400])
+
+
+def llm_health_gate() -> int:
+    """Return a non-zero exit code when the LLM grading path is dead.
+
+    A scan in which every LLM call failed cannot produce a single graded
+    signal. Reporting that as '0 signals, job green' is what let an
+    exhausted Token Plan hide for a whole day. Fail loudly instead.
+    """
+    s = LLM_CALL_STATS
+    if s["failures"] == 0:
+        return 0
+    if s["success"] > 0:
+        # Partial degradation: some grades came back, so the scan still
+        # works. Warn, but do not fail the job.
+        print("::warning::LLM degraded - %s/%s LLM grading calls failed, %s succeeded" % (s["failures"], s["attempts"], s["success"]))
+        for err in s["errors"][:3]:
+            print("::warning::LLM error: %s" % err)
+        return 0
+    print("::error::LLM grading is completely unavailable - every LLM call failed, so no graded signal could be produced")
+    for err in s["errors"][:5]:
+        print("::error::LLM error: %s" % err)
+    return 1
+
+
 def to_ny_time(iso_ts: str) -> str:
     """Convert ISO timestamp to NY time string."""
     try:
@@ -1417,8 +1461,10 @@ def run_detector(name: str, cfg: dict, ticker: str, data: dict) -> dict:
 
 def llm_grade(strategy: str, ticker: str, detection: dict) -> dict:
     """Invoke LLM to grade the signal. Returns {grade, confidence, reason}."""
+    LLM_CALL_STATS["attempts"] += 1
     if not MINIMAX_KEY:
-        return {"grade": "?", "confidence": 0, "reason": "no api key"}
+        _llm_fail("MINIMAX_API_KEY not set")
+        return {"grade": "?", "confidence": 0, "reason": "llm: MINIMAX_API_KEY not set"}
     direction = detection.get("direction", "long" if detection.get("signal") == "buy" else "short")
     # Get last close from detection or skip
     last = detection.get("last_close", 0)
@@ -1454,7 +1500,10 @@ Detector result: {json.dumps(det_summary, default=str)[:500]}
             timeout=30,
         )
         if _llm_err:
-            return {"grade": "?", "confidence": 0, "reason": f"llm: {_llm_err[:80]}"}
+            # Keep the full error. The old [:80] cut the body off mid-word
+            # (..."error":{"type":"insufficient") and hid the actual cause.
+            _llm_fail(_llm_err)
+            return {"grade": "?", "confidence": 0, "reason": f"llm: {_llm_err}"}
 
         # Strip thinking
         if "</think>" in content:
@@ -1462,6 +1511,7 @@ Detector result: {json.dumps(det_summary, default=str)[:500]}
         import re
         m = re.search(r"GRADE:\s*([ABC?])\s*\|\s*CONFIDENCE:\s*(\d+)\s*\|\s*REASON:\s*(.+)", content, re.IGNORECASE)
         if m:
+            LLM_CALL_STATS["success"] += 1
             return {
                 "grade": m.group(1).upper(),
                 "confidence": int(m.group(2)),
@@ -1471,13 +1521,16 @@ Detector result: {json.dumps(det_summary, default=str)[:500]}
         gm = re.search(r"GRADE:\s*([ABC?])", content, re.IGNORECASE)
         cm = re.search(r"CONFIDENCE:\s*(\d+)", content, re.IGNORECASE)
         if gm and cm:
+            LLM_CALL_STATS["success"] += 1
             return {
                 "grade": gm.group(1).upper(),
                 "confidence": int(cm.group(1)),
                 "reason": content[:120],
             }
     except Exception as e:
-        return {"grade": "?", "confidence": 0, "reason": f"err: {str(e)[:60]}"}
+        _llm_fail(f"{type(e).__name__}: {e}")
+        return {"grade": "?", "confidence": 0, "reason": f"err: {type(e).__name__}: {e}"}
+    _llm_fail("no parse: %s" % content[:200])
     return {"grade": "?", "confidence": 0, "reason": "no parse"}
 
 
@@ -1709,7 +1762,7 @@ def main() -> int:
             conf = grade_data["confidence"]
             reason = grade_data["reason"]
         # Debug log
-        print(f"  [grade] {det['strategy']:15s} {det['ticker']:7s} → {grade} conf={conf} | {reason[:60]}")
+        print(f"  [grade] {det['strategy']:15s} {det['ticker']:7s} → {grade} conf={conf} | {reason[:200]}")
         # BTC amplification: boost conf by +10 (volatility bonus)
         ticker = det.get("ticker", "")
         if ticker == "BTC-USD" and BTC_FORCE_MODE:
@@ -1984,10 +2037,28 @@ def main() -> int:
         "circuit_breaker": _read_circuit_breaker(),
         "elapsed_sec": round(time.time() - t_start, 1),
         "tickers": list(data_map.keys()),
+        # LLM health, so a dead grader is visible in the state file and not
+        # just in the CI log. n_signals=0 with llm.ok=false means 'the
+        # grader was dead', NOT 'the market was quiet'.
+        "llm": {
+            "attempts": LLM_CALL_STATS["attempts"],
+            "success": LLM_CALL_STATS["success"],
+            "failures": LLM_CALL_STATS["failures"],
+            "ok": LLM_CALL_STATS["failures"] == 0,
+            "last_error": LLM_CALL_STATS["errors"][0] if LLM_CALL_STATS["errors"] else "",
+        },
     }
     HEARTBEAT_FILE.write_text(json.dumps(heartbeat, indent=2, default=str))
     print(f"[live_scan] ✓ Heartbeat saved ({heartbeat['elapsed_sec']}s)")
-    return 0
+
+    # Fail loudly when the grader is dead. The state file is already
+    # written, so the workflow can still commit the heartbeat (its commit
+    # step runs with `if: always()`), but the job goes red instead of
+    # reporting a cheerful zero-signal run.
+    _rc = llm_health_gate()
+    if _rc:
+        print("[live_scan] ✗ LLM grading unavailable - exiting %s so CI reports the failure instead of a silent zero-signal run" % _rc)
+    return _rc
 
 
 if __name__ == "__main__":

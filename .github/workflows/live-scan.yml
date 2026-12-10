@@ -82,6 +82,10 @@ jobs:
         env:
           YF_CACHE: /tmp/yf_cache
         run: |
+          # pipefail: a failed scan must turn this job red. Piping into
+          # tee used to swallow the exit code, so an exhausted LLM Token
+          # Plan produced a green run with zero signals and no clue.
+          set -o pipefail
           .venv/bin/python scripts/live_scan.py 2>&1 | tee /tmp/live_scan_log.txt
       - name: Run live-scan position tracker
         id: tracker

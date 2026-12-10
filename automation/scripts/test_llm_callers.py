@@ -122,6 +122,48 @@ def check_llm_grade() -> None:
         FAILURES.append(f"llm_grade swallowed the LLM error: {res2}")
     print(f"[functional] llm_grade error path -> {res2.get('reason')}")
 
+    # The full error text has to survive. The old [:80] cut the MiniMax
+    # error body off mid-word ("...error\":{\"type\":\"insufficient") and
+    # hid the real cause from the log.
+    if "rate limited" not in str(res2.get("reason")):
+        FAILURES.append(f"llm_grade truncated the LLM error text: {res2}")
+    if ls.LLM_CALL_STATS["failures"] != 1:
+        FAILURES.append(f"llm_grade did not record the failure: {ls.LLM_CALL_STATS}")
+    if ls.LLM_CALL_STATS["attempts"] != 2:
+        FAILURES.append(f"llm_grade did not count every attempt: {ls.LLM_CALL_STATS}")
+
+
+def check_llm_health_gate() -> None:
+    """A scan where every LLM call failed must exit non-zero.
+
+    Otherwise the workflow reports a cheerful zero-signal run and a dead
+    Token Plan looks exactly like a quiet market.
+    """
+    det = {"strategy": "CRT", "ticker": "GC=F", "direction": "long",
+           "signal": "buy", "last_close": 4140.0, "strength": 80}
+
+    ls = load("live_scan_gate_dead", SCRIPTS / "live_scan.py")
+
+    def failing(prompt, system="", **_k):
+        return "", "HTTP 402: insufficient_balance_error"
+
+    ls.chat = failing
+    ls.llm_grade("CRT", "GC=F", det)
+    if ls.llm_health_gate() != 1:
+        FAILURES.append("llm_health_gate did not fail when every LLM call failed")
+    print("[functional] llm_health_gate -> exit 1 (all LLM calls failed)")
+
+    ok = load("live_scan_gate_ok", SCRIPTS / "live_scan.py")
+
+    def working(prompt, system="", **_k):
+        return "GRADE: A | CONFIDENCE: 80 | REASON: ok", ""
+
+    ok.chat = working
+    ok.llm_grade("CRT", "GC=F", det)
+    if ok.llm_health_gate() != 0:
+        FAILURES.append("llm_health_gate failed a healthy scan")
+    print("[functional] llm_health_gate -> exit 0 (healthy)")
+
 
 def check_sys_engineer() -> None:
     se = load("sys_engineer", SCRIPTS / "sys_engineer.py")
@@ -166,6 +208,7 @@ def check_scientist() -> None:
 def main() -> int:
     check_static()
     check_llm_grade()
+    check_llm_health_gate()
     check_sys_engineer()
     check_scientist()
     if FAILURES:

@@ -76,7 +76,10 @@ jobs:
           python -m venv .venv
           .venv/bin/pip install -q -r requirements.txt
           .venv/bin/python scripts/clean_state_files.py 2>&1 || echo "clean done"
-          .venv/bin/python scripts/live_scan.py 2>&1 || echo "live_scan done"
+          # pipefail + no `|| echo`: a failed scan must turn this job red
+          # instead of being logged as "live_scan done".
+          set -o pipefail
+          .venv/bin/python scripts/live_scan.py 2>&1 | tee /tmp/live_scan_log.txt
 
       - name: Run position tracker (close positions, update stats)
         working-directory: automation
@@ -84,6 +87,9 @@ jobs:
           .venv/bin/python scripts/live_scan_tracker.py 2>&1 | tee /tmp/live_tracker_log.txt || echo "tracker done"
 
       - name: Commit heartbeat + signals + positions
+        # always(): the heartbeat must still be committed when the scan
+        # failed, so the state file records why the run produced nothing.
+        if: always()
         run: |
           git config --global user.email "mavis@MiniMax" 2>/dev/null || true
           git config --global user.name "Mavis" 2>/dev/null || true
@@ -243,6 +249,9 @@ jobs:
     name: Technical Analyst
     runs-on: ubuntu-latest
     needs: live-scan
+    # always(): a red live-scan (e.g. dead LLM) must not stop the chart
+    # pipeline - the charts are built from the committed state file.
+    if: ${{ always() && needs.live-scan.result != 'cancelled' }}
     timeout-minutes: 5
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -341,6 +350,9 @@ jobs:
     name: Update Dashboard
     runs-on: ubuntu-latest
     needs: live-scan
+    # always(): the dashboard is refreshed from the committed state file,
+    # so it should still update when live-scan went red.
+    if: ${{ always() && needs.live-scan.result != 'cancelled' }}
     timeout-minutes: 2
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
