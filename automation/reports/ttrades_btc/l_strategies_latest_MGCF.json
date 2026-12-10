@@ -1,14 +1,30 @@
 {
-  "ts": "2026-12-10T07:42:40.423116+08:00",
+  "ts": "2026-12-10T09:36:52.178435+08:00",
   "ticker": "MGC=F",
-  "h4_bars": 151,
-  "m15_bars": 531,
+  "h4_bars": 152,
+  "m15_bars": 538,
   "strategies": {
     "TTrades-L12": {
-      "fired": true,
+      "fired": false,
+      "stage": "C2 already expansion (shallow wick, big body)",
+      "direction": "short",
       "strategy": "TTrades-L12",
+      "has_levels": false
+    },
+    "TTrades-L13": {
+      "fired": false,
+      "stage": "C2 already swept the target \u2014 do not chase",
+      "direction": "short",
+      "strategy": "TTrades-L13",
+      "has_levels": false
+    },
+    "TTrades-L14": {
+      "fired": true,
+      "strategy": "TTrades-L14",
       "direction": "long",
-      "stage": "all L12 gates passed",
+      "closure": "c2_closure",
+      "trade_candle": "C3",
+      "stage": "c2_closure \u2014 trade C3",
       "poi": {
         "found": true,
         "basis": "structural pivots",
@@ -21,48 +37,30 @@
           3781.300048828125
         ],
         "pivot_count": 23,
-        "fvg_count": 15
+        "fvg_count": 14
       },
       "poi_note": "C2 range [3742, 3879] contains swing 3760",
       "cisd": {
         "confirmed": true,
-        "opposing_open": 3627.699951171875,
-        "series_length": 2,
-        "last_close": 3852.89990234375,
+        "opposing_open": 3638.5,
+        "series_length": 7,
+        "last_close": 3809.699951171875,
         "reason": "cisd_long"
       },
-      "c2_eq": 3810.25,
-      "c2_high": 3879.0,
-      "c2_low": 3741.5,
-      "c2_close": 3876.5,
-      "c3_close": 3852.89990234375,
+      "c_eq": 3810.25,
       "swing_level": 3741.5,
-      "entry_ref": 3852.89990234375,
+      "entry_ref": 3809.699951171875,
       "target_r": 2.0,
       "has_levels": true,
-      "entry": 3852.9,
-      "sl": 3735.5,
-      "t1": 3970.3,
-      "t2_close": 4042.85,
-      "t3": 4160.24,
-      "risk": 117.4,
+      "entry": 3809.7,
+      "sl": 3735.42,
+      "t1": 3883.98,
+      "t2_close": 3929.88,
+      "t3": 4004.16,
+      "risk": 74.28,
       "sl_basis": "beyond protected swing (C2/C3 extreme)",
-      "sl_buffer": 6.0,
-      "atr_h4": 39.98
-    },
-    "TTrades-L13": {
-      "fired": false,
-      "stage": "C2 not an expansion candle (wick too large)",
-      "strategy": "TTrades-L13",
-      "has_levels": false
-    },
-    "TTrades-L14": {
-      "fired": false,
-      "stage": "prior high too close to be worth trading",
-      "direction": "short",
-      "closure": "c2_closure",
-      "strategy": "TTrades-L14",
-      "has_levels": false
+      "sl_buffer": 6.08,
+      "atr_h4": 40.52
     }
   }
 }
