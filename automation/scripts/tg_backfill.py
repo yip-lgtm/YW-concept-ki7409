@@ -40,8 +40,14 @@ THROTTLE_SEC = 3.5      # ~17 msg/min, under Telegram's per-chat limit
 
 
 def tg(method: str, token: str, **params):
-    data = urllib.parse.urlencode(params).encode()
-    req = urllib.request.Request(f"{API}/bot{token}/{method}", data=data)
+    # JSON body, not form-encoded. An invite link contains a '+' and a '/',
+    # and form encoding made Telegram read the target as "Not Found" even
+    # though the link was perfectly valid.
+    data = json.dumps(params).encode()
+    req = urllib.request.Request(
+        f"{API}/bot{token}/{method}", data=data,
+        headers={"Content-Type": "application/json"},
+    )
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             return json.load(resp)
