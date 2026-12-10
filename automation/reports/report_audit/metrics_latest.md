@@ -2,7 +2,7 @@
 
 Every published number recomputed from the trade logs and compared with the number on the page.
 
-**11 red** - 13 amber - 21 ok
+**8 red** - 13 amber - 23 ok
 
 red = the recomputed value disagrees with the reported value.
 amber = a number with no data file to check it against.
@@ -11,11 +11,8 @@ amber = a number with no data file to check it against.
 
 | Family | Subject | Check | Expected | Reported |
 |---|---|---|---|---|
-| ranking_daily | CRT (crt) | row metrics | a prefix reproducing n_trades=114, wins=47, losses=67, win_rate=0.4123, profit_factor=1.587, total_R=31.72, total_pnl_usd=3172.0, rr_ratio=2.263 | no prefix of the trade log reproduces this row |
-| ranking_daily | Stair Pattern (stair-pattern) | row metrics | a prefix reproducing n_trades=22, wins=8, losses=14, win_rate=0.3636, profit_factor=0.925, total_R=-1.056, total_pnl_usd=-105.6, rr_ratio=1.618 | no prefix of the trade log reproduces this row |
-| ranking_daily | 兩陽夾一陰 (two-yang) | row metrics | a prefix reproducing n_trades=25, wins=1, losses=24, win_rate=0.04, profit_factor=0.085, total_R=-17.382, total_pnl_usd=-1738.2, rr_ratio=2.044 | no prefix of the trade log reproduces this row |
-| ranking_daily | TTrades L13 (ttrades-l13) | row metrics | a prefix reproducing n_trades=14, wins=12, losses=2, win_rate=0.8571, profit_factor=9.708, total_R=17.416, total_pnl_usd=4798.65, rr_ratio=1.618 | no prefix of the trade log reproduces this row |
-| ranking_daily | OCS BTC 5m (ocs-btc) | row metrics | a prefix reproducing n_trades=19, wins=6, losses=13, win_rate=0.3158, profit_factor=0.747, total_R=-3.292, total_pnl_usd=-1351.96, rr_ratio=1.618 | no prefix of the trade log reproduces this row |
+| ranking_daily | 兩陽夾一陰 (two-yang) | row metrics | a prefix reproducing n_trades=20, wins=3, losses=17, win_rate=0.15, profit_factor=0.544, total_R=-6.382, total_pnl_usd=-638.2, rr_ratio=3.083 | no prefix of the trade log reproduces this row |
+| ranking_daily | OCS BTC 5m (ocs-btc) | row metrics | a prefix reproducing n_trades=19, wins=7, losses=12, win_rate=0.3684, profit_factor=0.944, total_R=-0.674, total_pnl_usd=-556.98, rr_ratio=1.618 | no prefix of the trade log reproduces this row |
 | rl_iteration | rl arm | arm metrics | the canonical dollar result | the stored pnl_usd figure |
 | rl_iteration | control arm | arm metrics | the canonical dollar result | the stored pnl_usd figure |
 | weight_optimization | B1 | row metrics | the canonical dollar result | the stored pnl_usd figure |
@@ -23,10 +20,7 @@ amber = a number with no data file to check it against.
 | weight_optimization | RSI-Div | row metrics | the canonical dollar result | the stored pnl_usd figure |
 | weight_optimization | Two-Yang | row metrics | the canonical dollar result | the stored pnl_usd figure |
 
-- **CRT (crt)** - the numbers cannot be produced from the trade log at all
-- **Stair Pattern (stair-pattern)** - the numbers cannot be produced from the trade log at all
 - **兩陽夾一陰 (two-yang)** - the numbers cannot be produced from the trade log at all
-- **TTrades L13 (ttrades-l13)** - the numbers cannot be produced from the trade log at all
 - **OCS BTC 5m (ocs-btc)** - the numbers cannot be produced from the trade log at all
 - **rl arm** - the report sums the stored pnl_usd field, which for trades closed before the sizing fix was the bare price difference rather than dollars
 - **control arm** - the report sums the stored pnl_usd field, which for trades closed before the sizing fix was the bare price difference rather than dollars
@@ -69,24 +63,26 @@ amber = a number with no data file to check it against.
 
 ## Verified
 
-- B1-3in1 M2K=F: row metrics
-- OCS-BTC-5m BTC-USD: row metrics
-- Two-Yang M2K=F: row metrics
-- H-Pattern BTC-USD: row metrics
-- CRT MGC=F: row metrics
 - Stair MGC=F: row metrics
-- TTrades Fractal (ttrades-fractal): row metrics
+- RSI-Div MES=F: row metrics
+- CRT M2K=F: row metrics
+- H-Pattern BTC-USD: row metrics
+- OCS-BTC-5m BTC-USD: row metrics
+- CRT (crt): row metrics
+- Stair Pattern (stair-pattern): row metrics
+- RSI Divergence (rsi-div): row metrics
+- TTrades L12 (ttrades-l12): row metrics
+- TTrades L13 (ttrades-l13): row metrics
+- TTrades L14 (ttrades-l14): row metrics
 - B1 战法 (BTC) (b1-btc): row metrics
+- TTrades Fractal (ttrades-fractal): row metrics
 - B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1): row metrics
 - H-Pattern (h-pattern): row metrics
 - 3-Pushes (3-pushes): row metrics
-- RSI Divergence (rsi-div): row metrics
 - 50/20 Pullback (50-20-pullback): row metrics
 - Kell Cycle (kell-cycle): row metrics
 - B1 战法 (MNQ) (b1-mnq): row metrics
 - B1 战法 (MGC) (b1-mgc): row metrics
-- TTrades L12 (ttrades-l12): row metrics
-- TTrades L14 (ttrades-l14): row metrics
 - Argon Gold SOP (argon-gold): row metrics
 - H-Pattern: row metrics
 - TTrades-Fractal: row metrics

@@ -2,7 +2,7 @@
 
 Whether every step of the pipeline could still happen.
 
-**0 red** - 2 amber - 84 ok
+**0 red** - 2 amber - 86 ok
 
 red = the recomputed value disagrees with the reported value.
 amber = a number with no data file to check it against.
@@ -55,6 +55,7 @@ amber = a number with no data file to check it against.
 - supervisor-monitor.yml -> scripts/supervisor_monitor.py: script compiles
 - supervisor-monitor.yml -> scripts/strategy_supervisor.py: script compiles
 - sys-engineer.yml -> automation/scripts/sys_engineer.py: script compiles
+- tg-backfill.yml -> automation/scripts/tg_backfill.py: script compiles
 - unified-pipeline.yml -> scripts/clean_state_files.py: script compiles
 - unified-pipeline.yml -> scripts/live_scan.py: script compiles
 - unified-pipeline.yml -> scripts/live_scan_tracker.py: script compiles
@@ -103,3 +104,4 @@ amber = a number with no data file to check it against.
 - 24h board: artifact present
 - daily settlement: artifact present
 - RL exit A/B: artifact present
+- arena banter: banter freshness
