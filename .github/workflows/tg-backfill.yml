@@ -1,0 +1,62 @@
+name: 'TG Backfill — 歷史 signal 補發到指定群'
+
+# 用途：TG 目的地改咗之後，將舊有 signal 歷史補發去新群。
+# 每日一條彙總（唔係逐條 ping），內容由 signals.jsonl 入面 tg_code=200 嘅
+# row 重建 —— 即係真正發過出去嗰批，唔含被 gate 擋咗嘅。
+#
+# Token 一定要用 CI secret：sandbox 環境嘅 TELEGRAM_BOT_TOKEN 係已洩露嘅
+# 舊 bot（getMe 回 401），CI secret 喺 2026-10-28 已經換咗新 bot。
+
+on:
+  workflow_dispatch:
+    inputs:
+      chat:
+        description: '目標群：邀請連結 https://t.me/+xxx / @username / 數字 chat id；留空 = 用 TELEGRAM_CHAT_ID secret'
+        required: false
+        default: ''
+        type: string
+      from:
+        description: '起始日 YYYY-MM-DD（留空 = 全部）'
+        required: false
+        default: ''
+        type: string
+      to:
+        description: '結束日 YYYY-MM-DD（留空 = 全部）'
+        required: false
+        default: ''
+        type: string
+      limit_days:
+        description: '最多發幾多日（0 = 全部；試跑用 2）'
+        required: false
+        default: '0'
+        type: string
+      dry_run:
+        description: 'true = 只預覽唔真發'
+        required: false
+        default: 'false'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  backfill:
+    name: Backfill signals to Telegram
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      # fallback target when the chat input is left empty
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TG_CHAT: ${{ inputs.chat }}
+      TG_FROM: ${{ inputs.from }}
+      TG_TO: ${{ inputs.to }}
+      TG_LIMIT_DAYS: ${{ inputs.limit_days }}
+      TG_DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Backfill
+        run: python3 automation/scripts/tg_backfill.py
