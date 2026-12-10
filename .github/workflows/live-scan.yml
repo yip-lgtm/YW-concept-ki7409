@@ -89,6 +89,9 @@ jobs:
           .venv/bin/python scripts/live_scan.py 2>&1 | tee /tmp/live_scan_log.txt
       - name: Run live-scan position tracker
         id: tracker
+        # always(): SL/TP tracking and P&L must keep running even when the
+        # scan step failed (e.g. dead LLM) - positions are open regardless.
+        if: always()
         working-directory: automation
         env:
           YF_CACHE: /tmp/yf_cache
