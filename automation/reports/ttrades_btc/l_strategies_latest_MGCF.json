@@ -1,66 +1,29 @@
 {
-  "ts": "2026-12-10T09:36:52.178435+08:00",
+  "ts": "2026-12-10T15:35:30.302584+08:00",
   "ticker": "MGC=F",
-  "h4_bars": 152,
-  "m15_bars": 538,
+  "h4_bars": 147,
+  "m15_bars": 464,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "C2 already expansion (shallow wick, big body)",
-      "direction": "short",
+      "stage": "no C2 closure (sweep+reclaim) on C2",
       "strategy": "TTrades-L12",
       "has_levels": false
     },
     "TTrades-L13": {
       "fired": false,
-      "stage": "C2 already swept the target \u2014 do not chase",
-      "direction": "short",
+      "stage": "C2 not an expansion candle (wick too large)",
       "strategy": "TTrades-L13",
       "has_levels": false
     },
     "TTrades-L14": {
-      "fired": true,
-      "strategy": "TTrades-L14",
-      "direction": "long",
+      "fired": false,
+      "stage": "CISD not confirmed",
+      "detail": "no break",
+      "direction": "short",
       "closure": "c2_closure",
-      "trade_candle": "C3",
-      "stage": "c2_closure \u2014 trade C3",
-      "poi": {
-        "found": true,
-        "basis": "structural pivots",
-        "prior_extreme": 3662.800048828125,
-        "swing_levels": [
-          3662.800048828125,
-          3760.39990234375,
-          3771.5,
-          3777.800048828125,
-          3781.300048828125
-        ],
-        "pivot_count": 23,
-        "fvg_count": 14
-      },
-      "poi_note": "C2 range [3742, 3879] contains swing 3760",
-      "cisd": {
-        "confirmed": true,
-        "opposing_open": 3638.5,
-        "series_length": 7,
-        "last_close": 3809.699951171875,
-        "reason": "cisd_long"
-      },
-      "c_eq": 3810.25,
-      "swing_level": 3741.5,
-      "entry_ref": 3809.699951171875,
-      "target_r": 2.0,
-      "has_levels": true,
-      "entry": 3809.7,
-      "sl": 3735.42,
-      "t1": 3883.98,
-      "t2_close": 3929.88,
-      "t3": 4004.16,
-      "risk": 74.28,
-      "sl_basis": "beyond protected swing (C2/C3 extreme)",
-      "sl_buffer": 6.08,
-      "atr_h4": 40.52
+      "strategy": "TTrades-L14",
+      "has_levels": false
     }
   }
 }
