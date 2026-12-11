@@ -35,11 +35,11 @@ For each agent, over the **14d** rolling window:
 ## Held (n≥10, mixed signals — stays flat) (5 agents)
 | Agent | Level | n | PF | WR | RR | Why not promoted / demoted |
 |-------|-------|---|-----|-----|-----|----------------------------|
-| Two-Yang | 5 | 12 | 1.27 | 25.0% | 3.81 | NOT promoted: WR 25.0% ≤ 50.0% | NOT demoted: PF 1.27 > 1.0; RR 3.81 > 1.0 |
-| Stair | 7 | 16 | 1.48 | 43.8% | 1.90 | NOT promoted: WR 43.8% ≤ 50.0% | NOT demoted: PF 1.48 > 1.0; RR 1.90 > 1.0 |
+| Two-Yang | 5 | 17 | 1.56 | 35.3% | 2.86 | NOT promoted: WR 35.3% ≤ 50.0% | NOT demoted: PF 1.56 > 1.0; RR 2.86 > 1.0 |
+| Stair | 7 | 17 | 1.33 | 41.2% | 1.90 | NOT promoted: WR 41.2% ≤ 50.0% | NOT demoted: PF 1.33 > 1.0; RR 1.90 > 1.0 |
 | B1-3in1 | 1 | 11 | 1.57 | 54.5% | 1.31 | NOT promoted: — | NOT demoted: PF 1.57 > 1.0; WR 54.5% > 50.0%; RR 1.31 > 1.0; at min_level |
-| CRT | 19 | 53 | 1.48 | 32.1% | 3.14 | NOT promoted: WR 32.1% ≤ 50.0% | NOT demoted: PF 1.48 > 1.0; RR 3.14 > 1.0 |
-| OCS-BTC-5m | 6 | 10 | 1.08 | 40.0% | 1.62 | NOT promoted: WR 40.0% ≤ 50.0% | NOT demoted: PF 1.08 > 1.0; RR 1.62 > 1.0 |
+| CRT | 19 | 52 | 1.48 | 32.7% | 3.05 | NOT promoted: WR 32.7% ≤ 50.0% | NOT demoted: PF 1.48 > 1.0; RR 3.05 > 1.0 |
+| OCS-BTC-5m | 6 | 12 | 1.16 | 41.7% | 1.62 | NOT promoted: WR 41.7% ≤ 50.0% | NOT demoted: PF 1.16 > 1.0; RR 1.62 > 1.0 |
 
 ## Insufficient data (n<10) (11 agents)
 | Agent | Level | n | Note |
@@ -52,7 +52,7 @@ For each agent, over the **14d** rolling window:
 | Kell-Cycle | 1 | 0 | need ≥ 10 trades to settle |
 | TTrades-Fractal | 2 | 1 | need ≥ 10 trades to settle |
 | TTrades-L12 | 1 | 3 | need ≥ 10 trades to settle |
-| TTrades-L13 | 6 | 8 | need ≥ 10 trades to settle |
+| TTrades-L13 | 6 | 9 | need ≥ 10 trades to settle |
 | TTrades-L14 | 2 | 2 | need ≥ 10 trades to settle |
 | Argon-Gold | 1 | 1 | need ≥ 10 trades to settle |
 
