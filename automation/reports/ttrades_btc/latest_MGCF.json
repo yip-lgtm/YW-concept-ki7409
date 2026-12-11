@@ -1,13 +1,52 @@
 {
-  "ts": "2026-12-11T03:02:47.914892-05:00",
+  "ts": "2026-12-11T10:46:31.410618-05:00",
   "ticker": "MGC=F",
-  "actionable": false,
-  "reason": "no H4 C3 closure (Fractal quiet)",
+  "strategy": "TTrades-Fractal",
+  "swing_type": "C2",
+  "side": "bearish",
+  "swing": {
+    "type": "c2_closure",
+    "side": "bearish",
+    "c2_high": 3763.300048828125,
+    "c2_low": 3734.0,
+    "c2_close": 3737.5,
+    "c2_eq": 3748.6500244140625,
+    "c3_close": 3726.0,
+    "swing_level": 3763.300048828125,
+    "direction": "short"
+  },
+  "cisd": {
+    "confirmed": false,
+    "opposing_open": 3667.89990234375,
+    "series_length": 3,
+    "last_close": 3726.0,
+    "reason": "no break"
+  },
+  "eq_respected": true,
+  "d1_trend": {
+    "aligned": true,
+    "trend": "downtrend",
+    "d1_close": 3726.0,
+    "d1_ema50": 3897.879536802851,
+    "d1_ema20": 3754.140416227912,
+    "reason": "D1 downtrend"
+  },
   "weekly_profile": {
     "profile": "unknown",
     "valid_for_signal": true,
     "notes": ""
   },
+  "daily_profile": {
+    "london_expanded": true,
+    "london_range": 51.300048828125,
+    "skip_ny": true
+  },
   "account_size": 247000,
-  "risk_amount": 617.5
+  "risk_pct": 0.0025,
+  "risk_amount": 617.5,
+  "actionable": false,
+  "reason": "CISD not confirmed; London expanded (skip NY)",
+  "paper_mode": true,
+  "trade_mode": "paper",
+  "paper_reason": "no paper trade history (default paper)"
 }
