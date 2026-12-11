@@ -1,35 +1,35 @@
 {
-  "ts": "2026-12-11T12:08:25.908713-05:00",
+  "ts": "2026-12-11T15:29:09.713729-05:00",
   "ticker": "MGC=F",
   "strategy": "TTrades-Fractal",
   "swing_type": "C2",
-  "side": "bearish",
+  "side": "bullish",
   "swing": {
     "type": "c2_closure",
-    "side": "bearish",
-    "c2_high": 3763.300048828125,
-    "c2_low": 3734.0,
-    "c2_close": 3737.5,
-    "c2_eq": 3748.6500244140625,
-    "c3_close": 3739.60009765625,
-    "swing_level": 3763.300048828125,
-    "direction": "short"
+    "side": "bullish",
+    "c2_high": 3756.5,
+    "c2_low": 3705.199951171875,
+    "c2_close": 3743.0,
+    "c2_eq": 3730.8499755859375,
+    "c3_close": 3742.0,
+    "swing_level": 3705.199951171875,
+    "direction": "long"
   },
   "cisd": {
-    "confirmed": false,
-    "opposing_open": 3671.89990234375,
+    "confirmed": true,
+    "opposing_open": 3667.89990234375,
     "series_length": 1,
-    "last_close": 3739.60009765625,
-    "reason": "no break"
+    "last_close": 3742.0,
+    "reason": "cisd_long"
   },
   "eq_respected": true,
   "d1_trend": {
-    "aligned": true,
+    "aligned": false,
     "trend": "downtrend",
-    "d1_close": 3739.60009765625,
-    "d1_ema50": 3898.4128739658413,
-    "d1_ema20": 3755.4356636237453,
-    "reason": "D1 downtrend"
+    "d1_close": 3742.0,
+    "d1_ema50": 3898.506987783243,
+    "d1_ema20": 3755.6642257517215,
+    "reason": "D1 downtrend (counter-trend)"
   },
   "weekly_profile": {
     "profile": "unknown",
@@ -45,7 +45,7 @@
   "risk_pct": 0.0025,
   "risk_amount": 617.5,
   "actionable": false,
-  "reason": "CISD not confirmed; London expanded (skip NY)",
+  "reason": "D1 counter-trend (downtrend); London expanded (skip NY)",
   "paper_mode": true,
   "trade_mode": "paper",
   "paper_reason": "no paper trade history (default paper)"
