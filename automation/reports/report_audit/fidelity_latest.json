@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-11T22:14:34.370469+00:00",
-  "generated_at_hkt": "2026-12-12 06:14 HKT",
+  "generated_at": "2026-12-12T20:57:19.147517+00:00",
+  "generated_at_hkt": "2026-12-13 04:57 HKT",
   "counts": {
-    "red": 0,
-    "amber": 1,
+    "red": 1,
+    "amber": 0,
     "ok": 0
   },
   "findings": [
     {
       "family": "strategy_fidelity",
       "check": "implements the SOP",
-      "severity": "amber",
+      "severity": "red",
       "subject": "Argon Gold (argon-gold)",
       "expected": "the SOP implemented in code",
-      "actual": "partial (score 55)",
-      "detail": "missing: Model B does not verify the required M5 downtrend sequence of Lower High + Lower Low before the double bottom., Model B does not require the double bottom to occur at the support/value zone, and the model is accepted independently of a box breakout., Model A is not implemented symmetrically for shorts; `_model_a_sweep_rejection` only detects a downside sweep, bullish pin bar, and bullish engulfing.; diverges: The trigger-bar window is not actually tied to the candidate bar: `_evaluate_bar(last, df_5m, box, direction)` passes the entire dataset to Models A and B, which inspect only the final two or final eight M5 bars. Thus a historical trigger bar can qualify based on unrelated, later confirmation bars., For Model B, the code only compares two adjacent lows with a 0.2% tolerance and checks a close above the highest high between them; it does not establish the preceding Lower High/Lower Low downtrend or a genuine structural break relative to an established LH., The stop cap is checked against the trigger body-to-stop distance before entry, but after entry is changed to the current close it is recomputed without reapplying the $5 cap. A qualifying stale trigger whose current-close risk exceeds $5 is still returned."
+      "actual": "divergent (score 42)",
+      "detail": "missing: Model B does not verify the required preceding M5 downtrend of consecutive Lower Highs and Lower Lows., Model B does not require the MSB to be the latest confirmation bar; it always uses the final M5 bar rather than the candidate trigger bar., The short-side versions of Model A liquidity-sweep/rejection and Model B double-bottom/MSB are not implemented; the bullish helpers are reused for shorts.; diverges: Model A requires the sweep to precede the rejection, but the code permits a single bar to sweep and close back above the level while also qualifying as the rejection candle., The Model A Pin Bar helper accepts a long upper wick as a valid bullish pin bar, contrary to the specified long-lower-wick rejection candle., Model A's bullish-engulfing condition requires the current bullish body to cover the prior bearish body, but it can be evaluated against a prior bar that is not necessarily the sweep bar."
     }
   ]
 }
