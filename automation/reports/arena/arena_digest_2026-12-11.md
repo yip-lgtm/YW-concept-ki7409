@@ -13,11 +13,11 @@
 | 6 | Two-Yang | 5 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-2,135 | — |
 | 7 | Kell-Cycle | 4 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+663 | — |
 | 8 | H-Pattern | 4 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-967 | — |
-| 9 | OCS-BTC-5m | 3 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+294 | — |
+| 9 | OCS-BTC-5m | 3 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+360 | 2 單 · $+62 |
 | 10 | 50-20-Pullback | 3 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-1,979 | — |
 | 11 | Argon-Gold | 2 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-148 | — |
 | 12 | RSI-Div | 2 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-3,102 | — |
-| 13 | TTrades-L13 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+9,732 | — |
+| 13 | TTrades-L13 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+9,700 | — |
 | 14 | TTrades-L12 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+215 | — |
 | 15 | TTrades-L14 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-700 | — |
 
