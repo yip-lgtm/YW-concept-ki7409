@@ -43,6 +43,13 @@ take-all 先至有資格談下一步。**唔係交易建議，唔保證回報。
   paper tracking 一致（唔入嘅訊號都模擬跟蹤）；如果 live 唔跟蹤
   跳過嘅訊號，學習速度會慢好多，要留意。
 - Walk-forward：按入場時間排序，決定只用過去數據，冇 lookahead。
+  ⚠️ 2026-12-13 審核：原本嘅 walk-forward 有一個**時序漏洞**——每單嘅結果
+  一入到序列就即刻摺入後驗，但呢個數據持倉中位 **180 分鐘**（p90 245 分鐘），
+  所以 **93.6% 嘅決定**都用咗一單**仲未平倉**嘅結果。嚴格版（後驗只會包含
+  決定嗰刻已經平咗嘅單）喺 `results.json` 嘅 `strict_no_lookahead` 段：
+  TS arm −$8,371（原版 −$6,371）、TS tempered −$4,589（−$2,032）、
+  greedy+decay −$5,989（−$379）。**兩套數都輸畀靜態 CRT+Stair（+$3,988）**，
+  結論唔變，但原版高估咗 bandit 本身。
   頭 20%（2,771 單）係 warm-up（照入、照學），所有 headline 指標
   只計之後 80% 評估窗（11,088 單，2026-10-21 至 2026-12-08），
   bandit 同 baseline 用同一窗口。隨機性方法跑 20 個 seed 報均值。
@@ -116,9 +123,24 @@ Stair 由 +$1,526 變 −$151。
    consistency）懲罰、入幾多戶嘅動作，令 agent 學識保護最細 buffer 戶。
 4. 之後先考慮 SL/TP 變體選擇同 PPO——數據量未夠之前唔好上深度 RL。
 
+## 獨立驗證（2026-12-13）
+
+有人用**另一份實作**（唔 import `bandit_shadow.py`）由頭重算：
+
+- take-all −$56,144.03、CRT+Stair +$3,987.99、TS arm −$6,370.81 ——
+  **同 `results.json` 完全一致**，seed 都對得上。
+- 發現時序漏洞（見上面「方法」），量到 93.6% 嘅決定用咗未平倉嘅結果。
+- 嚴格版重算：TS arm −$8,371、tempered −$4,589、greedy+decay −$5,989 ——
+  同 `results.json` 嘅 `strict_no_lookahead` 段一致。
+- **結論穩定**：所有變體、兩套規則，都輸畀靜態 CRT+Stair。
+
 ## 檔案
 
 - `bandit_shadow.py` — 原型本體（numpy/pandas），`python3 bandit_shadow.py` 重跑
-- `baseline_trade_log.csv` — 下載嘅數據副本
-- `results.json` — 完整結果（各方法指標、逐策略、arm 後驗）
+- `results.json` — 完整結果（各方法指標、逐策略、arm 後驗、嚴格版對照）
 - `README.md` — 本文件
+- 數據：`automation/reports/strategy_ranking/13x4_parameter_search_2026-12-08/baseline_trade_log.csv`
+  ⚠️ 2026-12-13 審核修正：呢份 CSV **冇 commit 落本目錄**（13,859 行），
+  所以之前 `python3 bandit_shadow.py` 喺 repo 入面根本 run 唔到（FileNotFoundError）。
+  而家腳本會先搵本目錄、再 fallback 去上面嗰個 backtest 寫出嘅副本，
+  終於可以由 repo 直接重跑。

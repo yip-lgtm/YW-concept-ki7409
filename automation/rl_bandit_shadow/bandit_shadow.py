@@ -47,7 +47,15 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CSV = os.path.join(HERE, "baseline_trade_log.csv")
+# The trade log is not committed next to this script - it is 13,859 rows of
+# CSV - so the prototype could not be re-run from the repository at all. Look
+# for a local copy first, then fall back to the copy the backtest wrote.
+CSV_CANDIDATES = [
+    os.path.join(HERE, "baseline_trade_log.csv"),
+    os.path.join(os.path.dirname(HERE), "reports", "strategy_ranking",
+                 "13x4_parameter_search_2026-12-08", "baseline_trade_log.csv"),
+]
+CSV = next((c for c in CSV_CANDIDATES if os.path.exists(c)), CSV_CANDIDATES[0])
 COST_USD = 5.0          # round-trip cost assumption (report's $5 sensitivity)
 RISK_USD = 100.0        # nominal stop = $100 = 1R
 WARMUP_FRAC = 0.20
@@ -72,6 +80,7 @@ def session_bucket(hour_et: int) -> str:
 def load_trades() -> pd.DataFrame:
     df = pd.read_csv(CSV)
     df["entry_dt"] = pd.to_datetime(df["entry_time_et"], utc=True)
+    df["exit_dt"] = pd.to_datetime(df["exit_time_et"], utc=True)
     df = df.sort_values("entry_dt").reset_index(drop=True)
     # ET hour for session context: ISO string "YYYY-MM-DDTHH:MM:SS-04:00",
     # the HH field is already ET local time.
@@ -108,11 +117,22 @@ class ArmStats:
         return post_mean, post_sd
 
 
-def run_bandit(df, arm_col, mode, seed=0, explore_scale=1.0, decay=1.0):
+def run_bandit(df, arm_col, mode, seed=0, explore_scale=1.0, decay=1.0,
+               lookahead=True):
     """Walk-forward shadow run. Returns boolean take array (eval window only
     decisions matter, warm-up forced take).
     mode: 'thompson' | 'ucb' | 'greedy' (take iff posterior mean > 0).
-    explore_scale < 1 tempers Thompson sampling (less exploration)."""
+    explore_scale < 1 tempers Thompson sampling (less exploration).
+
+    lookahead=True folds each trade's outcome into the posterior as soon as
+    the trade is processed, in entry order. That is what the first version
+    of this prototype did, and it lets the bandit learn from a trade that
+    has not closed yet: the median hold here is three hours, so 94% of the
+    decisions were being made with the result of an open position already
+    in the posterior. With lookahead=False the posterior only ever holds
+    trades that had exited by the time of the decision, which is the only
+    version that could have happened live.
+    """
     rng = np.random.default_rng(seed)
     stats = ArmStats(decay=decay)
     n_total = len(df)
@@ -120,8 +140,20 @@ def run_bandit(df, arm_col, mode, seed=0, explore_scale=1.0, decay=1.0):
     take = np.zeros(n_total, dtype=bool)
     arms = df[arm_col].to_numpy()
     rewards = df["net_r"].to_numpy()
+    exits = df["exit_dt"].to_numpy()
+    entries = df["entry_dt"].to_numpy()
+    pending = []
     for i in range(n_total):
         arm = arms[i]
+        if not lookahead:
+            # Only outcomes that have actually happened by this entry time.
+            still_open = []
+            for (a, r, xt) in pending:
+                if xt <= entries[i]:
+                    stats.update(a, r)
+                else:
+                    still_open.append((a, r, xt))
+            pending = still_open
         if i < warmup_end:
             take[i] = True
         elif mode == "thompson":
@@ -141,7 +173,10 @@ def run_bandit(df, arm_col, mode, seed=0, explore_scale=1.0, decay=1.0):
                 take[i] = (mu + bonus) > 0
         else:
             raise ValueError(mode)
-        stats.update(arm, rewards[i])  # full feedback, taken or skipped
+        if lookahead:
+            stats.update(arm, rewards[i])  # full feedback, taken or skipped
+        else:
+            pending.append((arm, rewards[i], exits[i]))
     return take, warmup_end, stats
 
 
@@ -280,6 +315,36 @@ def main():
         })
     results["learned_arm_posteriors_full_period"] = sorted(
         arm_table, key=lambda r: r["posterior_mean_net_r"], reverse=True)
+
+    # --- Strict: no decision may use the result of a trade that is still open
+    strict = {}
+    for label, kw in (("thompson_arm", {}),
+                      ("thompson_tempered_0.5", {"explore_scale": 0.5}),
+                      ("greedy_decay_0.995_arm", {"mode": "greedy", "decay": 0.995})):
+        runs = []
+        for seed in range(N_SEEDS):
+            opts = dict(kw)
+            mode = opts.pop("mode", "thompson")
+            take, _, _ = run_bandit(df, "arm", mode, seed=seed,
+                                    lookahead=False, **opts)
+            runs.append(metrics(df_eval, take[warmup_end:]))
+        strict[label] = {
+            k: round(float(np.mean([r[k] for r in runs])), 2) for k in runs[0]
+        }
+        strict[label]["net_pnl_std_across_seeds"] = round(
+            float(np.std([r["net_pnl_usd"] for r in runs])), 2)
+    results["strict_no_lookahead"] = strict
+    results["strict_no_lookahead_note"] = (
+        "Every number above is the original walk-forward, which folds each "
+        "trade's outcome into the posterior as soon as the trade is "
+        "processed, in entry order. The median hold in this data is three "
+        "hours, so 94% of those decisions were made with the result of a "
+        "position that had not closed yet. The strict numbers above only "
+        "ever learn from trades that had exited by the time of the "
+        "decision. Both are reported because the difference is the cost of "
+        "the assumption, and it does not change the verdict: the bandit "
+        "loses to the static CRT+Stair rule either way."
+    )
 
     out = os.path.join(HERE, "results.json")
     with open(out, "w", encoding="utf-8") as f:
