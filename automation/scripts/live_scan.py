@@ -74,6 +74,24 @@ def _llm_fail(reason: str) -> None:
         LLM_CALL_STATS["errors"].append(err[:400])
 
 
+_LLM_FAILURE_PREFIXES = ("llm:", "err:", "no parse")
+
+
+def _grading_failed(grade_data: dict) -> bool:
+    """True when llm_grade() could not produce a verdict at all.
+
+    A grade of "?" is not automatically a failure: the model really does
+    answer "?" for setups it judges to be noise, and that is a decision,
+    not an outage. Only the three paths where llm_grade never got a
+    usable answer count - a transport/API error, an exception, or a
+    reply that would not parse. Those are the ones worth retrying once
+    the grader is healthy again.
+    """
+    if grade_data.get("grade") != "?":
+        return False
+    return str(grade_data.get("reason") or "").startswith(_LLM_FAILURE_PREFIXES)
+
+
 GRADER_NOTICE_COOLDOWN_SEC = 6 * 3600
 
 
@@ -197,6 +215,11 @@ HEARTBEAT_FILE = LIVE_DIR / "heartbeat.json"
 POSITIONS_FILE = LIVE_DIR / "positions.json"
 TRADES_FILE = LIVE_DIR / "trades.jsonl"
 STATS_FILE = LIVE_DIR / "stats.json"
+# Candidates whose LLM grading failed (dead Token Plan, 429, unparseable
+# reply). Held until the grader is healthy again, then either replayed
+# inside a freshness + price-drift window or expired. See
+# automation/src/pending_grades.py.
+PENDING_FILE = LIVE_DIR / "pending_grades.jsonl"
 DAILY_DIR = LIVE_DIR / "daily"
 DAILY_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -1677,6 +1700,7 @@ if _SRC not in _sys.path:
     _sys.path.insert(0, _SRC)
 
 from llm_client import chat  # noqa: E402
+import pending_grades  # noqa: E402
 from contract_specs import size_position, usd_per_point  # noqa: E402
 from tg_ledger import mark_sent  # noqa: E402
 from audit import log_action
@@ -1787,8 +1811,90 @@ def main() -> int:
         scenario = d.get("scenario")
         extra = f"  [scenario {scenario}]" if scenario else ""
         print(f"  [gated] {d.get('strategy','?'):15s} {d.get('ticker','?'):7s} {sk}{extra}")
+    # === Step 2.5: Replay candidates a dead grader dropped earlier ===
+    # 2026-12-13: an exhausted Token Plan failed every grading call and
+    # each candidate was discarded on the spot with nothing recorded, so
+    # the signals an outage cost were unknowable. Failed candidates are
+    # now queued (Step 3 below); this is where they get a second chance.
+    #
+    # Two gates apply, because a replay opens a position at TODAY's
+    # price rather than the one the detector saw:
+    #   * age   - a five-hour-old detection is not a signal any more.
+    #   * drift - if price has moved past the setup, the setup is gone.
+    # Entries that pass are re-graded by the healthy LLM like any other
+    # candidate, then walk every gate below unchanged.
+    _pending_before = pending_grades.load(PENDING_FILE)
+    _pending_keep = []
+    _replay_stats = {"queued": len(_pending_before), "replayed": 0,
+                     "expired": 0, "drift": 0, "kept": 0, "dedup": 0}
+    if _pending_before:
+        print(f"[live_scan] pending grades: {len(_pending_before)} left over from earlier scans")
+        _fresh_keys = {
+            (d.get("strategy"), d.get("ticker"),
+             _normalize_direction(d.get("direction", "")))
+            for d in detections
+            if d.get("present") and not d.get("skip") and "err" not in d
+        }
+        for _entry in _pending_before:
+            _det = dict(_entry.get("detection") or {})
+            _tk = _det.get("ticker")
+            _df5 = (data_map.get(_tk) or {}).get("df_5m")
+            _cur = None
+            if _df5 is not None and len(_df5):
+                try:
+                    _cur = float(_df5["Close"].iloc[-1])
+                except Exception:
+                    _cur = None
+            try:
+                _atr_now = compute_atr(_df5) if _df5 is not None and len(_df5) else 0
+            except Exception:
+                # A bad frame must not take down the whole scan; without an
+                # ATR the drift gate still has its percentage leg.
+                _atr_now = 0
+            _verdict, _why = pending_grades.decide(_entry, _cur, _atr_now)
+            _label = "%s %s %s" % (_det.get("strategy"), _tk,
+                                   _det.get("direction", "?"))
+            if _verdict == "no_data":
+                _pending_keep.append(_entry)
+                _replay_stats["kept"] += 1
+                print(f"  [pending] keep {_label}: {_why}")
+                continue
+            if _verdict != "replay":
+                _replay_stats[_verdict] = _replay_stats.get(_verdict, 0) + 1
+                print(f"  [pending] drop {_label}: {_verdict} ({_why})")
+                continue
+            _key = (_det.get("strategy"), _tk,
+                    _normalize_direction(_det.get("direction", "")))
+            if _key in _fresh_keys:
+                # The detector fired the same setup again this scan. The
+                # fresh copy is better (current price, no staleness), so
+                # let it win rather than opening the same trade twice.
+                _replay_stats["dedup"] += 1
+                print(f"  [pending] drop {_label}: detector fired it again this scan")
+                continue
+            # Open at the price the market is showing NOW. The drift gate
+            # above already established the two are close.
+            _det["last_close"] = _cur
+            _det["present"] = True
+            _det.setdefault("direction",
+                            "long" if _det.get("signal") == "buy" else "short")
+            _det["_replayed"] = True
+            _det["_orig_ts"] = _entry.get("orig_ts")
+            _det["_orig_price"] = _entry.get("orig_price") or _entry.get(
+                "detection", {}).get("last_close")
+            _det["_replay_attempts"] = _entry.get("attempts", 1)
+            detections.append(_det)
+            _replay_stats["replayed"] += 1
+            print(f"  [pending] REPLAY {_label} @ {_cur} ({_why})")
+    # Rewrite the queue with survivors only. Replayed entries leave it; if
+    # the LLM fails on one of them again the grading loop re-queues it with
+    # orig_ts intact, so it cannot renew its own lease by failing forever.
+    if _pending_before:
+        pending_grades.save(PENDING_FILE, _pending_keep)
+
     # Step 3: LLM grading on detector signals
     fired = []
+    _enqueued = 0
     for det in detections:
         if not det.get("present"):
             continue
@@ -1817,6 +1923,17 @@ def main() -> int:
             reason = grade_data["reason"]
         # Debug log
         print(f"  [grade] {det['strategy']:15s} {det['ticker']:7s} → {grade} conf={conf} | {reason[:200]}")
+        # A grading call that never produced an answer is an outage, not a
+        # verdict on the signal. Queue the candidate so a later scan can
+        # judge it, instead of dropping it with the rest of the noise.
+        if det.get("strategy") != "OCS-BTC-5m" and _grading_failed(grade_data):
+            try:
+                pending_grades.enqueue(PENDING_FILE, det, reason)
+                _enqueued += 1
+                print(f"    [pending] queued for replay: {reason[:120]}")
+            except Exception as _qe:
+                print(f"    [pending] could not queue candidate: {_qe}")
+            continue
         # BTC amplification: boost conf by +10 (volatility bonus)
         ticker = det.get("ticker", "")
         if ticker == "BTC-USD" and BTC_FORCE_MODE:
@@ -2102,7 +2219,9 @@ def main() -> int:
     # Step 5: Heartbeat
     heartbeat = {
         "timestamp": ts_now,
-        "n_detections": len(detections),
+        # Detector results only; replayed candidates are counted under
+        # "pending" so this stays comparable with earlier days.
+        "n_detections": len(detections) - _replay_stats["replayed"],
         "n_signals": n_signals,
         "n_errors": n_errors,
         "n_fired": len(fired),
@@ -2120,6 +2239,20 @@ def main() -> int:
             "failures": LLM_CALL_STATS["failures"],
             "ok": LLM_CALL_STATS["failures"] == 0,
             "last_error": LLM_CALL_STATS["errors"][0] if LLM_CALL_STATS["errors"] else "",
+        },
+        # Candidates the grader could not judge, and what happened to the
+        # ones carried over from earlier scans. n_enqueued > 0 with
+        # n_replayed == 0 means this scan lost signals to an outage;
+        # n_expired says how many were too old to save.
+        "pending": {
+            "enqueued": _enqueued,
+            "carried_in": _replay_stats["queued"],
+            "replayed": _replay_stats["replayed"],
+            "expired": _replay_stats["expired"],
+            "drift": _replay_stats["drift"],
+            "kept": _replay_stats["kept"],
+            "dedup": _replay_stats["dedup"],
+            "still_queued": len(_pending_keep),
         },
     }
     HEARTBEAT_FILE.write_text(json.dumps(heartbeat, indent=2, default=str))
