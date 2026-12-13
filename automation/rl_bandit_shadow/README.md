@@ -122,7 +122,8 @@ live 系統點 trade 一個訊號都冇改過。
 | 來源 | 覆蓋 | 寫入 |
 |---|---|---|
 | `automation/scripts/live_scan.py` | 12 個 detector：B1、B1-3in1、OCS-BTC-5m、Argon-Gold 喺入面 | `live/intents.jsonl` |
-| `automation/scripts/ttrades_btc.py` | TTrades 家族（M15/L12/L13/L14） | `live/intents_ttrades.jsonl` |
+| `automation/scripts/ttrades_btc.py` | TTrades Fractal base | `live/intents_ttrades.jsonl` |
+| `automation/scripts/ttrades_l_strategies.py` | TTrades L12 / L13 / L14 | `live/intents_ttrades.jsonl` |
 
 每個訊號寫低：**arm**（策略 × 品種）、**context**（當刻嘅特徵）、
 **決定**（邊個 policy 會點揀）、**paper 結果**（之後平咗倉先寫）。

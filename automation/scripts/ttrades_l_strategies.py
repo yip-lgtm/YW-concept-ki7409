@@ -628,6 +628,37 @@ def main(ticker: str = "BTC-USD") -> int:
                 "result": r,
             }, default=str) + "\n")
 
+    # === RL bandit shadow (observation only) ===
+    # The L-series is the other half of the TTrades family, and three of
+    # the strategies the backtest log never covered. Shadow only: the
+    # L-series still fires its own alerts and its own positions.
+    try:
+        _src = str(Path(__file__).resolve().parent.parent / "src")
+        if _src not in sys.path:
+            sys.path.insert(0, _src)
+        import live_shadow
+        for _name, _r in results.items():
+            if not _r.get("fired") or not _r.get("has_levels"):
+                continue
+            _entry = float(_r.get("entry") or 0.0)
+            _sl = float(_r.get("sl") or 0.0)
+            if _entry <= 0 or _sl <= 0:
+                continue
+            live_shadow.record_signal(
+                sig={"strategy": _name, "ticker": ticker,
+                     "direction": _r.get("direction"), "grade": "B",
+                     "confidence": 70, "last_close": _entry,
+                     "ts": now.isoformat()},
+                atr=float(_r.get("atr_h4") or 0.0),
+                sl_tp={"sl": _sl, "t1": _r.get("t1"),
+                       "t2": _r.get("t2_close"), "t3": _r.get("t3"),
+                       "t4": _r.get("t3"), "t5": _r.get("t3"),
+                       "sl_dist": abs(_entry - _sl), "t2_r": 1.618},
+                df_5m=None, source="ttrades", opened=True,
+                note="L-series shadow: canonical 100 USD risk sizing")
+    except Exception as e:
+        print(f"  [shadow] skipped: {type(e).__name__}: {str(e)[:120]}")
+
     for name, r in results.items():
         mark = "✓ FIRE" if r.get("fired") else "·"
         extra = f" ({r.get('detail')})" if r.get("detail") else ""
