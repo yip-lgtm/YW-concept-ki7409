@@ -22,10 +22,12 @@ signals:
     crt_stair      the static rule book (CRT and Stair only)
     bandit         what the policy would have taken
 
-Files, all under automation/reports/live_scan/bandit_shadow/. They are
-committed to git, because CI checks the repository out fresh on every
-run and a ledger that does not survive the checkout is a ledger that
-learns nothing.
+Files, all under automation/rl_bandit_shadow/live/. They are committed
+to git, because CI checks the repository out fresh on every run and a
+ledger that does not survive the checkout is a ledger that learns
+nothing. It sits outside automation/reports/ on purpose: the report
+directories are staged wholesale by other workflows, and two jobs
+writing the same file is how a rebase ends in a conflict.
 
     intents.jsonl       one line per candidate signal, written at decision time
     outcomes.jsonl      one line per resolved paper trade

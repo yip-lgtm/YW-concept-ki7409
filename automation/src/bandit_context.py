@@ -328,8 +328,6 @@ def build_context(df_5m=None, ts: str | None = None, ticker: str = "",
     # --- dollar index ---------------------------------------------------
     dxy_dir, dxy_detail = dxy_direction(
         symbol=ccfg.get("dxy_symbol", "DX=F"),
-        cache_path=REPO / "automation" / "reports" / "live_scan" /
-        "bandit_shadow" / "context_cache.json",
         cache_minutes=int(ccfg.get("dxy_cache_minutes", 60)),
         error_cache_minutes=int(ccfg.get("dxy_error_cache_minutes", 15)),
         fetch=fetch)

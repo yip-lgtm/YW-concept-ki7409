@@ -85,7 +85,7 @@ def _daily_digest(report: dict) -> None:
     if not rcfg.get("tg_daily", True):
         return
     marker = live_shadow.REPO / (rcfg.get("tg_marker")
-                                 or "automation/reports/live_scan/bandit_shadow/tg_digest.json")
+                                 or "automation/rl_bandit_shadow/live/tg_digest.json")
     today = datetime.now(HKT).strftime("%Y-%m-%d")
     state = {}
     if marker.exists():
