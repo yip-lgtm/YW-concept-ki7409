@@ -1,22 +1,23 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-13T18:34:10.048069+00:00
+- Generated: 2026-12-13T21:46:26.977900+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 2 | resolved: 1 | still open: 0 | blocked before paper: 1
-- Active policy: hier_ts | bandit take rate: 1.0
+- Intents: 3 | resolved: 2 | still open: 0 | blocked before paper: 1
+- Active policy: hier_ts | bandit take rate: 0.5
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
 | bandit | 1 | 156.80 USD | +1.57 | 100.0% | 0.00 | inf | 100.00% |
-| take_all | 1 | 156.80 USD | +1.57 | 100.0% | 0.00 | inf | 100.00% |
+| take_all | 2 | 51.80 USD | +0.52 | 50.0% | 105.00 | 1.49 | 302.70% |
 | crt_stair_only | 0 | 0.00 USD | +0.00 | 0.0% | 0.00 | 0.00 | 0.00% |
 
 ## Per strategy
 
 | strategy | resolved | bandit taken | all net P/L | bandit net P/L | net R |
 |---|---|---|---|---|---|
+| H-Pattern | 1 | 0 | -105.00 | 0.00 | -1.05 |
 | Two-Yang | 1 | 1 | 156.80 | 156.80 | +1.57 |
 
 ## Coverage of the strategies with no backtest data
@@ -31,17 +32,17 @@
 
 ## Reconciliation against the live book
 
-- Matched signals: 1
+- Matched signals: 2
 - Mismatched: 0
 
 ## Context features measured
 
-- atr_pct: 2/2 (100.0%)
-- dxy_dir: 0/2 (0.0%)
-- htf_flow: 0/2 (0.0%)
-- red_green: 0/2 (0.0%)
+- atr_pct: 3/3 (100.0%)
+- dxy_dir: 1/3 (33.3%)
+- htf_flow: 0/3 (0.0%)
+- red_green: 0/3 (0.0%)
 
 ## Apex buffer
 
-- PAAPEX…091: buffer 100.00 USD left, day P/L 0.00, hold=False
+- PAAPEX…091: buffer 0.00 USD left, day P/L -100.00, hold=False
 
