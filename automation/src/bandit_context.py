@@ -134,9 +134,16 @@ def pd_concat(*series):
     return pd.concat(list(series), axis=1).max(axis=1)
 
 
+# The dollar index has three plausible Yahoo symbols and which one
+# answers depends on the ticker and the interval. The cash index is
+# ^DXY, the futures are DX=F, and some feeds only carry DX-Y.NYB. All
+# three are tried, then a daily bar is used as a last resort.
+DXY_CANDIDATES = ("^DXY", "DX=F", "DX-Y.NYB")
+
+
 def dxy_direction(symbol: str = "DX=F", cache_path: Path | None = None,
                   cache_minutes: int = 60, error_cache_minutes: int = 15,
-                  fetch=None):
+                  fetch=None, candidates=None):
     """Direction of the dollar index over roughly the last day.
 
     Returns (direction, detail). direction is -1, 0 or +1; detail carries
@@ -157,32 +164,74 @@ def dxy_direction(symbol: str = "DX=F", cache_path: Path | None = None,
                else error_cache_minutes)
         if _cache_age_ok(cached, ttl):
             return int(cached.get("direction", 0)), cached
-    try:
-        df = fetch(symbol, 10, 60)
+    candidates = list(candidates or DXY_CANDIDATES)
+    tried = []
+    detail = None
+    for sym in candidates:
+        tried.append(sym)
+        try:
+            df = fetch(sym, 30, 60)
+        except Exception as e:
+            continue
         if df is None or getattr(df, "empty", True) or len(df) < 26:
-            detail = {"source": "dxy", "status": "insufficient_data",
-                      "direction": 0, "symbol": symbol,
-                      "ts": datetime.now(timezone.utc).isoformat()}
-            _write_cache(cache_path, symbol, detail)
-            return 0, detail
+            continue
         closes = df["Close"].astype(float)
         last = float(closes.iloc[-1])
         prev = float(closes.iloc[-25])
         chg_pct = (last - prev) / prev * 100.0 if prev else 0.0
         direction = 0 if abs(chg_pct) < 0.1 else (1 if chg_pct > 0 else -1)
         detail = {"source": "dxy", "status": "ok", "direction": direction,
-                  "symbol": symbol, "last": round(last, 4),
+                  "symbol": sym, "requested": symbol, "last": round(last, 4),
                   "chg_pct_24h": round(chg_pct, 4), "bars": int(len(df)),
                   "ts": datetime.now(timezone.utc).isoformat()}
-        _write_cache(cache_path, symbol, detail)
-        return direction, detail
-    except Exception as e:
-        detail = {"source": "dxy", "status": f"error: {type(e).__name__}",
-                  "direction": 0, "symbol": symbol,
-                  "detail": str(e)[:120],
+        break
+    if detail is None:
+        # Last resort: daily bars. The direction is then the move over
+        # the last five sessions rather than the last day.
+        for sym in candidates:
+            tried.append(sym + ":1d")
+            try:
+                df = _fetch_daily(sym)
+            except Exception:
+                continue
+            if df is None or getattr(df, "empty", True) or len(df) < 6:
+                continue
+            closes = df["Close"].astype(float)
+            last = float(closes.iloc[-1])
+            prev = float(closes.iloc[-6])
+            chg_pct = (last - prev) / prev * 100.0 if prev else 0.0
+            direction = 0 if abs(chg_pct) < 0.5 else (1 if chg_pct > 0 else -1)
+            detail = {"source": "dxy_daily", "status": "ok",
+                      "direction": direction, "symbol": sym,
+                      "requested": symbol, "last": round(last, 4),
+                      "chg_pct_5d": round(chg_pct, 4), "bars": int(len(df)),
+                      "ts": datetime.now(timezone.utc).isoformat()}
+            break
+    if detail is None:
+        detail = {"source": "dxy", "status": "insufficient_data",
+                  "direction": 0, "symbol": symbol, "requested": symbol,
+                  "tried": tried,
                   "ts": datetime.now(timezone.utc).isoformat()}
-        _write_cache(cache_path, symbol, detail)
-        return 0, detail
+    detail["key"] = symbol
+    _write_cache(cache_path, symbol, detail)
+    return int(detail.get("direction", 0)), detail
+
+
+def _fetch_daily(symbol: str):
+    """Daily bars straight from yfinance.
+
+    The shared data source only speaks intraday intervals, and the
+    dollar index is the one feature where a five-session move is good
+    enough and a daily bar is easier to get than an hourly one.
+    """
+    import yfinance as yf
+    df = yf.Ticker(symbol).history(period="1mo", interval="1d")
+    try:
+        if getattr(df.columns, "nlevels", 1) > 1:
+            df.columns = df.columns.get_level_values(0)
+    except Exception:
+        pass
+    return df
 
 
 def _default_fetch(symbol: str, days: int, interval_min: int):
@@ -197,7 +246,7 @@ def _read_cache(path: Path, symbol: str):
             return None
         data = json.loads(path.read_text())
         entry = (data.get("dxy") or {})
-        if entry.get("symbol") != symbol:
+        if entry.get("key", entry.get("symbol")) != symbol:
             return None
         if not entry.get("ts"):
             return None
