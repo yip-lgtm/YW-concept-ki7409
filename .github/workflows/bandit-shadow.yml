@@ -57,6 +57,22 @@ jobs:
           python -m venv .venv
           .venv/bin/pip install -q -r requirements.txt
 
+      - name: Context probe (dollar index)
+        working-directory: automation
+        run: |
+          # Which dollar index symbol answers, and does it answer at
+          # all. The cache goes to /tmp on purpose: the scan job owns
+          # the real cache file, and two writers for one file is how a
+          # rebase ends in a conflict.
+          .venv/bin/python -c "
+          import sys
+          sys.path.insert(0, 'src')
+          import bandit_context
+          direction, detail = bandit_context.dxy_direction(cache_path='/tmp/dxy_probe.json')
+          print('dxy_direction:', direction)
+          print('dxy_detail:', detail)
+          "
+
       - name: Shadow self-test (offline)
         working-directory: automation
         run: |
