@@ -213,6 +213,30 @@ paper 出場邏輯同 `live_scan_tracker.check_position_exit` 一致，
   同 `results.json` 嘅 `strict_no_lookahead` 段一致。
 - **結論穩定**：所有變體、兩套規則，都輸畀靜態 CRT+Stair。
 
+## CI 觸發可靠度（2026-12-13 實測）
+
+`bandit-shadow.yml` 自己有 cron（`:13`、`:43`），但實測 **6 個鐘內一次都冇響**，
+5 次 run 全部係手動 dispatch。同一個 repo 嘅排程全部被限流：
+`live-scan` 每 1–3 個鐘先跑一次，`always-on-trigger` 每 8–12 個鐘先跑一次。
+所以紙上帳嘅 resolve 延遲會由「幾分鐘」變成「幾個鐘」。
+
+修法：三個 stall detector（`always-on-trigger`／`-2`／`-3`）而家都會檢查
+`bandit-shadow.yml`，靜默超過 **90 分鐘**就 dispatch。
+dispatch 會即刻產生一條 run 記錄，所以三個 detector 唔會為同一個空窗重複觸發。
+
+後果（2026-12-13 18:23）：15:02 開、15:45 平嘅 Two-Yang BTC-USD 終於 resolve，
+`outcomes.jsonl` 由 0 行變 1 行，reconciliation 1 matched / 0 mismatched。
+
+## 報告語義（兩個易誤讀嘅欄位）
+
+- `n_open` = **仲未平倉嘅紙上倉**，唔係「仲未 resolve 嘅 intent」。
+  俾 gate 擋走嘅訊號（`paper_trade: false`）從來冇變成紙上倉，
+  resolver 亦都唔會理佢，所以唔算 open；佢哋另外記喺 `n_blocked_unresolved`。
+  （修正前 `n_open` 係 `len(intents) - len(resolved)`，會把擋走嘅單當成未平倉。）
+- `profit_factor` = 毛利 ÷ 毛損。**冇虧損嗰陣係無限**，唔係一個好大嘅數字：
+  之前用 epsilon 避除零，一單賺錢就印出 `156800000000.00`，
+  睇落似個量度值但其實唔係。JSON 寫 `null`，Markdown 寫 `inf`。
+
 ## 檔案
 
 - `bandit_shadow.py` — v1 原型本體（numpy/pandas），`python3 bandit_shadow.py` 重跑

@@ -662,6 +662,22 @@ def rebuild_state(now: datetime | None = None) -> dict:
 
 
 # ---------------------------------------------------------------- report
+def _profit_factor(wins: list, losses: list):
+    """Profit factor, or None when the book has no losing trade.
+
+    A book with wins and no losses has an infinite profit factor, not
+    a very large one. Dividing by an epsilon to dodge the zero printed
+    156800000000.00 for a single winning trade, which reads like a
+    measurement and is not one. None means "no losses to divide by";
+    the report prints it as infinity.
+    """
+    gross_win = sum(wins)
+    gross_loss = abs(sum(losses))
+    if gross_loss <= 0:
+        return None if gross_win > 0 else 0.0
+    return round(gross_win / gross_loss, 2)
+
+
 def _group_metrics(rows: list) -> dict:
     if not rows:
         return {"n": 0, "net_pnl_usd": 0.0, "net_r": 0.0, "win_rate": 0.0,
@@ -698,7 +714,7 @@ def _group_metrics(rows: list) -> dict:
         "win_rate": round(len(wins) / len(rows) * 100, 1) if rows else 0.0,
         "avg_net_r": round(sum(rs) / len(rs), 4) if rs else 0.0,
         "max_drawdown_usd": round(max_dd, 2),
-        "profit_factor": round(sum(wins) / (abs(sum(losses)) + 1e-9), 2),
+        "profit_factor": _profit_factor(wins, losses),
         "best_day_share": round(best_share, 4),
         "days": {k: round(v, 2) for k, v in sorted(days.items())},
         "exit_levels": levels,
@@ -799,6 +815,15 @@ def build_report(now: datetime | None = None) -> dict:
             if key in (ctx.get("values") or {}):
                 feat_total[key] += 1
 
+    # An intent the gate blocked never became a paper position, so it
+    # is not an open trade. Counting it as one overstated the open
+    # book: the resolver only ever carries paper_trade intents, and the
+    # live book never carried the blocked signal either.
+    resolved_ids = {o.get("intent_id") for o in resolved}
+    unresolved = [i for i in intents if i.get("intent_id") not in resolved_ids]
+    n_open_paper = len([i for i in unresolved if i.get("paper_trade")])
+    n_blocked = len([i for i in unresolved if not i.get("paper_trade")])
+
     accounts = apex_buffer.load_accounts()
     accounts = apex_buffer.refresh_from_ops_dd_hold(accounts)
     states = apex_buffer.account_states(accounts)
@@ -811,7 +836,8 @@ def build_report(now: datetime | None = None) -> dict:
                  "would have done with the same signals."),
         "n_intents": len(intents),
         "n_resolved": len(resolved),
-        "n_open": len(intents) - len(resolved),
+        "n_open": n_open_paper,
+        "n_blocked_unresolved": n_blocked,
         "active_policy": cfg.get("active_policy"),
         "policies_logged": cfg.get("policies"),
         "groups": groups,
@@ -851,7 +877,9 @@ def render_markdown(report: dict) -> str:
                  "through. This ledger records what a bandit would have done "
                  "with the same signals.")
     lines.append(f"- Intents: {report.get('n_intents')} | resolved: "
-                 f"{report.get('n_resolved')} | still open: {report.get('n_open')}")
+                 f"{report.get('n_resolved')} | still open: {report.get('n_open')}"
+                 f" | blocked before paper: "
+                 f"{report.get('n_blocked_unresolved', 0)}")
     lines.append(f"- Active policy: {report.get('active_policy')} | bandit "
                  f"take rate: {report.get('take_rate')}")
     lines.append("")
@@ -862,11 +890,13 @@ def render_markdown(report: dict) -> str:
     lines.append("|---|---|---|---|---|---|---|---|")
     for name in ("bandit", "take_all", "crt_stair_only"):
         g = groups.get(name) or {}
+        pf = g.get("profit_factor")
+        pf_text = "inf" if pf is None else f"{pf:.2f}"
         lines.append(f"| {name} | {g.get('n', 0)} | "
                      f"{g.get('net_pnl_usd', 0):,.2f} USD "
                      f"| {g.get('net_r', 0):+.2f} | {g.get('win_rate', 0):.1f}% "
                      f"| {g.get('max_drawdown_usd', 0):,.2f} "
-                     f"| {g.get('profit_factor', 0):.2f} "
+                     f"| {pf_text} "
                      f"| {g.get('best_day_share', 0):.2%} |")
     lines.append("")
     lines.append("## Per strategy")

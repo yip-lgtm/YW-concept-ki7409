@@ -363,6 +363,61 @@ def test_report_books():
           str(report["take_rate"]))
 
 
+def test_profit_factor_and_open_count():
+    """A book with no losses has an undefined profit factor, and an
+    intent the gate blocked is not an open paper position."""
+    live_shadow.INTENTS_FILE = TMP / "pf_intents.jsonl"
+    live_shadow.INTENTS_FILES = [live_shadow.INTENTS_FILE]
+    live_shadow.OUTCOMES_FILE = TMP / "pf_outcomes.jsonl"
+    live_shadow.STATE_FILE = TMP / "pf_state.json"
+
+    def write(intents, outcomes):
+        with live_shadow.INTENTS_FILE.open("w") as fh:
+            for row in intents:
+                fh.write(json.dumps(row) + "\n")
+        with live_shadow.OUTCOMES_FILE.open("w") as fh:
+            for row in outcomes:
+                fh.write(json.dumps(row) + "\n")
+
+    def intent(iid, strategy, paper, take):
+        return {"intent_id": iid, "strategy": strategy, "ticker": "GC=F",
+                "paper_trade": paper, "decision": {"take": take},
+                "baselines": {"crt_stair": False}}
+
+    def outcome(iid, strategy, pnl, r, level):
+        return {"intent_id": iid, "signal_id": iid, "strategy": strategy,
+                "ticker": "GC=F", "exit_ts": "2026-12-13T12:00:00+00:00",
+                "net_pnl_usd": pnl, "net_r": r, "exit_level": level,
+                "day": "2026-12-13"}
+
+    # One win, no losses, and one intent the gate blocked.
+    write([intent("p1", "CRT", True, True),
+           intent("p2", "B1", False, False)],
+          [outcome("p1", "CRT", 100.0, 1.0, "T2")])
+    report = live_shadow.build_report()
+    pf = report["groups"]["bandit"]["profit_factor"]
+    check("no losses means an undefined profit factor, not a huge one",
+          pf is None, str(pf))
+    check("the report prints it as infinity",
+          "| inf " in live_shadow.render_markdown(report),
+          live_shadow.render_markdown(report)[:400])
+    check("a blocked intent is not an open paper position",
+          report["n_open"] == 0, str(report["n_open"]))
+    check("the blocked intent is still counted separately",
+          report["n_blocked_unresolved"] == 1,
+          str(report["n_blocked_unresolved"]))
+
+    # One win and one loss: the ordinary case still divides.
+    write([intent("p1", "CRT", True, True),
+           intent("p3", "B1", True, True)],
+          [outcome("p1", "CRT", 100.0, 1.0, "T2"),
+           outcome("p3", "B1", -105.0, -1.05, "SL")])
+    report = live_shadow.build_report()
+    check("profit factor divides when there are losses",
+          report["groups"]["bandit"]["profit_factor"] == 0.95,
+          str(report["groups"]["bandit"]["profit_factor"]))
+
+
 def main() -> int:
     print("=== live shadow self-test ===")
     for fn in (test_exit_matches_live_tracker, test_hierarchical_prior,
@@ -371,7 +426,8 @@ def main() -> int:
                test_allocation_action, test_atr_percentile,
                test_session_buckets, test_context_marks_missing_features,
                test_record_signal_writes_an_intent,
-               test_report_books):
+               test_report_books,
+               test_profit_factor_and_open_count):
         try:
             fn()
         except Exception as e:

@@ -50,3 +50,33 @@ jobs:
               -d '{"ref": "main"}' -H "Content-Type: application/json" > /dev/null
             echo "  Triggered"
           fi
+          # The bandit paper tracker resolves the shadow's open paper
+          # trades and rewrites the comparison report. Its own cron is
+          # best-effort like every other schedule on this repo, and the
+          # main stall detector only fired once in the last five hours,
+          # so the paper books went stale for three. Ninety minutes of
+          # silence means the same thing here.
+          #
+          # No Telegram alert from the backups: the main detector
+          # already alerts, and three detectors sending the same alert
+          # is noise. A dispatch creates its run record straight away,
+          # so the three detectors cannot all fire for one gap.
+          SHADOW_THRESHOLD_MIN=90
+          SHADOW_URL="https://api.github.com/repos/yip-lgtm/YW-concept-ki7409/actions/workflows/bandit-shadow.yml"
+          LAST_SHADOW=$(curl -s -H "Authorization: token $GH_TOKEN" "$SHADOW_URL/runs?per_page=1" | python3 -c "import sys, json; d=json.load(sys.stdin); r=d.get('workflow_runs', []); print(r[0].get('created_at', '') if r else '')" 2>/dev/null || echo "")
+
+          if [ -z "$LAST_SHADOW" ]; then
+            echo "[always-on-3] bandit-shadow: no runs found - skipping"
+          else
+            SHADOW_TS=$(date -u -d "$LAST_SHADOW" +%s 2>/dev/null || echo 0)
+            if [ "$SHADOW_TS" = "0" ]; then
+              echo "[always-on-3] bandit-shadow: unparseable timestamp - skipping"
+            else
+              SHADOW_DIFF=$(( (NOW - SHADOW_TS) / 60 ))
+              echo "[always-on-3] bandit-shadow last: ${SHADOW_DIFF}m ago"
+              if [ $SHADOW_DIFF -gt $SHADOW_THRESHOLD_MIN ]; then
+                curl -s -X POST -H "Authorization: token $GH_TOKEN" -H "Content-Type: application/json" -d '{"ref": "main"}' "$SHADOW_URL/dispatches" > /dev/null || echo "  bandit-shadow dispatch failed"
+                echo "  Triggered bandit-shadow.yml (${SHADOW_DIFF}m silent)"
+              fi
+            fi
+          fi
