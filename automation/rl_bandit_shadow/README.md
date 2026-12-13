@@ -237,6 +237,33 @@ dispatch 會即刻產生一條 run 記錄，所以三個 detector 唔會為同�
   之前用 epsilon 避除零，一單賺錢就印出 `156800000000.00`，
   睇落似個量度值但其實唔係。JSON 寫 `null`，Markdown 寫 `inf`。
 
+## CI 觸發：由掃描叫醒 tracker（2026-12-13 21:40）
+
+量咗 repo 每個 workflow 過去 24 個鐘嘅排程間隔，中位數全部係 **10–14 個鐘**，
+而 cron 本身寫嘅係 5／15 分鐘。唔止 bandit-shadow：live-scan、always-on-trigger、
+dashboard、unified-pipeline 全部一樣。18:00 之後成個 repo 只行過 9 個 run，
+其中 3 個係日／週 cron（仲要遲 15 個鐘先行）。
+
+即係話：**靠 cron 推紙上帳係行唔通嘅**，三個 stall detector 自身都唔行，
+所以佢哋「監察 bandit-shadow」根本冇得執行。
+
+改法：**掃描直接叫醒 tracker**。`live-scan.yml` 同 `unified-pipeline.yml` 嘅掃描 job
+喺 push 咗 intents 之後 dispatch `bandit-shadow.yml`。掃描係產生 intent 嘅嗰個
+workflow，所以「有新訊號」同「紙上帳更新」而家綁埋一齊，唔再靠 cron。
+
+配套改動：
+
+- tracker 嘅 checkout 改成 `ref: main`（原本係用「建立 run 嗰刻嘅 commit」），
+  否則 tracker 睇唔到掃描啱啱 push 嘅 intents，報告慢一個 cycle。
+- tracker 改用自己嘅 concurrency group（唔再同其他 workflow 爭 `push-main`）。
+  GitHub 會喺同一 group 有新 run 嘅時候**取消排隊中**嘅舊 run，
+  push-main 咁繁忙，tracker 之前就係咁被食咗。
+- tracker 嘅 push 加咗重試（fetch → rebase → push，最多 5 次）。
+  ledger 每次都由 intents 重建，所以漏推只會遲個報告，唔會漏咗一單。
+
+三個 stall detector 仍然保留做後備（靜默超過 90 分鐘就 dispatch），
+但而家唔再係唯一嘅觸發點。
+
 ## 檔案
 
 - `bandit_shadow.py` — v1 原型本體（numpy/pandas），`python3 bandit_shadow.py` 重跑

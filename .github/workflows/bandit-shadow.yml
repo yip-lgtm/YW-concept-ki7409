@@ -23,11 +23,16 @@ on:
 permissions:
   contents: write
 
-# Same group as every other workflow that pushes to main, so the pushes
-# queue instead of racing. A non-fast-forward rejection used to swallow
-# the commit silently.
+# Its own group, not the shared push-main queue. GitHub cancels a
+# pending run in a group when a newer one arrives, and the push queue
+# was busy enough to swallow the tracker before it ever started. The
+# tracker pushes outside that queue now and retries on a conflict
+# instead of waiting behind every other workflow.
+#
+# The ledger is rebuilt from the intents on every run, so a lost push
+# costs a report, never a trade.
 concurrency:
-  group: push-main
+  group: bandit-shadow
   cancel-in-progress: false
 
 jobs:
@@ -43,6 +48,13 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+        with:
+          # The tip of main, not the commit the run was created from. The
+          # scan pushes the intents and only then dispatches this
+          # tracker, so the intents it has to resolve are already on
+          # main by the time this runs.
+          ref: main
+          fetch-depth: 1
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -117,4 +129,16 @@ jobs:
           git add automation/rl_bandit_shadow/live/apex_accounts.json 2>/dev/null || true
           git add automation/rl_bandit_shadow/live/tg_digest.json 2>/dev/null || true
           git commit --amend --no-edit 2>&1 || echo "amend failed (no changes)"
-          git push origin main 2>&1 || echo "push failed"
+          # The tracker pushes outside the shared queue, so it can hit a
+          # non-fast-forward when another workflow pushed in between.
+          for attempt in 1 2 3 4 5; do
+            if git push origin main 2>&1; then
+              echo "push ok on attempt $attempt"
+              break
+            fi
+            echo "push failed (attempt $attempt), rebasing"
+            git fetch origin main 2>&1 || true
+            git rebase --abort 2>/dev/null || true
+            git pull --rebase origin main 2>&1 || echo "rebase failed"
+            sleep 5
+          done

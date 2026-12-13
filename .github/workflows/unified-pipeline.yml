@@ -120,6 +120,31 @@ jobs:
           git commit --amend --no-edit || true
           git push origin main 2>&1 || echo "push failed"
 
+      - name: Trigger the shadow paper tracker
+        # The paper tracker resolves the shadow's open paper trades and
+        # rewrites the comparison report. Its own cron on this repo fires
+        # about once every fourteen hours, and the three stall detectors
+        # are throttled the same way, so a paper exit waited hours to
+        # show up in the report. The scan is what creates the intents,
+        # so the scan tells the tracker to come.
+        #
+        # The intents have to be on origin before the tracker starts, or
+        # it checks out a main that does not have them yet and reports a
+        # ledger one signal behind. The wait below polls origin for the
+        # newest intent id and gives up after a minute.
+        if: always()
+        run: |
+          NEWEST=$(tail -1 automation/rl_bandit_shadow/live/intents.jsonl 2>/dev/null | python3 -c "import sys,json;print(json.loads(sys.stdin.read() or '{}').get('intent_id',''))" 2>/dev/null || echo "")
+          for i in 1 2 3 4 5 6; do
+            git fetch origin -q 2>/dev/null || true
+            if [ -z "$NEWEST" ]; then break; fi
+            if git show origin/main:automation/rl_bandit_shadow/live/intents.jsonl 2>/dev/null | grep -q "$NEWEST"; then break; fi
+            sleep 10
+          done
+          echo "newest intent visible on origin: $NEWEST"
+          curl -s -o /dev/null -w "tracker dispatch http=%{http_code}" -X POST -H "Authorization: token $GITHUB_PAT" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" "https://api.github.com/repos/yip-lgtm/YW-concept-ki7409/actions/workflows/bandit-shadow.yml/dispatches" -d '{"ref": "main"}'
+          echo
+
   # Job 2: OCS BTC 5m
   ocs-btc:
     name: OCS BTC 5m
