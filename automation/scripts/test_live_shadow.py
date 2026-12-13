@@ -418,7 +418,55 @@ def test_profit_factor_and_open_count():
           str(report["groups"]["bandit"]["profit_factor"]))
 
 
+def test_resolver_writes_a_self_contained_outcome():
+    """The outcomes ledger has to stand on its own: the entry and the
+    stop are copied from the intent, so a reader never has to open the
+    intents file to know where the trade started."""
+    live_shadow.INTENTS_FILE = TMP / "res_intents.jsonl"
+    live_shadow.INTENTS_FILES = [live_shadow.INTENTS_FILE]
+    live_shadow.OUTCOMES_FILE = TMP / "res_outcomes.jsonl"
+    live_shadow.STATE_FILE = TMP / "res_state.json"
+    intent = {
+        "intent_id": "r1", "signal_id": "CRT|TEST|2026-12-13T10:00:00+00:00",
+        "arm": "CRT | TEST", "bucket": "CRT | TEST | London",
+        "strategy": "CRT", "ticker": "TEST", "direction": "long",
+        "entry": 100.0, "sl": 98.0, "sl_dist": 2.0, "t1": 102.0,
+        "t2": 103.236, "t3": 104.9, "t4": 106.6, "t5": 110.0,
+        "t2_r": 1.618, "breakeven_at_r": 0.0, "partial_at_r": 0.0,
+        "usd_per_point": 10.0, "units": 5.0, "risk_usd": 100.0,
+        "decision_ts": "2026-12-13T10:00:00+00:00",
+        "decision": {"take": True}, "paper_trade": True,
+        "baselines": {"take_all": True, "crt_stair": True},
+        "allocation": ["PAAPEX…091"],
+        "context": {"values": {"atr_pct": 0.5}, "imputed": {},
+                    "session": "London"},
+    }
+    with live_shadow.INTENTS_FILE.open("w") as fh:
+        fh.write(json.dumps(intent) + "\n")
+    bars = _bars([[100, 100.5, 99.5, 100.0, 1],
+                  [100, 100.2, 97.5, 98.0, 1]])
+    res = live_shadow.resolve_open_intents(
+        fetch=lambda ticker, days, interval: bars,
+        now=datetime(2026, 12, 13, 12, 0, tzinfo=timezone.utc))
+    check("the paper trade resolved", res.get("resolved") == 1, str(res))
+    rows = live_shadow._read_jsonl(live_shadow.OUTCOMES_FILE)
+    check("one outcome was written", len(rows) == 1, "%d rows" % len(rows))
+    if not rows:
+        return
+    out = rows[0]
+    check("the outcome carries the entry price",
+          out.get("entry") == 100.0, str(out.get("entry")))
+    check("the outcome carries the stop",
+          out.get("sl") == 98.0, str(out.get("sl")))
+    check("the stop out is priced at -1R",
+          abs(float(out.get("R_multiple") or 0) + 1.0) < 1e-9,
+          str(out.get("R_multiple")))
+    check("the loss is net of the cost",
+          float(out.get("net_pnl_usd") or 0) < 0, str(out.get("net_pnl_usd")))
+
+
 def main() -> int:
+
     print("=== live shadow self-test ===")
     for fn in (test_exit_matches_live_tracker, test_hierarchical_prior,
                test_linucb_bonus_shrinks, test_state_has_no_lookahead,
@@ -427,7 +475,8 @@ def main() -> int:
                test_session_buckets, test_context_marks_missing_features,
                test_record_signal_writes_an_intent,
                test_report_books,
-               test_profit_factor_and_open_count):
+               test_profit_factor_and_open_count,
+               test_resolver_writes_a_self_contained_outcome):
         try:
             fn()
         except Exception as e:

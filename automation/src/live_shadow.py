@@ -599,6 +599,11 @@ def _build_outcome(intent: dict, hit: dict, cfg: dict, now: datetime) -> dict:
         "strategy": intent.get("strategy"),
         "ticker": intent.get("ticker"),
         "direction": intent.get("direction"),
+        # The prices that define the trade, copied from the intent so the
+        # outcomes ledger stands on its own: a reader of outcomes.jsonl
+        # should not have to open intents.jsonl to know where it entered.
+        "entry": intent.get("entry"),
+        "sl": intent.get("sl"),
         "decision_ts": intent.get("decision_ts"),
         "exit_ts": hit.get("exit_time"),
         "resolved_ts": _iso(now),
