@@ -1,39 +1,53 @@
 {
-  "generated_at": "2026-12-13 06:40 HKT",
-  "hkt_timestamp": "2026-12-13T06:40:31.413342+08:00",
+  "generated_at": "2026-12-13 14:16 HKT",
+  "hkt_timestamp": "2026-12-13T14:16:43.744960+08:00",
   "window": "last_24h + today",
   "aggregate": {
-    "trades_24h": 0,
-    "trades_today": 0,
-    "wins_24h": 0,
-    "R_24h": 0,
-    "signals_24h": 0,
-    "wr_24h": 0
+    "trades_24h": 1,
+    "trades_today": 1,
+    "wins_24h": 1,
+    "R_24h": 1.3,
+    "signals_24h": 2,
+    "wr_24h": 100.0
   },
   "ranking_24h": [
     {
-      "strategy": "OCS-BTC-5m",
+      "strategy": "H-Pattern",
       "ticker": "BTC-USD",
       "n_trades": 1,
-      "n_wins": 0,
-      "n_losses": 1,
-      "win_rate": 0.0,
-      "total_R": -1.0,
-      "avg_R": -1.0,
-      "total_pnl_usd": -100.0,
-      "profit_factor": 0.0,
+      "n_wins": 1,
+      "n_losses": 0,
+      "win_rate": 100.0,
+      "total_R": 1.3,
+      "avg_R": 1.3,
+      "total_pnl_usd": 130.0,
+      "profit_factor": 10.0,
       "rank": 1,
+      "medal_eligible": false
+    },
+    {
+      "strategy": "OCS-BTC-5m",
+      "ticker": "BTC-USD",
+      "n_trades": 2,
+      "n_wins": 1,
+      "n_losses": 1,
+      "win_rate": 50.0,
+      "total_R": 0.62,
+      "avg_R": 0.309,
+      "total_pnl_usd": 61.8,
+      "profit_factor": 1.62,
+      "rank": 2,
       "medal_eligible": false
     }
   ],
   "ranking_24h_aggregate": {
-    "n_trades": 1,
-    "n_wins": 0,
-    "win_rate": 0.0,
-    "total_R": -1.0,
-    "total_pnl_usd": -100.0
+    "n_trades": 3,
+    "n_wins": 2,
+    "win_rate": 66.7,
+    "total_R": 1.92,
+    "total_pnl_usd": 191.8
   },
-  "ranking_24h_updated": "2026-12-12T22:40:31.413360+00:00",
+  "ranking_24h_updated": "2026-12-13T06:16:43.744982+00:00",
   "strategies": [
     {
       "id": "ocs-btc",
@@ -103,24 +117,24 @@
         5
       ],
       "live_24h": {
-        "n": 0,
-        "wins": 0,
+        "n": 1,
+        "wins": 1,
         "losses": 0,
-        "wr": 0,
-        "R": 0,
-        "pf": 0.0,
-        "pnl": 0
+        "wr": 100.0,
+        "R": 1.3,
+        "pf": 10.0,
+        "pnl": 130.0
       },
       "live_today": {
-        "n": 0,
-        "wins": 0,
+        "n": 1,
+        "wins": 1,
         "losses": 0,
-        "wr": 0,
-        "R": 0,
-        "pf": 0.0,
-        "pnl": 0
+        "wr": 100.0,
+        "R": 1.3,
+        "pf": 10.0,
+        "pnl": 130.0
       },
-      "signals_24h": 0,
+      "signals_24h": 2,
       "backtest_4d": {
         "n_trades": 0,
         "wr": 0,
@@ -1120,12 +1134,12 @@
       },
       {
         "ticker": "BTC-USD",
-        "updated": "2026-12-13T00:04:09.616133+08:00",
+        "updated": "2026-12-13T11:17:09.266532+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "no H4 C3 closure (Fractal quiet)",
-          "ts": "2026-12-12T11:04:09.170565-05:00"
+          "ts": "2026-12-12T22:17:09.023023-05:00"
         },
         "l_series": [
           {
@@ -1151,7 +1165,7 @@
           {
             "strategy": "TTrades-L13",
             "fired": false,
-            "stage": "C3 not an expansion candle (wick too large)",
+            "stage": "C2 not an expansion candle (wick too large)",
             "detail": null,
             "direction": null,
             "closure": null,
@@ -1172,7 +1186,7 @@
             "strategy": "TTrades-L14",
             "fired": false,
             "stage": "no POI",
-            "detail": "C2 [47361, 47824] misses nearest swing 48740 by 916",
+            "detail": "C2 [47635, 48242] misses nearest swing 48727 by 485",
             "direction": "short",
             "closure": "c2_closure",
             "trade_candle": null,
@@ -1253,7 +1267,7 @@
       {
         "strategy": "CRT",
         "level": 19,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 18,
         "last_action": "promote",
         "last_reason": "PF>1.05 & WR>0.35 & RR>1.5, n=243 (new evidence), 2 consecutive qualifying day(s)",
@@ -1263,7 +1277,7 @@
       {
         "strategy": "Stair",
         "level": 7,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 6,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.38 & RR>1.0, n=72 (new evidence), 2 consecutive qualifying day(s)",
@@ -1273,7 +1287,7 @@
       {
         "strategy": "H-Pattern",
         "level": 6,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 5,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.4 & RR>1.0, n=13 (new evidence), 3 consecutive qualifying day(s)",
@@ -1283,7 +1297,7 @@
       {
         "strategy": "OCS-BTC-5m",
         "level": 6,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 5,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.4 & RR>1.0, n=51 (new evidence), 2 consecutive qualifying day(s)",
@@ -1293,7 +1307,7 @@
       {
         "strategy": "TTrades-L13",
         "level": 6,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 5,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.39 & RR>1.0, n=35 (new evidence), 3 consecutive qualifying day(s)",
@@ -1303,7 +1317,7 @@
       {
         "strategy": "Two-Yang",
         "level": 5,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 4,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.38 & RR>1.0, n=17 (new evidence), 2 consecutive qualifying day(s)",
@@ -1313,7 +1327,7 @@
       {
         "strategy": "3-Pushes",
         "level": 2,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 1,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.45 & RR>1.0, n=12 (new evidence), 2 consecutive qualifying day(s)",
@@ -1323,7 +1337,7 @@
       {
         "strategy": "50-20-Pullback",
         "level": 2,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 1,
         "last_action": "promote",
         "last_reason": "PF>0.95 & WR>0.35 & RR>1.0, n=77 (new evidence), 2 consecutive qualifying day(s)",
@@ -1333,7 +1347,7 @@
       {
         "strategy": "RSI-Div",
         "level": 2,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 1,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.5 & RR>1.0, n=5 (new evidence), 2 consecutive qualifying day(s)",
@@ -1343,7 +1357,7 @@
       {
         "strategy": "TTrades-Fractal",
         "level": 2,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 1,
         "last_action": "promote",
         "last_reason": "PF>1.0 & WR>0.5 & RR>1.0, n=5 (new evidence), 2 consecutive qualifying day(s)",
@@ -1353,7 +1367,7 @@
       {
         "strategy": "TTrades-L14",
         "level": 2,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 1,
         "last_action": "promote",
         "last_reason": "PF>0.8 & WR>0.3 & RR>1.0, n=12 (new evidence), 2 consecutive qualifying day(s)",
@@ -1363,7 +1377,7 @@
       {
         "strategy": "Argon-Gold",
         "level": 1,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 0,
         "last_action": null,
         "last_reason": null,
@@ -1373,7 +1387,7 @@
       {
         "strategy": "B1",
         "level": 1,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 0,
         "last_action": null,
         "last_reason": null,
@@ -1383,7 +1397,7 @@
       {
         "strategy": "B1-3in1",
         "level": 1,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 8,
         "last_action": "demote",
         "last_reason": "PF\u22641 & WR\u22640.5 & RR\u22641 \u2014 demoted (\u5514\u9054\u6a19)",
@@ -1393,7 +1407,7 @@
       {
         "strategy": "Kell-Cycle",
         "level": 1,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 0,
         "last_action": null,
         "last_reason": null,
@@ -1403,7 +1417,7 @@
       {
         "strategy": "TTrades-L12",
         "level": 1,
-        "last_settled": "2026-12-12",
+        "last_settled": "2026-12-13",
         "n_changes": 0,
         "last_action": null,
         "last_reason": null,
