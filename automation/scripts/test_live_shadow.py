@@ -275,6 +275,49 @@ def test_context_marks_missing_features():
           str(ctx["imputed"]))
 
 
+# ------------------------------------------------------------------ recording
+def test_record_signal_writes_an_intent():
+    """The production recording path: the hook live_scan calls."""
+    live_shadow.INTENTS_FILE = TMP / "rec_intents.jsonl"
+    live_shadow.INTENTS_FILES = [live_shadow.INTENTS_FILE]
+    apex_buffer.ACCOUNTS_FILE = TMP / "rec_accounts.json"
+    bandit_context.REPO = TMP  # keep the context cache out of the repo
+    sig = {
+        "strategy": "B1", "ticker": "GC=F", "direction": "long",
+        "grade": "A", "confidence": 80, "last_close": 2400.0,
+        "ts": "2026-12-13T15:00:00+00:00", "sl": 2395.0, "t1": 2410.0,
+        "t2": 2413.0, "t3": 2415.0, "t4": 2417.0, "t5": 2420.0,
+        "sl_dist": 5.0,
+    }
+    intent = live_shadow.record_signal(
+        sig=sig, atr=3.125,
+        sl_tp={"sl": 2395.0, "t1": 2410.0, "t2": 2413.0, "t3": 2415.0,
+               "t4": 2417.0, "t5": 2420.0, "sl_dist": 5.0, "t2_r": 1.618},
+        df_5m=None, source="live_scan", opened=True)
+    check("intent is written", intent is not None)
+    if intent is None:
+        return
+    check("arm is strategy and ticker", intent["arm"] == "B1 | GC=F",
+          intent["arm"])
+    check("a decision is recorded",
+          "take" in (intent.get("decision") or {})
+          and bool((intent.get("decision") or {}).get("policy")),
+          str(intent.get("decision")))
+    check("the context is recorded",
+          "values" in (intent.get("context") or {})
+          and "session" in (intent.get("context") or {}),
+          str(list((intent.get("context") or {}).keys())))
+    check("the baselines are recorded",
+          (intent.get("baselines") or {}).get("take_all") is True
+          and (intent.get("baselines") or {}).get("crt_stair") is False,
+          str(intent.get("baselines")))
+    check("the account allocation is recorded",
+          isinstance(intent.get("allocation"), list),
+          str(intent.get("allocation")))
+    rows = live_shadow._read_jsonl(live_shadow.INTENTS_FILE)
+    check("the intent reached the ledger", len(rows) == 1, "%d rows" % len(rows))
+
+
 # -------------------------------------------------------------------- report
 def test_report_books():
     live_shadow.INTENTS_FILE = TMP / "r_intents.jsonl"
@@ -327,6 +370,7 @@ def main() -> int:
                test_buffer_penalty, test_consistency_penalty,
                test_allocation_action, test_atr_percentile,
                test_session_buckets, test_context_marks_missing_features,
+               test_record_signal_writes_an_intent,
                test_report_books):
         try:
             fn()
