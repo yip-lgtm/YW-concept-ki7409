@@ -102,12 +102,21 @@ jobs:
           git checkout origin/main -- .github/ docs/ automation/src/ automation/scripts/ automation/requirements.txt 2>&1 || echo "checkout failed, continuing"
           # Now our automation/reports/live_scan/ is preserved
           git add automation/reports/live_scan/ || true
+          # The bandit shadow ledger. This job runs live_scan.py, which
+          # writes the intents; without this line they would be stashed
+          # away by the --include-untracked below and never committed.
+          mkdir -p automation/rl_bandit_shadow/live
+          git add automation/rl_bandit_shadow/live/intents.jsonl 2>/dev/null || true
+          git add automation/rl_bandit_shadow/live/context_cache.json 2>/dev/null || true
           git commit -m "auto(live-scan): 9 strategies $(date -u +%Y-%m-%dT%H:%M) signals=$(jq -r .n_signals automation/reports/live_scan/heartbeat.json 2>/dev/null || echo 0) trades=$(jq -r .n_trades automation/reports/live_scan/stats.json 2>/dev/null || echo 0)" --allow-empty || true
           # Stash any unstaged changes, rebase, then pop stash
           git stash --include-untracked 2>&1 || echo "no stash needed"
           git pull --rebase origin main 2>&1 || echo "rebase failed"
           git stash pop 2>&1 || echo "no stash to pop"
           git add automation/reports/live_scan/ || true
+          mkdir -p automation/rl_bandit_shadow/live
+          git add automation/rl_bandit_shadow/live/intents.jsonl 2>/dev/null || true
+          git add automation/rl_bandit_shadow/live/context_cache.json 2>/dev/null || true
           git commit --amend --no-edit || true
           git push origin main 2>&1 || echo "push failed"
 
@@ -338,6 +347,12 @@ jobs:
           git fetch origin main 2>&1 || echo "fetch failed, continuing"
           git checkout origin/main -- .github/ docs/ automation/src/ automation/scripts/ automation/requirements.txt 2>&1 || echo "checkout failed, continuing"
           git add automation/reports/ttrades_btc/ 2>/dev/null || true
+          # The bandit shadow ledger. Staged before the commit on
+          # purpose: the --include-untracked stash below swallows
+          # untracked files, and a stash pop that cannot restore them
+          # loses the intents without a trace.
+          mkdir -p automation/rl_bandit_shadow/live
+          git add automation/rl_bandit_shadow/live/intents_ttrades.jsonl 2>/dev/null || true
           git commit -m "auto(ttrades-btc): ICT fractal $(date -u +%Y-%m-%dT%H:%M)" --allow-empty || true
           git stash --include-untracked 2>&1 || echo "no stash needed"
           git pull --rebase origin main 2>&1 || echo "rebase failed"

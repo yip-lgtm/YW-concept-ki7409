@@ -85,6 +85,10 @@ jobs:
           check_loop "live-scan.yml" 25 "live-scan"
           # unified-pipeline: two crons at */15, 20m threshold
           check_loop "unified-pipeline.yml" 20 "unified-pipeline"
+          # bandit-shadow: resolves the paper trades and rewrites the
+          # report. It only has to run a few times a day, because it
+          # resolves everything that is pending in one go.
+          check_loop "bandit-shadow.yml" 90 "bandit-shadow"
 
           if [ -n "$ALERTED" ]; then
             MSG="🚨 Always-On re-triggered stale scan loop(s):$(printf "\\n${ALERTED}")"

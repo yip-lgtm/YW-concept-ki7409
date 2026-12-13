@@ -81,11 +81,24 @@ jobs:
           git fetch origin main 2>&1 || echo "fetch failed, continuing"
           git checkout origin/main -- .github/ docs/ automation/src/ automation/scripts/ automation/requirements.txt 2>&1 || echo "checkout failed, continuing"
           mkdir -p automation/rl_bandit_shadow/live
-          git add automation/rl_bandit_shadow/live/ || true
+          # Only the files this job writes. The intents belong to the
+          # scan jobs, and staging them here would commit a stale copy.
+          git add automation/rl_bandit_shadow/live/outcomes.jsonl 2>/dev/null || true
+          git add automation/rl_bandit_shadow/live/state.json 2>/dev/null || true
+          git add automation/rl_bandit_shadow/live/report_latest.json 2>/dev/null || true
+          git add automation/rl_bandit_shadow/live/report_latest.md 2>/dev/null || true
+          git add automation/rl_bandit_shadow/live/apex_accounts.json 2>/dev/null || true
+          git add automation/rl_bandit_shadow/live/tg_digest.json 2>/dev/null || true
           git commit -m "auto(bandit-shadow): paper tracker $(date -u +%Y-%m-%dT%H:%M)" --allow-empty || echo "no commit"
           git stash --include-untracked 2>&1 || echo "no stash needed"
           git pull --rebase origin main 2>&1 || echo "rebase failed"
           git stash pop 2>&1 || echo "no stash to pop"
-          git add automation/rl_bandit_shadow/live/ || true
+          mkdir -p automation/rl_bandit_shadow/live
+          git add automation/rl_bandit_shadow/live/outcomes.jsonl 2>/dev/null || true
+          git add automation/rl_bandit_shadow/live/state.json 2>/dev/null || true
+          git add automation/rl_bandit_shadow/live/report_latest.json 2>/dev/null || true
+          git add automation/rl_bandit_shadow/live/report_latest.md 2>/dev/null || true
+          git add automation/rl_bandit_shadow/live/apex_accounts.json 2>/dev/null || true
+          git add automation/rl_bandit_shadow/live/tg_digest.json 2>/dev/null || true
           git commit --amend --no-edit 2>&1 || echo "amend failed (no changes)"
           git push origin main 2>&1 || echo "push failed"
