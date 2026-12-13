@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-12T20:57:19.147517+00:00",
-  "generated_at_hkt": "2026-12-13 04:57 HKT",
+  "generated_at": "2026-12-13T20:10:22.124478+00:00",
+  "generated_at_hkt": "2026-12-14 04:10 HKT",
   "counts": {
-    "red": 1,
-    "amber": 0,
+    "red": 0,
+    "amber": 1,
     "ok": 0
   },
   "findings": [
     {
       "family": "strategy_fidelity",
       "check": "implements the SOP",
-      "severity": "red",
+      "severity": "amber",
       "subject": "Argon Gold (argon-gold)",
       "expected": "the SOP implemented in code",
-      "actual": "divergent (score 42)",
-      "detail": "missing: Model B does not verify the required preceding M5 downtrend of consecutive Lower Highs and Lower Lows., Model B does not require the MSB to be the latest confirmation bar; it always uses the final M5 bar rather than the candidate trigger bar., The short-side versions of Model A liquidity-sweep/rejection and Model B double-bottom/MSB are not implemented; the bullish helpers are reused for shorts.; diverges: Model A requires the sweep to precede the rejection, but the code permits a single bar to sweep and close back above the level while also qualifying as the rejection candle., The Model A Pin Bar helper accepts a long upper wick as a valid bullish pin bar, contrary to the specified long-lower-wick rejection candle., Model A's bullish-engulfing condition requires the current bullish body to cover the prior bearish body, but it can be evaluated against a prior bar that is not necessarily the sweep bar."
+      "actual": "partial (score 58)",
+      "detail": "missing: Model A is not checked relative to the prior M15 secondary low; it only sweeps the 15M box low., Model A does not support the specified short-side mirror-image sweep/rejection logic; the same bullish function is used for shorts., Model B does not verify the required M5 downtrend sequence of consecutive Lower Highs and Lower Lows before the double bottom.; diverges: The scan window evaluates each candidate trigger bar, but the confirmation models always inspect only the final two or final eight M5 bars, so Model A or B confirmation is not aligned with the candidate trigger bar and stale triggers can be accepted., Entry is reported at the current close even when the qualifying trigger occurred up to six bars earlier, rather than immediately on market after that trigger bar closes; this also changes the risk, breakeven, and target levels., The stop-distance cap is checked against the trigger-bar body edge, but after switching entry to the current close the final risk is recomputed without rechecking it against $5.00."
     }
   ]
 }

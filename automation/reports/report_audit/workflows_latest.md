@@ -2,10 +2,18 @@
 
 Whether every step of the pipeline could still happen.
 
-**0 red** - 2 amber - 86 ok
+**1 red** - 2 amber - 98 ok
 
 red = the recomputed value disagrees with the reported value.
 amber = a number with no data file to check it against.
+
+## Red - does not add up
+
+| Family | Subject | Check | Expected | Reported |
+|---|---|---|---|---|
+| workflow_steps | unified-pipeline.yml -> automation/rl_bandit_shadow/live/intents_ttrades.jsonl | committed path exists | the path to exist | missing |
+
+- **unified-pipeline.yml -> automation/rl_bandit_shadow/live/intents_ttrades.jsonl** - this commit step publishes nothing, so the report it feeds stops being written
 
 ## Amber - cannot be verified
 
@@ -21,6 +29,8 @@ amber = a number with no data file to check it against.
 
 - arena.yml -> scripts/arena.py: script compiles
 - arena.yml -> scripts/arena_report.py: script compiles
+- bandit-shadow.yml -> scripts/test_live_shadow.py: script compiles
+- bandit-shadow.yml -> scripts/bandit_shadow_update.py: script compiles
 - daily-auto-push.yml -> scripts/daily_auto_push.py: script compiles
 - daily-settlement-llm-opt.yml -> automation/scripts/daily_settlement_llm_opt.py: script compiles
 - fetch-deep-history.yml -> scripts/fetch_deep_history.py: script compiles
@@ -71,6 +81,12 @@ amber = a number with no data file to check it against.
 - weekly-readme.yml -> scripts/weekly_readme_update.py: script compiles
 - yw-publish-signal.yml -> scripts/publish_signal.py: script compiles
 - arena.yml -> automation/reports/arena/: committed path exists
+- bandit-shadow.yml -> automation/rl_bandit_shadow/live/outcomes.jsonl: committed path exists
+- bandit-shadow.yml -> automation/rl_bandit_shadow/live/state.json: committed path exists
+- bandit-shadow.yml -> automation/rl_bandit_shadow/live/report_latest.json: committed path exists
+- bandit-shadow.yml -> automation/rl_bandit_shadow/live/report_latest.md: committed path exists
+- bandit-shadow.yml -> automation/rl_bandit_shadow/live/apex_accounts.json: committed path exists
+- bandit-shadow.yml -> automation/rl_bandit_shadow/live/tg_digest.json: committed path exists
 - daily-settlement-llm-opt.yml -> automation/reports/daily_settlement/: committed path exists
 - daily-settlement-llm-opt.yml -> automation/state/ops_dd_hold.json: committed path exists
 - daily-settlement-llm-opt.yml -> automation/reports/strategy_ranking/iterations/: committed path exists
@@ -78,6 +94,8 @@ amber = a number with no data file to check it against.
 - fetch-deep-history.yml -> automation/data/deep_history/: committed path exists
 - fetch-futures-history.yml -> automation/data/deep_history/: committed path exists
 - live-scan.yml -> automation/reports/live_scan/: committed path exists
+- live-scan.yml -> automation/rl_bandit_shadow/live/intents.jsonl: committed path exists
+- live-scan.yml -> automation/rl_bandit_shadow/live/context_cache.json: committed path exists
 - llm-iteration-scientist.yml -> automation/reports/strategy_ranking/iterations/: committed path exists
 - llm-iteration-scientist.yml -> automation/src/: committed path exists
 - ocs-btc-5m.yml -> automation/reports/ocs_btc_5m/: committed path exists
@@ -89,6 +107,8 @@ amber = a number with no data file to check it against.
 - supervisor-monitor.yml -> automation/reports/supervisor/: committed path exists
 - sys-engineer.yml -> automation/reports/sys_engineer/: committed path exists
 - unified-pipeline.yml -> automation/reports/live_scan/: committed path exists
+- unified-pipeline.yml -> automation/rl_bandit_shadow/live/intents.jsonl: committed path exists
+- unified-pipeline.yml -> automation/rl_bandit_shadow/live/context_cache.json: committed path exists
 - unified-pipeline.yml -> automation/reports/ocs_btc_5m/: committed path exists
 - unified-pipeline.yml -> automation/reports/supervisor/: committed path exists
 - unified-pipeline.yml -> automation/reports/sys_engineer/: committed path exists

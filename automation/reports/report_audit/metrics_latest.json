@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-12T20:57:12.304118+00:00",
-  "generated_at_hkt": "2026-12-13 04:57 HKT",
+  "generated_at": "2026-12-13T20:10:16.779607+00:00",
+  "generated_at_hkt": "2026-12-14 04:10 HKT",
   "counts": {
     "red": 8,
     "amber": 13,
@@ -11,34 +11,25 @@
       "family": "ranking_24h",
       "check": "row metrics",
       "severity": "ok",
+      "subject": "Two-Yang BTC-USD",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "ranking_24h",
+      "check": "row metrics",
+      "severity": "ok",
+      "subject": "H-Pattern BTC-USD",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "ranking_24h",
+      "check": "row metrics",
+      "severity": "ok",
       "subject": "OCS-BTC-5m BTC-USD",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_24h",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "CRT MGC=F",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_24h",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "Stair MGC=F",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_daily",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "CRT (crt)",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -47,10 +38,19 @@
       "family": "ranking_daily",
       "check": "row metrics",
       "severity": "red",
-      "subject": "兩陽夾一陰 (two-yang)",
-      "expected": "a prefix reproducing n_trades=22, wins=6, losses=16, win_rate=0.2727, profit_factor=0.959, total_R=-0.528, total_pnl_usd=-52.8, rr_ratio=2.558",
+      "subject": "CRT (crt)",
+      "expected": "a prefix reproducing n_trades=79, wins=30, losses=49, win_rate=0.3797, profit_factor=1.694, total_R=24.978, total_pnl_usd=2497.8, rr_ratio=2.767",
       "actual": "no prefix of the trade log reproduces this row",
       "detail": "the numbers cannot be produced from the trade log at all"
+    },
+    {
+      "family": "ranking_daily",
+      "check": "row metrics",
+      "severity": "ok",
+      "subject": "兩陽夾一陰 (two-yang)",
+      "expected": "",
+      "actual": "",
+      "detail": ""
     },
     {
       "family": "ranking_daily",
@@ -60,6 +60,15 @@
       "expected": "",
       "actual": "",
       "detail": ""
+    },
+    {
+      "family": "ranking_daily",
+      "check": "row metrics",
+      "severity": "red",
+      "subject": "OCS BTC 5m (ocs-btc)",
+      "expected": "a prefix reproducing n_trades=20, wins=7, losses=13, win_rate=0.35, profit_factor=0.871, total_R=-1.674, total_pnl_usd=-926.35, rr_ratio=1.618",
+      "actual": "no prefix of the trade log reproduces this row",
+      "detail": "the numbers cannot be produced from the trade log at all"
     },
     {
       "family": "ranking_daily",
@@ -101,15 +110,6 @@
       "family": "ranking_daily",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "B1 战法 (BTC) (b1-btc)",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_daily",
-      "check": "row metrics",
-      "severity": "ok",
       "subject": "TTrades Fractal (ttrades-fractal)",
       "expected": "",
       "actual": "",
@@ -132,15 +132,6 @@
       "expected": "",
       "actual": "",
       "detail": ""
-    },
-    {
-      "family": "ranking_daily",
-      "check": "row metrics",
-      "severity": "red",
-      "subject": "OCS BTC 5m (ocs-btc)",
-      "expected": "a prefix reproducing n_trades=19, wins=6, losses=13, win_rate=0.3158, profit_factor=0.747, total_R=-3.292, total_pnl_usd=-1177.61, rr_ratio=1.618",
-      "actual": "no prefix of the trade log reproduces this row",
-      "detail": "the numbers cannot be produced from the trade log at all"
     },
     {
       "family": "ranking_daily",
@@ -183,6 +174,15 @@
       "check": "row metrics",
       "severity": "ok",
       "subject": "B1 战法 (MGC) (b1-mgc)",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "ranking_daily",
+      "check": "row metrics",
+      "severity": "ok",
+      "subject": "B1 战法 (BTC) (b1-btc)",
       "expected": "",
       "actual": "",
       "detail": ""
