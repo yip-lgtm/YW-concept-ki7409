@@ -111,16 +111,94 @@ Stair 由 +$1,526 變 −$151。
   最優；喺同一窗口反覆調參會過度擬合，所以全部變體照報，唔揀最好睇嗰個。
 - Reward v1 只計 net R，未加 drawdown／50% consistency／buffer 懲罰。
 
-## 下一步（按重要性）
+## v2：Live shadow（2026-12-13 已接駁）
 
-1. **Live shadow 接駁**：將 bandit 接去現有訊號流（dashboard／bot 掃描），
-   每個訊號記錄 arm、context、決定、paper 結果，跑至少 2–4 星期，
-   同「CRT+Stair only」同 take-all 即時對照。呢個係證明有冇 live edge
-   嘅唯一方法，亦補齊 5 個冇 backtest 數據嘅策略。
-2. **加真 context 特徵**：ATR 百分位、session、DXY 方向、HTF 訂單流／
-   紅綠燈（ERT 日誌已有欄位），用 LinUCB／分層先驗代替硬切 arm。
-3. **Reward 加 Apex 約束**：buffer 消耗懲罰、最佳單日佔比（50%
-   consistency）懲罰、入幾多戶嘅動作，令 agent 學識保護最細 buffer 戶。
+上面「下一步」嘅 1–3 項已經落地。v1 嘅結論（bandit 喺 backtest 贏唔到
+靜態 CRT+Stair，唔應該入實盤）**冇變**：v2 仍然係 shadow only，
+live 系統點 trade 一個訊號都冇改過。
+
+### 接駁點
+
+| 來源 | 覆蓋 | 寫入 |
+|---|---|---|
+| `automation/scripts/live_scan.py` | 12 個 detector：B1、B1-3in1、OCS-BTC-5m、Argon-Gold 喺入面 | `live/intents.jsonl` |
+| `automation/scripts/ttrades_btc.py` | TTrades 家族（M15/L12/L13/L14） | `live/intents_ttrades.jsonl` |
+
+每個訊號寫低：**arm**（策略 × 品種）、**context**（當刻嘅特徵）、
+**決定**（邊個 policy 會點揀）、**paper 結果**（之後平咗倉先寫）。
+全部喺 `automation/rl_bandit_shadow/live/`。
+
+### 三本紙上帳（同一批訊號，同一隻 sizing）
+
+- `bandit` — 政策會入嘅單
+- `take_all` — live 系統實際入嘅單（即係 baseline）
+- `crt_stair_only` — 靜態規則書
+
+報告喺 `live/report_latest.md` 同 `report_latest.json`，dashboard 亦有
+一段（`docs/dashboard-data.json` → `bandit_shadow`）。
+
+### 真 context 特徵
+
+| 特徵 | 狀態 | 備註 |
+|---|---|---|
+| ATR 百分位 | **真實** | 用 live scan 本身攞返嗰份 5m DataFrame 計，零額外請求 |
+| session | **真實** | ET 鐘數分四桶，同 v1 prototype 一致 |
+| DXY 方向 | **真實** | DX=F 60 分鐘 bar，方向 = ±1／0（0.1% 死區），cache 60 分鐘 |
+| HTF 訂單流 | **未接** | repo 內搵唔到 ERT 日誌；做成可插拔 feed |
+| 紅綠燈 | **未接** | 同上 |
+
+feed 嘅檔案路徑喺 `automation/config/bandit_shadow.json` → `context.ert_log_path`，
+或者用環境變數 `YW_ERT_LOG` 覆蓋。讀嘅欄位名有限：`red_green`（或
+`traffic_light`／`light`）同 `htf_flow`（或 `order_flow`／`flow`）。
+**檔案唔喺度嗰陣，兩個特徵會記低做 missing（用中性值插值），唔會扮有數。**
+
+### 分層先驗 + LinUCB
+
+- `hier_ts`（預設）：bucket（arm+session）→ arm → strategy → global prior。
+  冇自己數據嘅 arm 攞策略嘅估計，冇數據嘅策略攞 global prior——
+  呢個就係 v1 結論第 3 點講嘅「用分層先驗代替硬切 arm」，
+  亦係 5 個冇 backtest 數據嘅策略有得學嘅前提。
+- `linucb`：ridge + UCB，特徵係（策略 one-hot、品種 one-hot、上面 5 個
+  context 特徵）。兩個 policy 都會記低，低噪音對照。
+
+### Reward 加 Apex 約束
+
+- **buffer 消耗懲罰**：Apex 日蝕限額（`ops_dd_hold.json`）仲剩幾多可以
+  蝕；risk 大過 buffer 嘅單會被罰，罰多少同 buffer 幾薄成正比。
+- **50% consistency 懲罰**：最佳單日佔總利潤超過 50% 就罰。
+  用嘅係**成本書**嘅逐日 P/L（settlement 嘅 day P/L 為準，未平盤嘅日子
+  用 live book 實際數），唔會重複計算。
+- **入幾多戶嘅動作**：動作包含分幾多戶食今次風險，buffer 最細嘅戶唔會
+  被派單。⚠️ repo 而家**只有一個 Apex 戶口**（PAAPEX…091），所以呢個
+  動作暫時得「跳過／入呢個戶」兩個選擇；機制已經寫好，第二個戶口
+  出現就自動生效。
+
+### 對帳層
+
+`live/report_latest.json` 有 `reconciliation`：shadow 嘅 paper 結果
+對 live book 嘅同一個 signal_id（入場價、SL、T2、units、usd_per_point、
+risk_usd 全部要對得上，R 同美元都要對得上）。
+paper 出場邏輯同 `live_scan_tracker.check_position_exit` 一致，
+`test_live_shadow.py` 逐 bar 對過。數對唔上就係 shadow 個 harness 有
+問題，唔會被掩蓋。
+
+### 誠實限制（v2 仍然有）
+
+- **ERT 日誌搵唔到**：HTF 訂單流同紅綠燈兩個特徵仲係 missing。
+- **只有一個戶口**：「入幾多戶」暫時無咗第二個戶口測試。
+- **TTrades sizing 唔同**：TTrades 自己用佢嘅 risk model，shadow 用
+  canonical $100 風險 sizing，兩者唔可以直接比數。
+- **樣本仲未夠**：每個 arm 至少要 20–30 單先穩陣，2–4 星期之後
+  先有第一個可以信嘅結論。
+- live shadow 係 paper 帳：真實滑價、跳空、部分成交都冇模型。
+
+## 下一步（2026-12-13 之後）
+
+1. **跑滿 2–4 星期**，睇 `report_latest.md` 三本紙上帳嘅差距，
+   同埋 `reconciliation` 係咪 0 mismatch。
+2. **接 ERT 日誌**：一有檔案就填 `context.ert_log_path`，
+   兩個 missing 特徵即刻變真實。
+3. **加第二個 Apex 戶口**（如果有），buffer 動作即刻有得試。
 4. 之後先考慮 SL/TP 變體選擇同 PPO——數據量未夠之前唔好上深度 RL。
 
 ## 獨立驗證（2026-12-13）
@@ -136,8 +214,15 @@ Stair 由 +$1,526 變 −$151。
 
 ## 檔案
 
-- `bandit_shadow.py` — 原型本體（numpy/pandas），`python3 bandit_shadow.py` 重跑
-- `results.json` — 完整結果（各方法指標、逐策略、arm 後驗、嚴格版對照）
+- `bandit_shadow.py` — v1 原型本體（numpy/pandas），`python3 bandit_shadow.py` 重跑
+- `results.json` — v1 完整結果（各方法指標、逐策略、arm 後驗、嚴格版對照）
+- `../src/live_shadow.py` — v2 live shadow ledger（記錄決策、紙上出場、報告）
+- `../src/bandit_policy.py` — 分層先驗 Thompson + LinUCB
+- `../src/bandit_context.py` — context 特徵（ATR 百分位／session／DXY／外部 feed）
+- `../src/apex_buffer.py` — Apex buffer、consistency 懲罰、戶口分配
+- `../scripts/bandit_shadow_update.py` — 解 paper 倉、重建後驗、出報告
+- `../scripts/test_live_shadow.py` — 離線 self-test（無網絡、無 API key）
+- `live/` — ledger（intents／outcomes／state／report），CI 每 run commit
 - `README.md` — 本文件
 - 數據：`automation/reports/strategy_ranking/13x4_parameter_search_2026-12-08/baseline_trade_log.csv`
   ⚠️ 2026-12-13 審核修正：呢份 CSV **冇 commit 落本目錄**（13,859 行），

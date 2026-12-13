@@ -597,6 +597,33 @@ def main(ticker: str | None = None):
     else:
         signal["trade_mode"] = "live"
     
+    # === RL bandit shadow (observation only) ===
+    # TTrades is one of the five strategies with no backtest data in the
+    # prototype's trade log, so the live ledger is the only place its
+    # numbers can come from. The shadow never changes what TTrades
+    # trades; it only records what a bandit would have done.
+    try:
+        _src = str(Path(__file__).resolve().parent.parent / "src")
+        if _src not in sys.path:
+            sys.path.insert(0, _src)
+        import live_shadow
+        if signal.get("actionable") and signal.get("entry"):
+            _entry = float(signal.get("entry") or 0.0)
+            _sl = float(signal.get("sl") or 0.0)
+            _sig = dict(signal)
+            _sig["last_close"] = _entry
+            live_shadow.record_signal(
+                sig=_sig, atr=float(signal.get("atr") or 0.0),
+                sl_tp={"sl": _sl, "t1": signal.get("t1"),
+                       "t2": signal.get("t2_close"), "t3": signal.get("t3"),
+                       "t4": signal.get("t4"), "t5": signal.get("t5"),
+                       "sl_dist": abs(_entry - _sl), "t2_r": 1.6},
+                df_5m=None, source="ttrades", opened=True,
+                note="shadow uses the canonical 100 USD risk sizing, "
+                     "not the TTrades book sizing")
+    except Exception as e:
+        print(f"  [shadow] skipped: {type(e).__name__}: {str(e)[:120]}")
+
     SIGNAL_FILE.write_text(json.dumps(signal, indent=2, default=str))
     with LOG_FILE.open("a") as f:
         f.write(json.dumps(signal, default=str) + "\n")

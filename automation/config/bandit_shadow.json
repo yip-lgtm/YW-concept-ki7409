@@ -1,0 +1,43 @@
+{
+  "enabled": true,
+  "active_policy": "hier_ts",
+  "policies": ["hier_ts", "linucb"],
+  "baseline_crt_stair": ["CRT", "Stair"],
+  "prior": {"mean": 0.0, "n": 20.0, "sigma": 1.0},
+  "hierarchical": {"kappa_arm": 10.0, "kappa_bucket": 5.0, "explore_scale": 1.0},
+  "linucb": {"alpha": 1.0, "c": 0.5},
+  "reward": {
+    "cost_usd": 5.0,
+    "risk_usd": 100.0,
+    "buffer_penalty_w": 0.35,
+    "consistency_penalty_w": 0.25,
+    "allocation_bonus_w": 0.10,
+    "consistency_cap": 0.5,
+    "max_accounts": 3
+  },
+  "shadow": {
+    "max_hold_hours": 72,
+    "max_intents_per_run": 400
+  },
+  "context": {
+    "dxy_symbol": "DX=F",
+    "dxy_cache_minutes": 60,
+    "atr_period": 14,
+    "atr_lookback": 200,
+    "ert_log_path": "automation/reports/ert/ert_log.jsonl",
+    "impute": {"atr_pct": 0.5, "dxy_dir": 0.0, "htf_flow": 0.0, "red_green": 0.0}
+  },
+  "vocab": {
+    "strategies": ["H-Pattern", "3-Pushes", "Two-Yang", "RSI-Div",
+                   "50-20-Pullback", "Stair", "B1", "B1-3in1",
+                   "Kell-Cycle", "CRT", "OCS-BTC-5m", "Argon-Gold",
+                   "TTrades-Fractal", "TTrades-L12", "TTrades-L13",
+                   "TTrades-L14"],
+    "tickers": ["MNQ=F", "MES=F", "M2K=F", "MGC=F", "BTC-USD", "GC=F",
+                "SI=F", "ZB=F"]
+  },
+  "report": {
+    "tg_daily": true,
+    "tg_marker": "automation/reports/live_scan/bandit_shadow/tg_digest.json"
+  }
+}

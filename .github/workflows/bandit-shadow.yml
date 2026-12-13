@@ -1,0 +1,90 @@
+name: 'RL Bandit Live Shadow (paper only)'
+
+# Resolves the paper trades the bandit did not take, rebuilds the learner
+# state, and writes the comparison report.
+#
+# This is a separate workflow on purpose. The live scan job has a
+# four-minute budget and is already running twelve detectors; the paper
+# tracker walks bars for every open intent, and a scan that timed out
+# because of the shadow would be a bad trade. A report that is fifteen
+# minutes late costs nothing.
+#
+# The schedule is off the hour on purpose: thirteen workflows already
+# fire on the hour, and the :00 minute is the busiest slot on GitHub.
+#
+# Shadow only: nothing here places an order, and nothing here changes
+# what the live system trades.
+
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Same group as every other workflow that pushes to main, so the pushes
+# queue instead of racing. A non-fast-forward rejection used to swallow
+# the commit silently.
+concurrency:
+  group: push-main
+  cancel-in-progress: false
+
+jobs:
+  bandit-shadow:
+    name: Bandit shadow paper tracker
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_PAT: ${{ secrets.APEX_PAT }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: automation/requirements.txt
+
+      - name: Install deps
+        working-directory: automation
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+
+      - name: Shadow self-test (offline)
+        working-directory: automation
+        run: |
+          set -o pipefail
+          .venv/bin/python scripts/test_live_shadow.py 2>&1 | tee /tmp/bandit_shadow_test.txt
+
+      - name: Resolve paper trades, rebuild state, write report
+        working-directory: automation
+        env:
+          YF_CACHE: /tmp/yf_cache
+        run: |
+          set -o pipefail
+          .venv/bin/python scripts/bandit_shadow_update.py 2>&1 | tee /tmp/bandit_shadow_log.txt
+
+      - name: Commit shadow ledger + report
+        if: always()
+        run: |
+          git config --global user.name "Mavis bot"
+          git config --global user.email "mavis@MiniMax"
+          git remote set-url origin "https://x-access-token:${GITHUB_PAT}@github.com/yip-lgtm/YW-concept-ki7409.git"
+          # Fetch + checkout origin code (don't touch the reports)
+          git fetch origin main 2>&1 || echo "fetch failed, continuing"
+          git checkout origin/main -- .github/ docs/ automation/src/ automation/scripts/ automation/requirements.txt 2>&1 || echo "checkout failed, continuing"
+          git add automation/rl_bandit_shadow/live/ || true
+          git commit -m "auto(bandit-shadow): paper tracker $(date -u +%Y-%m-%dT%H:%M)" --allow-empty || echo "no commit"
+          git stash --include-untracked 2>&1 || echo "no stash needed"
+          git pull --rebase origin main 2>&1 || echo "rebase failed"
+          git stash pop 2>&1 || echo "no stash to pop"
+          git add automation/rl_bandit_shadow/live/ || true
+          git commit --amend --no-edit 2>&1 || echo "amend failed (no changes)"
+          git push origin main 2>&1 || echo "push failed"

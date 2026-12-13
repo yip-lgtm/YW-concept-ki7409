@@ -2019,6 +2019,26 @@ def main() -> int:
         else:
             sig["position_id"] = None
             print(f"  ⚠️ Position not opened (atr={atr} or duplicate)")
+        # === RL bandit shadow (observation only) ===
+        # Records what a contextual bandit would have done with this
+        # signal and what the paper result was. It never changes what
+        # the live system trades: the position above was already
+        # decided by the gates, and nothing below reads the shadow's
+        # decision. The ledger lives in automation/rl_bandit_shadow/live/.
+        try:
+            import live_shadow
+            _shadow = live_shadow.record_signal(
+                sig=sig, atr=atr, sl_tp=sl_tp, df_5m=df_5m,
+                source="live_scan", opened=bool(pos))
+            if _shadow:
+                _d = _shadow.get("decision") or {}
+                print(f"  [shadow] arm={_shadow.get('arm')} "
+                      f"take={_d.get('take')} policy={_d.get('policy')} "
+                      f"accounts={_shadow.get('n_accounts')}")
+        except Exception as e:
+            # A shadow failure must never take the live scan down with
+            # it. The scan is the product; the shadow is the observer.
+            print(f"  [shadow] skipped: {type(e).__name__}: {str(e)[:120]}")
         # Build TG with SL/TP
         emoji = "🟢" if sig["grade"] == "A" else "🟡"
         msg = f"""{emoji} <b>{sig['strategy']}</b> [{sig['grade']}] {sig['ticker']}

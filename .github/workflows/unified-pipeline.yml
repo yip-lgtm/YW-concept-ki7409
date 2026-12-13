@@ -344,6 +344,9 @@ jobs:
           git stash pop 2>&1 || echo "no stash to pop"
           # Re-add our state files after rebase
           git add automation/reports/ 2>/dev/null || true
+          # The bandit shadow ledger: the TTrades job only writes its own
+          # intents file, so it never stages the outcomes or the state.
+          git add automation/rl_bandit_shadow/live/intents_ttrades.jsonl 2>/dev/null || true
           git add docs/ 2>/dev/null || true
           git commit --amend --no-edit 2>&1 || echo "amend failed (no changes)"
           git push origin main 2>&1 || echo "push failed"

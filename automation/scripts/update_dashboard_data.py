@@ -626,6 +626,47 @@ ttrades = {
              'side of entry, which is reported rather than papered over.'),
 }
 
+# RL bandit live shadow: the paper comparison between the bandit,
+# the live book (take-all) and the static CRT+Stair rule. Shadow only:
+# the live system never changed because of this.
+def _bandit_shadow():
+    rep = _load_json(REPO / 'automation/rl_bandit_shadow/live/report_latest.json')
+    if not rep:
+        return {
+            'available': False,
+            'note': ('No shadow report yet. The ledger starts with the first '
+                     'live signal after the feature lands; the paper books '
+                     'then fill in as those trades resolve.'),
+        }
+    groups = rep.get('groups') or {}
+    return {
+        'available': True,
+        'generated_at': rep.get('generated_at'),
+        'shadow_only': True,
+        'n_intents': rep.get('n_intents'),
+        'n_resolved': rep.get('n_resolved'),
+        'n_open': rep.get('n_open'),
+        'take_rate': rep.get('take_rate'),
+        'active_policy': rep.get('active_policy'),
+        'groups': {
+            k: {
+                'n': v.get('n'),
+                'net_pnl_usd': v.get('net_pnl_usd'),
+                'net_r': v.get('net_r'),
+                'win_rate': v.get('win_rate'),
+                'max_drawdown_usd': v.get('max_drawdown_usd'),
+                'best_day_share': v.get('best_day_share'),
+            } for k, v in groups.items()
+        },
+        'reconciliation': rep.get('reconciliation'),
+        'apex_accounts': rep.get('apex_accounts'),
+        'context_coverage': rep.get('context_coverage'),
+        'per_strategy': rep.get('per_strategy'),
+        'no_backtest_strategies': rep.get('no_backtest_strategies'),
+        'note': rep.get('note'),
+    }
+
+
 out = {
     'generated_at': HKT_STR,
     'hkt_timestamp': now.isoformat(),
@@ -643,6 +684,7 @@ out = {
     'ranking_24h_updated': r24.get("hkt_timestamp") if r24 else None,
     'strategies': strategies_out,
     'ttrades': ttrades,
+    'bandit_shadow': _bandit_shadow(),
     'agent_control': {
         'levels': agent_levels,
         'settlement_overrides': settlement_overrides,
