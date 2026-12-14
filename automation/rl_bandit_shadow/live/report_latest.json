@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-14T17:11:26.538149+00:00",
+  "generated_at": "2026-12-14T20:44:31.486900+00:00",
   "shadow_only": true,
   "note": "Paper comparison. The live system traded every signal it gated through; this ledger only records what a bandit would have done with the same signals.",
   "n_intents": 11,
-  "n_resolved": 6,
-  "n_open": 1,
+  "n_resolved": 7,
+  "n_open": 0,
   "n_blocked_unresolved": 4,
   "active_policy": "hier_ts",
   "policies_logged": [
@@ -13,39 +13,41 @@
   ],
   "groups": {
     "bandit": {
-      "n": 4,
-      "net_pnl_usd": 565.4,
-      "net_r": 5.654,
-      "win_rate": 75.0,
-      "avg_net_r": 1.4135,
+      "n": 5,
+      "net_pnl_usd": 460.4,
+      "net_r": 4.604,
+      "win_rate": 60.0,
+      "avg_net_r": 0.9208,
       "max_drawdown_usd": 105.0,
-      "profit_factor": 6.38,
-      "best_day_share": 0.7227,
+      "profit_factor": 3.19,
+      "best_day_share": 0.8875,
       "days": {
         "2026-12-13": 156.8,
-        "2026-12-14": 408.6
+        "2026-12-14": 408.6,
+        "2026-12-15": -105.0
       },
       "exit_levels": {
         "T2": 3,
-        "SL": 1
+        "SL": 2
       }
     },
     "take_all": {
-      "n": 6,
-      "net_pnl_usd": 355.4,
-      "net_r": 3.554,
-      "win_rate": 50.0,
-      "avg_net_r": 0.5923,
+      "n": 7,
+      "net_pnl_usd": 250.4,
+      "net_r": 2.504,
+      "win_rate": 42.9,
+      "avg_net_r": 0.3577,
       "max_drawdown_usd": 315.0,
-      "profit_factor": 2.13,
-      "best_day_share": 0.5588,
+      "profit_factor": 1.6,
+      "best_day_share": 0.7931,
       "days": {
         "2026-12-13": 156.8,
-        "2026-12-14": 198.6
+        "2026-12-14": 198.6,
+        "2026-12-15": -105.0
       },
       "exit_levels": {
         "T2": 3,
-        "SL": 3
+        "SL": 4
       }
     },
     "crt_stair_only": {
@@ -65,7 +67,7 @@
       }
     }
   },
-  "take_rate": 0.6667,
+  "take_rate": 0.7143,
   "per_strategy": {
     "H-Pattern": {
       "n_resolved": 1,
@@ -87,6 +89,13 @@
       "net_pnl_usd": 513.6,
       "bandit_net_pnl_usd": 513.6,
       "net_r": 5.136
+    },
+    "TTrades-L12": {
+      "n_resolved": 1,
+      "n_bandit_taken": 1,
+      "net_pnl_usd": -105.0,
+      "bandit_net_pnl_usd": -105.0,
+      "net_r": -1.05
     },
     "Two-Yang": {
       "n_resolved": 1,
