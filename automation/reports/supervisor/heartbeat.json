@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T22:48:57.633009+00:00",
+  "timestamp": "2026-12-14T10:23:05.929535+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -16,20 +16,26 @@
   "ranking": {
     "component": "strategy-ranking",
     "issues": [],
-    "latest_file": "ranking_2026-12-13.md",
-    "latest_date": "2026-12-13"
+    "latest_file": "ranking_2026-12-14.md",
+    "latest_date": "2026-12-14"
   },
   "yw_daily_today": {
     "workflow": "yw-daily",
-    "today": "2026-12-13",
+    "today": "2026-12-14",
     "ran_today": true,
     "success_today": true,
-    "last_id": 49075341896
+    "last_id": 49223641107
   },
   "workflows": [
     {
       "workflow": "yw-daily.yml",
       "runs": [
+        {
+          "id": 49223641107,
+          "conclusion": "success",
+          "created_at": "2026-12-14T06:00:20Z",
+          "event": "schedule"
+        },
         {
           "id": 49075341896,
           "conclusion": "success",
@@ -41,12 +47,6 @@
           "conclusion": "success",
           "created_at": "2026-12-12T08:04:12Z",
           "event": "schedule"
-        },
-        {
-          "id": 48740605163,
-          "conclusion": "failure",
-          "created_at": "2026-12-11T07:57:34Z",
-          "event": "schedule"
         }
       ],
       "issues": []
@@ -54,6 +54,12 @@
     {
       "workflow": "yw-publish-signal.yml",
       "runs": [
+        {
+          "id": 49228282213,
+          "conclusion": "cancelled",
+          "created_at": "2026-12-14T06:35:55Z",
+          "event": "workflow_dispatch"
+        },
         {
           "id": 49077231300,
           "conclusion": "success",
@@ -65,12 +71,6 @@
           "conclusion": "success",
           "created_at": "2026-12-12T08:08:51Z",
           "event": "schedule"
-        },
-        {
-          "id": 48740956824,
-          "conclusion": "success",
-          "created_at": "2026-12-11T08:00:10Z",
-          "event": "schedule"
         }
       ],
       "issues": []
@@ -79,21 +79,21 @@
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
-          "id": 49174546820,
+          "id": 49263590441,
           "conclusion": "cancelled",
-          "created_at": "2026-12-13T22:46:43Z",
+          "created_at": "2026-12-14T10:18:54Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 49117980631,
+          "id": 49214532291,
           "conclusion": "success",
-          "created_at": "2026-12-13T13:53:19Z",
+          "created_at": "2026-12-14T04:45:35Z",
           "event": "schedule"
         },
         {
-          "id": 49095420010,
+          "id": 49193618662,
           "conclusion": "cancelled",
-          "created_at": "2026-12-13T09:56:36Z",
+          "created_at": "2026-12-14T01:43:49Z",
           "event": "workflow_dispatch"
         }
       ],
@@ -102,6 +102,12 @@
     {
       "workflow": "strategy-ranking.yml",
       "runs": [
+        {
+          "id": 49224184869,
+          "conclusion": "success",
+          "created_at": "2026-12-14T06:04:33Z",
+          "event": "schedule"
+        },
         {
           "id": 49075621559,
           "conclusion": "success",
@@ -113,12 +119,6 @@
           "conclusion": "success",
           "created_at": "2026-12-12T08:01:32Z",
           "event": "schedule"
-        },
-        {
-          "id": 48740275286,
-          "conclusion": "success",
-          "created_at": "2026-12-11T07:55:07Z",
-          "event": "schedule"
         }
       ],
       "issues": []
@@ -126,6 +126,12 @@
     {
       "workflow": "strategy-reward.yml",
       "runs": [
+        {
+          "id": 49228278704,
+          "conclusion": "success",
+          "created_at": "2026-12-14T06:35:54Z",
+          "event": "workflow_dispatch"
+        },
         {
           "id": 49077229182,
           "conclusion": "success",
@@ -136,12 +142,6 @@
           "id": 48950861393,
           "conclusion": "success",
           "created_at": "2026-12-12T08:11:04Z",
-          "event": "schedule"
-        },
-        {
-          "id": 48741209042,
-          "conclusion": "success",
-          "created_at": "2026-12-11T08:01:48Z",
           "event": "schedule"
         }
       ],
@@ -155,12 +155,12 @@
   },
   "live_scan_positions": {
     "source": "live_scan",
-    "n_open": 0,
+    "n_open": 1,
     "n_stale_24h": 0,
     "issues": [],
     "long_count": 0,
-    "short_count": 0,
-    "total_risk": 0.0,
+    "short_count": 1,
+    "total_risk": 141.82098214285713,
     "deep_loss_positions": []
   }
 }
