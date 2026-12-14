@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-14T11:31:45.342445-05:00",
+  "ts": "2026-12-14T16:28:55.471940-05:00",
   "ticker": "BTC-USD",
   "strategy": "TTrades-Fractal",
   "swing_type": "C2",
@@ -7,28 +7,28 @@
   "swing": {
     "type": "c2_closure",
     "side": "bullish",
-    "c2_high": 47256.69921875,
-    "c2_low": 46577.05859375,
-    "c2_close": 46965.5703125,
-    "c2_eq": 46916.87890625,
-    "c3_close": 46962.890625,
-    "swing_level": 46577.05859375,
+    "c2_high": 47234.12109375,
+    "c2_low": 46425.46875,
+    "c2_close": 46765.98828125,
+    "c2_eq": 46829.794921875,
+    "c3_close": 46340.671875,
+    "swing_level": 46425.46875,
     "direction": "long"
   },
   "cisd": {
-    "confirmed": true,
-    "opposing_open": 46925.6796875,
-    "series_length": 2,
-    "last_close": 46962.890625,
-    "reason": "cisd_long"
+    "confirmed": false,
+    "opposing_open": 46939.01953125,
+    "series_length": 4,
+    "last_close": 46340.671875,
+    "reason": "no break"
   },
-  "eq_respected": true,
+  "eq_respected": false,
   "d1_trend": {
     "aligned": false,
     "trend": "downtrend",
-    "d1_close": 46962.890625,
-    "d1_ema50": 60708.653687592116,
-    "d1_ema20": 51986.53658287518,
+    "d1_close": 46340.671875,
+    "d1_ema50": 60684.252952298,
+    "d1_ema20": 51927.277654303754,
     "reason": "D1 downtrend (counter-trend)"
   },
   "weekly_profile": {
@@ -38,14 +38,14 @@
   },
   "daily_profile": {
     "london_expanded": true,
-    "london_range": 795.23046875,
+    "london_range": 791.56640625,
     "skip_ny": true
   },
   "account_size": 247000,
   "risk_pct": 0.0025,
   "risk_amount": 617.5,
   "actionable": false,
-  "reason": "D1 counter-trend (downtrend); London expanded (skip NY)",
+  "reason": "CISD not confirmed; EQ not respected; D1 counter-trend (downtrend); London expanded (skip NY)",
   "paper_mode": true,
   "trade_mode": "paper",
   "paper_reason": "no paper trade history (default paper)"
