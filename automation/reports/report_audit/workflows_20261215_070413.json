@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-12T20:57:13.334648+00:00",
-  "generated_at_hkt": "2026-12-13 04:57 HKT",
+  "generated_at": "2026-12-14T23:04:13.361231+00:00",
+  "generated_at_hkt": "2026-12-15 07:04 HKT",
   "counts": {
     "red": 0,
     "amber": 2,
-    "ok": 86
+    "ok": 99
   },
   "findings": [
     {
@@ -21,6 +21,24 @@
       "check": "script compiles",
       "severity": "ok",
       "subject": "arena.yml -> scripts/arena_report.py",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "script compiles",
+      "severity": "ok",
+      "subject": "bandit-shadow.yml -> scripts/test_live_shadow.py",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "script compiles",
+      "severity": "ok",
+      "subject": "bandit-shadow.yml -> scripts/bandit_shadow_update.py",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -479,6 +497,60 @@
       "family": "workflow_steps",
       "check": "committed path exists",
       "severity": "ok",
+      "subject": "bandit-shadow.yml -> automation/rl_bandit_shadow/live/outcomes.jsonl",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "committed path exists",
+      "severity": "ok",
+      "subject": "bandit-shadow.yml -> automation/rl_bandit_shadow/live/state.json",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "committed path exists",
+      "severity": "ok",
+      "subject": "bandit-shadow.yml -> automation/rl_bandit_shadow/live/report_latest.json",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "committed path exists",
+      "severity": "ok",
+      "subject": "bandit-shadow.yml -> automation/rl_bandit_shadow/live/report_latest.md",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "committed path exists",
+      "severity": "ok",
+      "subject": "bandit-shadow.yml -> automation/rl_bandit_shadow/live/apex_accounts.json",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "committed path exists",
+      "severity": "ok",
+      "subject": "bandit-shadow.yml -> automation/rl_bandit_shadow/live/tg_digest.json",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "committed path exists",
+      "severity": "ok",
       "subject": "daily-settlement-llm-opt.yml -> automation/reports/daily_settlement/",
       "expected": "",
       "actual": "",
@@ -534,6 +606,24 @@
       "check": "committed path exists",
       "severity": "ok",
       "subject": "live-scan.yml -> automation/reports/live_scan/",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "committed path exists",
+      "severity": "ok",
+      "subject": "live-scan.yml -> automation/rl_bandit_shadow/live/intents.jsonl",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "committed path exists",
+      "severity": "ok",
+      "subject": "live-scan.yml -> automation/rl_bandit_shadow/live/context_cache.json",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -641,6 +731,24 @@
       "family": "workflow_steps",
       "check": "committed path exists",
       "severity": "ok",
+      "subject": "unified-pipeline.yml -> automation/rl_bandit_shadow/live/intents.jsonl",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "committed path exists",
+      "severity": "ok",
+      "subject": "unified-pipeline.yml -> automation/rl_bandit_shadow/live/context_cache.json",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "committed path exists",
+      "severity": "ok",
       "subject": "unified-pipeline.yml -> automation/reports/ocs_btc_5m/",
       "expected": "",
       "actual": "",
@@ -678,6 +786,15 @@
       "check": "committed path exists",
       "severity": "ok",
       "subject": "unified-pipeline.yml -> automation/reports/ttrades_btc/",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "workflow_steps",
+      "check": "committed path exists",
+      "severity": "ok",
+      "subject": "unified-pipeline.yml -> automation/rl_bandit_shadow/live/intents_ttrades.jsonl",
       "expected": "",
       "actual": "",
       "detail": ""

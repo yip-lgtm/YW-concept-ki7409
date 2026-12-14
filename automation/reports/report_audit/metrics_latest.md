@@ -2,7 +2,7 @@
 
 Every published number recomputed from the trade logs and compared with the number on the page.
 
-**8 red** - 13 amber - 21 ok
+**7 red** - 13 amber - 21 ok
 
 red = the recomputed value disagrees with the reported value.
 amber = a number with no data file to check it against.
@@ -11,8 +11,7 @@ amber = a number with no data file to check it against.
 
 | Family | Subject | Check | Expected | Reported |
 |---|---|---|---|---|
-| ranking_daily | CRT (crt) | row metrics | a prefix reproducing n_trades=79, wins=30, losses=49, win_rate=0.3797, profit_factor=1.694, total_R=24.978, total_pnl_usd=2497.8, rr_ratio=2.767 | no prefix of the trade log reproduces this row |
-| ranking_daily | OCS BTC 5m (ocs-btc) | row metrics | a prefix reproducing n_trades=20, wins=7, losses=13, win_rate=0.35, profit_factor=0.871, total_R=-1.674, total_pnl_usd=-926.35, rr_ratio=1.618 | no prefix of the trade log reproduces this row |
+| ranking_daily | OCS BTC 5m (ocs-btc) | row metrics | a prefix reproducing n_trades=22, wins=8, losses=14, win_rate=0.3636, profit_factor=0.925, total_R=-1.056, total_pnl_usd=-744.94, rr_ratio=1.618 | no prefix of the trade log reproduces this row |
 | rl_iteration | rl arm | arm metrics | the canonical dollar result | the stored pnl_usd figure |
 | rl_iteration | control arm | arm metrics | the canonical dollar result | the stored pnl_usd figure |
 | weight_optimization | B1 | row metrics | the canonical dollar result | the stored pnl_usd figure |
@@ -20,7 +19,6 @@ amber = a number with no data file to check it against.
 | weight_optimization | RSI-Div | row metrics | the canonical dollar result | the stored pnl_usd figure |
 | weight_optimization | Two-Yang | row metrics | the canonical dollar result | the stored pnl_usd figure |
 
-- **CRT (crt)** - the numbers cannot be produced from the trade log at all
 - **OCS BTC 5m (ocs-btc)** - the numbers cannot be produced from the trade log at all
 - **rl arm** - the report sums the stored pnl_usd field, which for trades closed before the sizing fix was the bare price difference rather than dollars
 - **control arm** - the report sums the stored pnl_usd field, which for trades closed before the sizing fix was the bare price difference rather than dollars
@@ -63,9 +61,9 @@ amber = a number with no data file to check it against.
 
 ## Verified
 
-- Two-Yang BTC-USD: row metrics
-- H-Pattern BTC-USD: row metrics
+- Stair MGC=F: row metrics
 - OCS-BTC-5m BTC-USD: row metrics
+- CRT (crt): row metrics
 - 兩陽夾一陰 (two-yang): row metrics
 - Stair Pattern (stair-pattern): row metrics
 - RSI Divergence (rsi-div): row metrics

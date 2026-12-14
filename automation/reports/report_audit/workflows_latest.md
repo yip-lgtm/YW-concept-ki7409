@@ -2,18 +2,10 @@
 
 Whether every step of the pipeline could still happen.
 
-**1 red** - 2 amber - 98 ok
+**0 red** - 2 amber - 99 ok
 
 red = the recomputed value disagrees with the reported value.
 amber = a number with no data file to check it against.
-
-## Red - does not add up
-
-| Family | Subject | Check | Expected | Reported |
-|---|---|---|---|---|
-| workflow_steps | unified-pipeline.yml -> automation/rl_bandit_shadow/live/intents_ttrades.jsonl | committed path exists | the path to exist | missing |
-
-- **unified-pipeline.yml -> automation/rl_bandit_shadow/live/intents_ttrades.jsonl** - this commit step publishes nothing, so the report it feeds stops being written
 
 ## Amber - cannot be verified
 
@@ -114,6 +106,7 @@ amber = a number with no data file to check it against.
 - unified-pipeline.yml -> automation/reports/sys_engineer/: committed path exists
 - unified-pipeline.yml -> automation/reports/tech_analyst/: committed path exists
 - unified-pipeline.yml -> automation/reports/ttrades_btc/: committed path exists
+- unified-pipeline.yml -> automation/rl_bandit_shadow/live/intents_ttrades.jsonl: committed path exists
 - unified-pipeline.yml -> docs/dashboard-data.json: committed path exists
 - update-dashboard-data.yml -> docs/dashboard-data.json: committed path exists
 - weekly-readme.yml -> README.md: committed path exists
