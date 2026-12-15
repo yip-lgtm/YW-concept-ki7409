@@ -1,8 +1,8 @@
 {
-  "ts": "2026-12-15T12:07:14.821870+08:00",
+  "ts": "2026-12-15T15:35:40.355089+08:00",
   "ticker": "BTC-USD",
   "h4_bars": 176,
-  "m15_bars": 590,
+  "m15_bars": 607,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
@@ -11,41 +11,10 @@
       "has_levels": false
     },
     "TTrades-L13": {
-      "fired": true,
+      "fired": false,
+      "stage": "C3 not an expansion candle (wick too large)",
       "strategy": "TTrades-L13",
-      "direction": "short",
-      "stage": "C3 continuation order block",
-      "cisd": {
-        "confirmed": true,
-        "opposing_open": 47501.16015625,
-        "series_length": 1,
-        "last_close": 44882.44140625,
-        "reason": "cisd_short"
-      },
-      "order_block": {
-        "ob_high": 45394.98828125,
-        "ob_low": 45136.6015625,
-        "ob_eq": 45265.794921875,
-        "rule": "opposing (bullish) candle confirms HTF wick"
-      },
-      "c2_eq": 45479.4140625,
-      "c2_high": 45871.578125,
-      "c2_low": 45087.25,
-      "c3_high": 45166.51171875,
-      "c3_low": 44882.44140625,
-      "swing_level": 45871.578125,
-      "entry_ref": 44882.44140625,
-      "target_r": 2.0,
-      "has_levels": true,
-      "entry": 44882.44,
-      "sl": 45507.31,
-      "t1": 44257.57,
-      "t2_close": 43871.4,
-      "t3": 43246.54,
-      "risk": 624.87,
-      "sl_basis": "outside continuation order block (L13 \u00a72)",
-      "sl_buffer": 112.32,
-      "atr_h4": 748.81
+      "has_levels": false
     },
     "TTrades-L14": {
       "fired": false,
