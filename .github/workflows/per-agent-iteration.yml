@@ -80,7 +80,7 @@ jobs:
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+      MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY_SUB || secrets.MINIMAX_API_KEY }}
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
@@ -99,7 +99,7 @@ jobs:
       - name: Run LLM iteration (all 11 agents, or one when dispatched with an agent id)
         working-directory: automation
         env:
-          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY_SUB || secrets.MINIMAX_API_KEY }}
         run: |
           AGENT="${{ inputs.agent }}"
           if [ -n "$AGENT" ]; then

@@ -40,7 +40,7 @@ jobs:
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+      MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY_SUB || secrets.MINIMAX_API_KEY }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GITHUB_PAT: ${{ secrets.APEX_PAT }}
     steps:
@@ -91,7 +91,7 @@ jobs:
         if: always()
         working-directory: automation
         env:
-          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY_SUB || secrets.MINIMAX_API_KEY }}
         run: |
           .venv/bin/python scripts/settlement_llm_intervene.py 2>&1 | tee /tmp/llm_intervene_log.txt || true
           echo "--- intervention output ---"
@@ -102,7 +102,7 @@ jobs:
         if: always()
         working-directory: automation
         env:
-          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY_SUB || secrets.MINIMAX_API_KEY }}
         run: |
           .venv/bin/python scripts/rl_iterate.py 2>&1 | tee /tmp/rl_iterate_log.txt || true
           echo "--- learned exit overrides ---"
@@ -121,7 +121,7 @@ jobs:
         id: iterate-all
         working-directory: automation
         env:
-          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY_SUB || secrets.MINIMAX_API_KEY }}
         run: |
           .venv/bin/python scripts/llm_iterate_all.py 2>&1 | tee /tmp/iterate_all_log.txt
 
@@ -154,7 +154,7 @@ jobs:
         id: iterate
         working-directory: automation
         env:
-          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY_SUB || secrets.MINIMAX_API_KEY }}
         run: |
           .venv/bin/python scripts/llm_iterate.py 2>&1 | tee /tmp/iterate_log.txt
 
