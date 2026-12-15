@@ -1,12 +1,14 @@
 {
-  "ts": "2026-12-15T15:35:38.888685+08:00",
+  "ts": "2026-12-15T21:01:16.373010+08:00",
   "ticker": "MGC=F",
-  "h4_bars": 147,
-  "m15_bars": 466,
+  "h4_bars": 148,
+  "m15_bars": 492,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "no C2 closure (sweep+reclaim) on C2",
+      "stage": "no POI",
+      "detail": "C2 [3712, 3733] misses nearest swing 3821 by 87",
+      "direction": "short",
       "strategy": "TTrades-L12",
       "has_levels": false
     },
@@ -18,10 +20,7 @@
     },
     "TTrades-L14": {
       "fired": false,
-      "stage": "no POI",
-      "detail": "C2 [3673, 3706] misses nearest swing 3760 by 55",
-      "direction": "long",
-      "closure": "c2_closure",
+      "stage": "swept but did not close back inside C1 \u2014 continuation, not a closure",
       "strategy": "TTrades-L14",
       "has_levels": false
     }
