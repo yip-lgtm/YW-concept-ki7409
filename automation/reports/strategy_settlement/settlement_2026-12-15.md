@@ -37,7 +37,7 @@ For each agent, over the **14d** rolling window:
 |-------|-------|---|-----|-----|-----|----------------------------|
 | Two-Yang | 5 | 17 | 1.56 | 35.3% | 2.86 | NOT promoted: WR 35.3% ≤ 50.0% | NOT demoted: PF 1.56 > 1.0; RR 2.86 > 1.0 |
 | Stair | 7 | 23 | 1.63 | 43.5% | 2.12 | NOT promoted: WR 43.5% ≤ 50.0% | NOT demoted: PF 1.63 > 1.0; RR 2.12 > 1.0 |
-| CRT | 19 | 33 | 1.64 | 42.4% | 2.23 | NOT promoted: WR 42.4% ≤ 50.0% | NOT demoted: PF 1.64 > 1.0; RR 2.23 > 1.0 |
+| CRT | 19 | 31 | 1.56 | 41.9% | 2.16 | NOT promoted: WR 41.9% ≤ 50.0% | NOT demoted: PF 1.56 > 1.0; RR 2.16 > 1.0 |
 | OCS-BTC-5m | 6 | 18 | 1.03 | 38.9% | 1.62 | NOT promoted: WR 38.9% ≤ 50.0% | NOT demoted: PF 1.03 > 1.0; RR 1.62 > 1.0 |
 
 ## Insufficient data (n<10) (12 agents)
@@ -48,13 +48,13 @@ For each agent, over the **14d** rolling window:
 | RSI-Div | 2 | 2 | need ≥ 10 trades to settle |
 | 50-20-Pullback | 2 | 0 | need ≥ 10 trades to settle |
 | B1 | 1 | 2 | need ≥ 10 trades to settle |
-| B1-3in1 | 1 | 9 | need ≥ 10 trades to settle |
+| B1-3in1 | 1 | 7 | need ≥ 10 trades to settle |
 | Kell-Cycle | 1 | 0 | need ≥ 10 trades to settle |
 | TTrades-Fractal | 2 | 0 | need ≥ 10 trades to settle |
 | TTrades-L12 | 1 | 4 | need ≥ 10 trades to settle |
 | TTrades-L13 | 6 | 9 | need ≥ 10 trades to settle |
 | TTrades-L14 | 2 | 2 | need ≥ 10 trades to settle |
-| Argon-Gold | 1 | 1 | need ≥ 10 trades to settle |
+| Argon-Gold | 1 | 0 | need ≥ 10 trades to settle |
 
 ## Aggregate
 - **Promoted (⬆)**: 0

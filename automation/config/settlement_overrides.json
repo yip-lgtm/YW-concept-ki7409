@@ -2,13 +2,13 @@
   "_meta": {
     "_comment": "Per-agent settlement threshold overrides — managed by settlement_llm_intervene.py. Applied by daily_settlement.py BEFORE computing promote_ok / demote_ok. Currently empty: no agent has been stuck ≥3 consecutive days in the neutral zone yet (needs 3 days of history).",
     "created": "2026-10-07T13:00:00+00:00",
-    "runs": 67,
-    "last_run": "2026-12-15T07:52:05.075123+00:00",
-    "last_applied": 0,
+    "runs": 68,
+    "last_run": "2026-12-15T12:29:59.796314+00:00",
+    "last_applied": 1,
     "last_log": [
       {
         "agent": "CRT",
-        "action": "error"
+        "action": "relax"
       },
       {
         "agent": "Stair",
@@ -84,19 +84,19 @@
     "response_raw": "<think>We need answer exact format JSON? User says REASONING one sentence then JSON, \"JSON only, 唔好其他文字\" contradictory perhaps means exact response with reasoning and JSON, no extra. Need choose thresholds based actual data and strategy nature. Need understand task. Agent B1-3in1 multi-asset combined diversified moderate both. Metrics 7d n=11: PF 1.571, WR .545, RR 1.309. Global thresholds stated PF >1, WR >.5, RR >1, min n≥10. Actually all metrics exceed, but stuck neutral likely strict comparisons maybe threshold and current? User asks recommend per-agent override. Need maybe relax at most two indicators. Current metrics pass global thresholds. Could hold because no need? But stuck due maybe actual hidden promotion rule includes e.g. score/conditions. They explicitly ask per-agent thresh"
   },
   "CRT": {
-    "last_revised": "2026-12-04T22:59:55.279218+00:00",
+    "last_revised": "2026-12-15T12:29:59.796314+00:00",
     "stuck_days_at_revision": 3,
     "action": "relax",
-    "reasoning": "<one sentence> then JSON. \"請用 EXACT format 回覆 (JSON only, 唔好其他文字)\" — but the template includes REASONING line. So output REASONING line + JSON.",
-    "response_raw": "<think>The agent: PF 2.021, WR 39.3%, RR 3.116, n=61. Strategy is high-RR range reversal: WR naturally moderate, RR is the edge.\n\nCurrent thresholds: PF > 1.0, WR > 50%, RR > 1.0, n ≥ 10. n=61 exceeds min_trades, but max n is 50 for thresholds? The threshold range hard limit says n ∈ [5, 50]. min_trades can go down to 5. The actual n is 61, so n constraint is satisfied either way. We can keep min_trades at 10 or lower it to 5. But n=61 already satisfies ≥10, so no need to relax n.\n\nKey conflict: WR threshold 50% vs actual 39.3%. For high-RR range reversal, WR 38-40% is normal. So relax WR to 0.35 (within [0.30,0.70]). PF actual 2.021, threshold 1.0 — passes. But wait, PF threshold can be raised up to 1.50 max. Since PF is high (2.021), we could tighten PF to 1.50 to make the gate more mean",
+    "reasoning": "...",
+    "response_raw": "<think>We need answer exact JSON only, but asks REASONING one sentence then JSON. \"JSON only\" contradiction with format including reasoning text. They explicitly exact format:\nREASONING: ...\n{\n...\n}\nThen says JSON only no other text. Likely should follow exact structure, perhaps reasoning field? But exact format demands label. Need decide. User in Cantonese. Need recommend per-agent thresholds. Data n31, PF1.562, WR41.9, RR2.163. Strategy high-RR range reversal, RR edge, moderate WR normal. Current global thresholds &gt;1 PF, &gt;50 WR, &gt;1 RR, min n10. Agent fails WR only? They say continuous neutral promote/demote. PF and RR exceed thresholds, n sufficient, WR fails. We need maybe relax WR and perhaps RR threshold? Need create sensible thresholds bounded. To promote now, thresholds mus",
     "overrides": {
-      "min_PF": 1.5,
-      "min_WR": 0.35,
-      "min_RR": 1.5,
-      "min_trades": 10
+      "min_PF": 1.2,
+      "min_WR": 0.4,
+      "min_RR": 1.8,
+      "min_trades": 20
     },
     "relaxed_count": 1,
-    "tightened_count": 2
+    "tightened_count": 3
   },
   "H-Pattern": {
     "last_revised": "2026-12-10T06:08:23.974160+00:00",

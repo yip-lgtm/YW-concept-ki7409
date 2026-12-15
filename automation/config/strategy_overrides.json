@@ -2,41 +2,44 @@
   "_meta": {
     "_comment": "Live strategy param overrides — written by param_optimizer.py, read by live_scan.py at import. Auto-optimization output (weight/min_strength/resample_tf per strategy).",
     "created": "2026-10-07T13:30:00+00:00",
-    "applications": 57,
-    "last_run": "2026-12-15T07:53:13.758695+00:00",
+    "applications": 60,
+    "last_run": "2026-12-15T12:31:41.083001+00:00",
     "note": "Empty = all strategies use live_scan.py hardcoded defaults. 2026-10-07: weight became LIVE config (was dead) — see param_optimizer.py.",
-    "last_source": "iteration_all_20261215_155215.json",
-    "last_applied_n": 0,
-    "last_rejected_n": 11,
+    "last_source": "iteration_all_20261215_203022.json",
+    "last_applied_n": 3,
+    "last_rejected_n": 1,
     "last_log": [
-      "  yw-two-yang: ERROR HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"077024af26aacc8512292de63f62ff86\"}\n",
-      "  yw-h-pattern: ERROR HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"077024afed29e75f087aaba459528769\"}\n",
-      "  yw-kell-cycle: ERROR HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"077024af28f31f7994de699443c16495\"}\n",
-      "  yw-3-pushes: ERROR HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"077024af2e1ce987a7596967dcd5f68a\"}\n",
-      "  yw-50-20-pullback: ERROR HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"077024af7d08b6b39b6f8f7c7f0f660e\"}\n",
-      "  yw-crt: ERROR HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"077024afcfcb36ad70a57cead5daabc2\"}\n",
-      "  yw-rsi-div: ERROR HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"077024afbec74907d7affbe908e9cce2\"}\n",
-      "  yw-stair-pattern: ERROR HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"077024af7f6cd25764c9cf06df5e36c0\"}\n",
-      "  ocs-btc-5m: ERROR HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"077024afa955ac5f8c228ce1ef93c828\"}\n",
-      "  yw-b1: ERROR HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"077024af00fbb33bb13feae9a3ccda74\"}\n",
-      "  yw-argon-gold: ERROR HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"077024afd1a404adbbb3d26d4a49bd2d\"}\n"
+      "  OCS-BTC-5m: SKIP grade=D (LLM has no useful suggestion; live n=0)",
+      "  50-20-Pullback: SKIP grade=D (LLM has no useful suggestion; live n=1015)",
+      "  Kell-Cycle: grade=C accepted via high-conf+sample path (conf=84, n=194)",
+      "  Kell-Cycle: APPLY [C/84] weight 0.65→0.7",
+      "  RSI-Div: APPLY [B/84] weight 0.65→0.75",
+      "  CRT: APPLY [B/68] weight 1.25→1.0",
+      "  B1: grade=C accepted via high-conf+sample path (conf=86, n=28)",
+      "  B1: no change (grade=C conf=86 — proposed values already active)",
+      "  yw-argon-gold: no live_scan mapping (id=argon-gold)",
+      "  H-Pattern: SKIP grade=D (LLM has no useful suggestion; live n=192)",
+      "  Two-Yang: SKIP grade=D (LLM has no useful suggestion; live n=323)",
+      "  3-Pushes: no change (grade=B conf=80 — proposed values already active)",
+      "  Stair: grade=C accepted via high-conf+sample path (conf=84, n=478)",
+      "  Stair: no change (grade=C conf=84 — proposed values already active)"
     ]
   },
   "RSI-Div": {
-    "weight": 0.65,
+    "weight": 0.75,
     "resample_tf": "15min",
-    "last_applied": "2026-12-10T04:25:48.601169+00:00",
+    "last_applied": "2026-12-15T12:31:41.083001+00:00",
     "grade": "B",
-    "confidence": 88,
-    "reason": "PF及樣本理想，但盈利高度集中BTC",
-    "source_iteration": "iteration_all_20261210_122445.json",
+    "confidence": 84,
+    "reason": "PF 1.60、整體+56R表現正，但盈利集中BTC，其他市場驗證不足。",
+    "source_iteration": "iteration_all_20261215_203022.json",
     "changes": {
       "weight": {
-        "from": 0.85,
-        "to": 0.65
+        "from": 0.65,
+        "to": 0.75
       }
     },
-    "applications": 13,
+    "applications": 14,
     "history": [
       {
         "date": "2026-10-17T18:10:36.458503+00:00",
@@ -142,6 +145,14 @@
         "changes": {
           "weight": 0.65
         }
+      },
+      {
+        "date": "2026-12-15T12:31:41.083001+00:00",
+        "grade": "B",
+        "confidence": 84,
+        "changes": {
+          "weight": 0.75
+        }
       }
     ]
   },
@@ -245,20 +256,20 @@
     ]
   },
   "Kell-Cycle": {
-    "weight": 0.65,
+    "weight": 0.7,
     "resample_tf": "15min",
-    "last_applied": "2026-12-10T04:25:48.601169+00:00",
+    "last_applied": "2026-12-15T12:31:41.083001+00:00",
     "grade": "C",
     "confidence": 84,
-    "reason": "194單樣本足且正R，但PF僅1.08，優勢偏薄",
-    "source_iteration": "iteration_all_20261210_122445.json",
+    "reason": "樣本充足但PF僅1.08，MGC及MES拖累明顯",
+    "source_iteration": "iteration_all_20261215_203022.json",
     "changes": {
       "weight": {
-        "from": 0.7,
-        "to": 0.65
+        "from": 0.65,
+        "to": 0.7
       }
     },
-    "applications": 9,
+    "applications": 10,
     "history": [
       {
         "date": "2026-10-20T12:03:43.790019+00:00",
@@ -332,28 +343,32 @@
         "changes": {
           "weight": 0.65
         }
+      },
+      {
+        "date": "2026-12-15T12:31:41.083001+00:00",
+        "grade": "C",
+        "confidence": 84,
+        "changes": {
+          "weight": 0.7
+        }
       }
     ]
   },
   "CRT": {
-    "weight": 1.25,
+    "weight": 1.0,
     "resample_tf": "",
-    "last_applied": "2026-12-09T01:42:49.914039+00:00",
+    "last_applied": "2026-12-15T12:31:41.083001+00:00",
     "grade": "B",
     "confidence": 68,
-    "reason": "PF 1.11偏低但R正，M2K拖累整體，需降目標提PF",
-    "source_iteration": "iteration_all_20261209_094111.json",
+    "reason": "期望值為正但PF僅1.11,M2K拖累明顯",
+    "source_iteration": "iteration_all_20261215_203022.json",
     "changes": {
       "weight": {
-        "from": 1.0,
-        "to": 1.25
-      },
-      "resample_tf": {
-        "from": "15min",
-        "to": ""
+        "from": 1.25,
+        "to": 1.0
       }
     },
-    "applications": 9,
+    "applications": 10,
     "history": [
       {
         "date": "2026-10-20T20:47:36.199367+00:00",
@@ -429,6 +444,14 @@
         "changes": {
           "weight": 1.25,
           "resample_tf": ""
+        }
+      },
+      {
+        "date": "2026-12-15T12:31:41.083001+00:00",
+        "grade": "B",
+        "confidence": 68,
+        "changes": {
+          "weight": 1.0
         }
       }
     ]
