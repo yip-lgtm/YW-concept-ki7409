@@ -1,0 +1,285 @@
+{
+  "date_hkt": "2026-12-15",
+  "date_ymd": "20261215",
+  "generated_at_hkt": "2026-12-15 19:50:10 HKT",
+  "repo": "/home/runner/work/YW-concept-ki7409/YW-concept-ki7409",
+  "account": "PAAPEX…091",
+  "equity": {
+    "equity_start": null,
+    "equity_end": null,
+    "open_pl": null,
+    "working_count": null,
+    "day_pnl": -200.0,
+    "dd_amount": -200.0,
+    "dd_vs": "day_start",
+    "dd_limit_usd": -100.0,
+    "dd_hold": true,
+    "pnl_source": "paper_allowlisted_pnl_fallback",
+    "account": "PAAPEX…091",
+    "session_high_equity": null
+  },
+  "dd_hold": true,
+  "dd_state": {
+    "dd": "held",
+    "dd_hold": true,
+    "held_at_hkt": "2026-12-15 19:50 HKT",
+    "date": "2026-12-15",
+    "day_pnl": -200.0,
+    "dd_amount": -200.0,
+    "dd_vs": "day_start",
+    "dd_limit_usd": -100.0,
+    "reason": "day DD -200.0 <= -100.0 (vs day_start)",
+    "unlock": "next HKT session settlement if day_pnl > limit, or operator --clear-hold / set dd=unlocked",
+    "no_new_entries": true,
+    "account": "PAAPEX…091",
+    "path": "automation/state/ops_dd_hold.json"
+  },
+  "dd_state_path": "automation/state/ops_dd_hold.json",
+  "dd_limit_usd": -100.0,
+  "tp_limit_usd": 300.0,
+  "fills": {
+    "n_fills_total": 3,
+    "n_allowlisted": 2,
+    "n_non_allowlisted": 1,
+    "pnl_allowlisted_usd": -200.0,
+    "pnl_all_sources_usd": -38.2,
+    "by_strategy": {
+      "stair": {
+        "n": 2,
+        "pnl": -200.0,
+        "wins": 0,
+        "losses": 2
+      }
+    },
+    "rows": [
+      {
+        "source": "paper_live_scan",
+        "strategy": "Stair",
+        "ticker": "MGC=F",
+        "side": "short",
+        "qty": 1,
+        "pnl_usd": -100.0,
+        "R_multiple": -1.0,
+        "exit_level": "SL",
+        "grade": "A",
+        "status": "closed",
+        "signal_id": "Stair|MGC=F|2026-12-15T00:16:06.162380+00:00",
+        "allowlisted": true
+      },
+      {
+        "source": "paper_live_scan",
+        "strategy": "Stair",
+        "ticker": "GC=F",
+        "side": "short",
+        "qty": 1,
+        "pnl_usd": -100.0,
+        "R_multiple": -1.0,
+        "exit_level": "SL",
+        "grade": "A",
+        "status": "closed",
+        "signal_id": "Stair|GC=F|2026-12-15T00:16:06.162380+00:00",
+        "allowlisted": true
+      },
+      {
+        "source": "paper_live_scan",
+        "strategy": "OCS-BTC-5m",
+        "ticker": "BTC-USD",
+        "side": "short",
+        "qty": 1,
+        "pnl_usd": 161.8,
+        "R_multiple": 1.618,
+        "exit_level": "T2",
+        "grade": "B",
+        "status": "closed",
+        "signal_id": "OCS-BTC-5m|BTC-USD|2026-12-15T02:46:40.557942+00:00",
+        "allowlisted": false
+      }
+    ]
+  },
+  "signals": {
+    "n_allowlisted": 5,
+    "n_gated": 3,
+    "n_fired_or_ungated": 2,
+    "by_strategy": {
+      "crt": {
+        "n": 2,
+        "gated": 2,
+        "fired": 0
+      },
+      "stair": {
+        "n": 3,
+        "gated": 1,
+        "fired": 2
+      }
+    },
+    "outcomes_tail": [
+      {
+        "strategy": "Stair",
+        "ticker": "MGC=F",
+        "grade": "A",
+        "direction": "short",
+        "gate_skip": null,
+        "gate_blocked": false,
+        "confidence": 99
+      },
+      {
+        "strategy": "Stair",
+        "ticker": "GC=F",
+        "grade": "A",
+        "direction": "short",
+        "gate_skip": null,
+        "gate_blocked": false,
+        "confidence": 101
+      },
+      {
+        "strategy": "CRT",
+        "ticker": "MGC=F",
+        "grade": "A",
+        "direction": "bearish",
+        "gate_skip": "CRT chasing: distance_from_mss=0.34×range (> 0.3); entry too far from MSS",
+        "gate_blocked": true,
+        "confidence": 109
+      },
+      {
+        "strategy": "CRT",
+        "ticker": "MNQ=F",
+        "grade": "A",
+        "direction": "bearish",
+        "gate_skip": "CRT chasing: distance_from_mss=0.38×range (> 0.3); entry too far from MSS",
+        "gate_blocked": true,
+        "confidence": 109
+      },
+      {
+        "strategy": "Stair",
+        "ticker": "BTC-USD",
+        "grade": "A",
+        "direction": "short",
+        "gate_skip": "Stair ban ticker BTC-USD: 7-day live loss (BTC -$210 net + overnight; MES -$11 no winners)",
+        "gate_blocked": true,
+        "confidence": 103
+      }
+    ]
+  },
+  "llm": {
+    "llm_status": "ok",
+    "scientist_invoked": true,
+    "returncode": 0,
+    "stdout_tail": "D conf=0 → auto_apply=False\n    Diagnosis: INSUFFICIENT DATA\nREASON: Restore signal logging and collect fresh MNQ=F trades \n    LLM: grade=A conf=88 → auto_apply=False\n    Diagnosis: Grade B signals are the main drag, contributing -4.76R while grade A contributes\n    [FALLBACK] D conf=0\n    LLM: grade=D conf=0 → auto_apply=False\n    Diagnosis: [Rule-based - LLM unavailable] Underperf: PF=0.49 WR=32.8% R=-26.3\n    [FALLBACK] D conf=0\n    LLM: grade=D conf=0 → auto_apply=False\n    Diagnosis: [Rule-based - LLM unavailable] Underperf: PF=0.47 WR=32.2% R=-39.8\n    [FALLBACK] D conf=0\n    LLM: grade=D conf=0 → auto_apply=False\n    Diagnosis: [Rule-based - LLM unavailable] Underperf: PF=0.45 WR=31.3% R=-33.1\n    [FALLBACK] D conf=0\n    LLM: grade=D conf=0 → auto_apply=False\n    Diagnosis: [Rule-based - LLM unavailable] Underperf: PF=0.64 WR=39.1% R=+83.7\n    [FALLBACK] B conf=65\n    LLM: grade=B conf=65 → auto_apply=False\n    Diagnosis: [Rule-based - LLM unavailable] Decent: PF=1.00 WR=50.0% R=+56.0\n    [FALLBACK] D conf=0\n    LLM: grade=D conf=0 → auto_apply=False\n    Diagnosis: [Rule-based - LLM unavailable] Underperf: PF=0.57 WR=36.4% R=+5.7\n\n[scientist] Saved: /home/runner/work/YW-concept-ki7409/YW-concept-ki7409/automation/reports/strategy_ranking/iterations/iteration_scientist_20261215_195001.json\n[scientist] Markdown: /home/runner/work/YW-concept-ki7409/YW-concept-ki7409/automation/reports/strategy_ranking/iterations/iteration_scientist_20261215_195001.md\n[scientist] TG: 200\n",
+    "stderr_tail": "",
+    "latest_report": "automation/reports/strategy_ranking/iterations/iteration_scientist_20261215_195001.json"
+  },
+  "drift_flags": [],
+  "ops_lessons": [
+    "Never treat Order Ticket Limit as sim last (MBT 83660 false OUT_OF_GATE) — use chart/DOM/explicit last.",
+    "Bracket SL/TP: prefer paper-anchored absolute levels vs fill-offset when fill ≠ paper; flag drift.",
+    "Handoff text must say QTY=1 Bracket (NOT Group QTY20). Ops-only Tradovate; A皮 coordinates.",
+    "Live allowlist only: 50-20-Pullback, CRT, Stair, H-Pattern.",
+    "Envelope defaults: −$100 DD hold / +$300 TP (historical). Change only with explicit user choice."
+  ],
+  "ops_briefing": [
+    "Settlement 2026-12-15 HKT · PAAPEX…091 · day P/L $-200.00 (src=paper_allowlisted_pnl_fallback) · DD -200.00 vs limit -100.0",
+    "⛔ DD HOLD active — no new entries (state: automation/state/ops_dd_hold.json). Tell Trading desk once. Unlock next session or --clear-hold.",
+    "Allowlist fills: n=2 pnl=$-200.00; signals allow n=5 gated=3",
+    "By strategy — stair: n=2 pnl=$-200.0",
+    "Policy: QTY=1 Bracket only (NOT Group QTY20); never use Order Ticket Limit as sim last.",
+    "LLM Scientist ran OK; report=automation/reports/strategy_ranking/iterations/iteration_scientist_20261215_195001.json",
+    "Never re-handoff stale/gated/null-position signals; stay quiet if nothing changed."
+  ],
+  "live_scan": {
+    "live_dir": "/home/runner/work/YW-concept-ki7409/YW-concept-ki7409/automation/reports/live_scan",
+    "n_positions": 1,
+    "positions": [
+      {
+        "signal_id": "OCS-BTC-5m|BTC-USD|2026-12-15T07:49:37.347515+00:00",
+        "strategy": "OCS-BTC-5m",
+        "ticker": "BTC-USD",
+        "direction": "long",
+        "grade": "A",
+        "entry": 44279.44921875,
+        "entry_time": "2026-12-15T07:49:37.347515+00:00",
+        "atr": 168.69224330357142,
+        "confidence": 100,
+        "reason": "OCS vote=7 conf=1.00 layer=0.07",
+        "sl": 44009.541629464286,
+        "t1": 44549.356808035714,
+        "t2": 44716.15969821429,
+        "t3": 44986.0672875,
+        "t4": 45255.974876785716,
+        "t5": 45628.98716517857,
+        "sl_dist": 269.90758928571427,
+        "units": 0.370497,
+        "usd_per_point": 1.0,
+        "risk_usd": 100.0,
+        "t2_r": 1.618,
+        "t1_r": 1.0,
+        "breakeven_at_r": 0.0,
+        "partial_at_r": 0.0,
+        "exit_arm": "CONTROL",
+        "status": "open"
+      }
+    ],
+    "heartbeat_ts": "2026-12-15T07:49:37.347515+00:00",
+    "heartbeat": {
+      "timestamp": "2026-12-15T07:49:37.347515+00:00",
+      "n_detections": 54,
+      "n_signals": 11,
+      "n_errors": 0,
+      "n_fired": 1,
+      "n_gated": 0,
+      "n_pre_gate": 1,
+      "circuit_breaker": {
+        "consecutive_good_scans": 76,
+        "open": false,
+        "opened_at": "2026-11-01T23:05:44.450017+00:00",
+        "until": "2026-11-03T04:30:36.181821+00:00",
+        "reason": "analyst charts_failed/charts_total = 30/30 = 100%",
+        "cleared_at": "2026-11-03T05:20:00+00:00",
+        "cleared_reason": "manual: six dependency added (mplfinance needs six.moves); charts verified 5/5 OK on clean venv"
+      },
+      "elapsed_sec": 26.5,
+      "tickers": [
+        "MNQ=F",
+        "MES=F",
+        "M2K=F",
+        "MGC=F",
+        "GC=F",
+        "BTC-USD"
+      ],
+      "llm": {
+        "attempts": 6,
+        "success": 0,
+        "failures": 6,
+        "ok": false,
+        "last_error": "HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"0770241310f7189ced8869de0b1461c3\"}"
+      },
+      "pending": {
+        "enqueued": 6,
+        "carried_in": 3,
+        "replayed": 2,
+        "expired": 0,
+        "drift": 0,
+        "kept": 0,
+        "dedup": 1,
+        "still_queued": 0
+      }
+    },
+    "circuit_breaker": {
+      "consecutive_good_scans": 76,
+      "open": false,
+      "opened_at": "2026-11-01T23:05:44.450017+00:00",
+      "until": "2026-11-03T04:30:36.181821+00:00",
+      "reason": "analyst charts_failed/charts_total = 30/30 = 100%",
+      "cleared_at": "2026-11-03T05:20:00+00:00",
+      "cleared_reason": "manual: six dependency added (mplfinance needs six.moves); charts verified 5/5 OK on clean venv"
+    },
+    "n_day_trades": 3,
+    "n_day_signals": 8
+  },
+  "allowlist": [
+    "50-20-Pullback",
+    "CRT",
+    "Stair",
+    "H-Pattern"
+  ],
+  "book_path": null
+}
