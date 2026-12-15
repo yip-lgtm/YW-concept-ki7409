@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-15T02:51:37.499446+00:00",
+  "generated_at": "2026-12-15T04:09:06.206027+00:00",
   "shadow_only": true,
   "note": "Paper comparison. The live system traded every signal it gated through; this ledger only records what a bandit would have done with the same signals.",
-  "n_intents": 14,
-  "n_resolved": 9,
+  "n_intents": 15,
+  "n_resolved": 10,
   "n_open": 1,
   "n_blocked_unresolved": 4,
   "active_policy": "hier_ts",
@@ -32,21 +32,21 @@
       }
     },
     "take_all": {
-      "n": 9,
-      "net_pnl_usd": 40.4,
-      "net_r": 0.404,
-      "win_rate": 33.3,
-      "avg_net_r": 0.0449,
+      "n": 10,
+      "net_pnl_usd": 197.2,
+      "net_r": 1.972,
+      "win_rate": 40.0,
+      "avg_net_r": 0.1972,
       "max_drawdown_usd": 315.0,
-      "profit_factor": 1.06,
-      "best_day_share": 4.9158,
+      "profit_factor": 1.31,
+      "best_day_share": 1.0071,
       "days": {
         "2026-12-13": 156.8,
         "2026-12-14": 198.6,
-        "2026-12-15": -315.0
+        "2026-12-15": -158.2
       },
       "exit_levels": {
-        "T2": 3,
+        "T2": 4,
         "SL": 6
       }
     },
@@ -69,7 +69,7 @@
       }
     }
   },
-  "take_rate": 0.7778,
+  "take_rate": 0.7,
   "per_strategy": {
     "H-Pattern": {
       "n_resolved": 1,
@@ -79,11 +79,11 @@
       "net_r": -1.05
     },
     "OCS-BTC-5m": {
-      "n_resolved": 2,
+      "n_resolved": 3,
       "n_bandit_taken": 1,
-      "net_pnl_usd": -210.0,
+      "net_pnl_usd": -53.2,
       "bandit_net_pnl_usd": -105.0,
-      "net_r": -2.1
+      "net_r": -0.532
     },
     "Stair": {
       "n_resolved": 4,
@@ -119,11 +119,11 @@
       "n_bandit_taken": 0
     },
     "OCS-BTC-5m": {
-      "n_resolved": 2,
+      "n_resolved": 3,
       "n_bandit_taken": 1,
-      "net_pnl_usd": -210.0,
+      "net_pnl_usd": -53.2,
       "bandit_net_pnl_usd": -105.0,
-      "net_r": -2.1
+      "net_r": -0.532
     },
     "TTrades": {
       "n_resolved": 0,
@@ -139,22 +139,22 @@
   "context_coverage": {
     "atr_pct": {
       "n_measured": 13,
-      "n_total": 14,
-      "pct": 92.9
+      "n_total": 15,
+      "pct": 86.7
     },
     "dxy_dir": {
-      "n_measured": 12,
-      "n_total": 14,
-      "pct": 85.7
+      "n_measured": 13,
+      "n_total": 15,
+      "pct": 86.7
     },
     "htf_flow": {
       "n_measured": 0,
-      "n_total": 14,
+      "n_total": 15,
       "pct": 0.0
     },
     "red_green": {
       "n_measured": 0,
-      "n_total": 14,
+      "n_total": 15,
       "pct": 0.0
     }
   },
