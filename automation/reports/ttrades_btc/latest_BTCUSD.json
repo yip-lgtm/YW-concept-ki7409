@@ -1,35 +1,35 @@
 {
-  "ts": "2026-12-16T06:49:59.916112-05:00",
+  "ts": "2026-12-16T09:39:50.743763-05:00",
   "ticker": "BTC-USD",
   "strategy": "TTrades-Fractal",
   "swing_type": "C2",
-  "side": "bearish",
+  "side": "bullish",
   "swing": {
     "type": "c2_closure",
-    "side": "bearish",
-    "c2_high": 45165.69140625,
-    "c2_low": 43863.37890625,
-    "c2_close": 44509.94921875,
-    "c2_eq": 44514.53515625,
-    "c3_close": 43881.4609375,
-    "swing_level": 45165.69140625,
-    "direction": "short"
+    "side": "bullish",
+    "c2_high": 44529.7890625,
+    "c2_low": 43404.96875,
+    "c2_close": 43915.0,
+    "c2_eq": 43967.37890625,
+    "c3_close": 43440.140625,
+    "swing_level": 43404.96875,
+    "direction": "long"
   },
   "cisd": {
-    "confirmed": true,
-    "opposing_open": 49162.41015625,
-    "series_length": 1,
-    "last_close": 43881.4609375,
-    "reason": "cisd_short"
+    "confirmed": false,
+    "opposing_open": 50428.69921875,
+    "series_length": 7,
+    "last_close": 43440.140625,
+    "reason": "no break"
   },
-  "eq_respected": true,
+  "eq_respected": false,
   "d1_trend": {
-    "aligned": true,
+    "aligned": false,
     "trend": "downtrend",
-    "d1_close": 43881.4609375,
-    "d1_ema50": 59382.21109425125,
-    "d1_ema20": 50447.92103634481,
-    "reason": "D1 downtrend"
+    "d1_close": 43440.140625,
+    "d1_ema50": 59364.904415329685,
+    "d1_ema20": 50405.890530392426,
+    "reason": "D1 downtrend (counter-trend)"
   },
   "weekly_profile": {
     "profile": "unknown",
@@ -38,14 +38,14 @@
   },
   "daily_profile": {
     "london_expanded": true,
-    "london_range": 1123.20703125,
+    "london_range": 1305.16015625,
     "skip_ny": true
   },
   "account_size": 247000,
   "risk_pct": 0.0025,
   "risk_amount": 617.5,
   "actionable": false,
-  "reason": "London expanded (skip NY)",
+  "reason": "CISD not confirmed; EQ not respected; D1 counter-trend (downtrend); London expanded (skip NY)",
   "paper_mode": true,
   "trade_mode": "paper",
   "paper_reason": "no paper trade history (default paper)"
