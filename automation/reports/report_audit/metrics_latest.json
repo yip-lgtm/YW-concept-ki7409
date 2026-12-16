@@ -1,21 +1,12 @@
 {
-  "generated_at": "2026-12-14T23:04:13.907944+00:00",
-  "generated_at_hkt": "2026-12-15 07:04 HKT",
+  "generated_at": "2026-12-16T01:26:24.976654+00:00",
+  "generated_at_hkt": "2026-12-16 09:26 HKT",
   "counts": {
-    "red": 7,
+    "red": 9,
     "amber": 13,
-    "ok": 21
+    "ok": 19
   },
   "findings": [
-    {
-      "family": "ranking_24h",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "Stair MGC=F",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
     {
       "family": "ranking_24h",
       "check": "row metrics",
@@ -26,10 +17,10 @@
       "detail": ""
     },
     {
-      "family": "ranking_daily",
+      "family": "ranking_24h",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "CRT (crt)",
+      "subject": "RSI-Div MES=F",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -37,11 +28,11 @@
     {
       "family": "ranking_daily",
       "check": "row metrics",
-      "severity": "ok",
-      "subject": "兩陽夾一陰 (two-yang)",
-      "expected": "",
-      "actual": "",
-      "detail": ""
+      "severity": "red",
+      "subject": "CRT (crt)",
+      "expected": "a prefix reproducing n_trades=63, wins=22, losses=41, win_rate=0.3492, profit_factor=1.716, total_R=20.034, total_pnl_usd=2003.4, rr_ratio=3.197",
+      "actual": "no prefix of the trade log reproduces this row",
+      "detail": "the numbers cannot be produced from the trade log at all"
     },
     {
       "family": "ranking_daily",
@@ -57,7 +48,7 @@
       "check": "row metrics",
       "severity": "red",
       "subject": "OCS BTC 5m (ocs-btc)",
-      "expected": "a prefix reproducing n_trades=22, wins=8, losses=14, win_rate=0.3636, profit_factor=0.925, total_R=-1.056, total_pnl_usd=-744.94, rr_ratio=1.618",
+      "expected": "a prefix reproducing n_trades=24, wins=9, losses=15, win_rate=0.375, profit_factor=0.971, total_R=-0.438, total_pnl_usd=-600.72, rr_ratio=1.618",
       "actual": "no prefix of the trade log reproduces this row",
       "detail": "the numbers cannot be produced from the trade log at all"
     },
@@ -66,15 +57,6 @@
       "check": "row metrics",
       "severity": "ok",
       "subject": "RSI Divergence (rsi-div)",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_daily",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "TTrades L12 (ttrades-l12)",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -101,6 +83,15 @@
       "family": "ranking_daily",
       "check": "row metrics",
       "severity": "ok",
+      "subject": "TTrades L12 (ttrades-l12)",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "ranking_daily",
+      "check": "row metrics",
+      "severity": "ok",
       "subject": "TTrades Fractal (ttrades-fractal)",
       "expected": "",
       "actual": "",
@@ -114,6 +105,15 @@
       "expected": "",
       "actual": "",
       "detail": ""
+    },
+    {
+      "family": "ranking_daily",
+      "check": "row metrics",
+      "severity": "red",
+      "subject": "兩陽夾一陰 (two-yang)",
+      "expected": "a prefix reproducing n_trades=19, wins=7, losses=12, win_rate=0.3684, profit_factor=1.566, total_R=5.09, total_pnl_usd=509.0, rr_ratio=2.684",
+      "actual": "no prefix of the trade log reproduces this row",
+      "detail": "the numbers cannot be produced from the trade log at all"
     },
     {
       "family": "ranking_daily",
