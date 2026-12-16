@@ -32,15 +32,16 @@ For each agent, over the **14d** rolling window:
 | Agent | Old → New | n | PF | WR | RR | Reason |
 |-------|-----------|---|-----|-----|-----|--------|
 
-## Held (n≥10, mixed signals — stays flat) (4 agents)
+## Held (n≥10, mixed signals — stays flat) (5 agents)
 | Agent | Level | n | PF | WR | RR | Why not promoted / demoted |
 |-------|-------|---|-----|-----|-----|----------------------------|
 | Two-Yang | 5 | 16 | 1.78 | 37.5% | 2.97 | NOT promoted: WR 37.5% ≤ 50.0% | NOT demoted: PF 1.78 > 1.0; RR 2.97 > 1.0 |
 | Stair | 7 | 24 | 1.83 | 45.8% | 2.16 | NOT promoted: WR 45.8% ≤ 50.0% | NOT demoted: PF 1.83 > 1.0; RR 2.16 > 1.0 |
 | CRT | 19 | 31 | 1.56 | 41.9% | 2.16 | NOT promoted: WR 41.9% ≤ 50.0% | NOT demoted: PF 1.56 > 1.0; RR 2.16 > 1.0 |
 | OCS-BTC-5m | 6 | 19 | 0.94 | 36.8% | 1.62 | NOT promoted: PF 0.94 ≤ 1.0; WR 36.8% ≤ 50.0% | NOT demoted: RR 1.62 > 1.0 |
+| TTrades-L13 | 6 | 10 | 10.00 | 100.0% | 10.00 | NOT promoted: — | NOT demoted: PF 10.00 > 1.0; WR 100.0% > 50.0%; RR 10.00 > 1.0 |
 
-## Insufficient data (n<10) (12 agents)
+## Insufficient data (n<10) (11 agents)
 | Agent | Level | n | Note |
 |-------|-------|---|------|
 | H-Pattern | 6 | 9 | need ≥ 10 trades to settle |
@@ -52,13 +53,12 @@ For each agent, over the **14d** rolling window:
 | Kell-Cycle | 1 | 0 | need ≥ 10 trades to settle |
 | TTrades-Fractal | 2 | 0 | need ≥ 10 trades to settle |
 | TTrades-L12 | 1 | 4 | need ≥ 10 trades to settle |
-| TTrades-L13 | 6 | 9 | need ≥ 10 trades to settle |
 | TTrades-L14 | 2 | 2 | need ≥ 10 trades to settle |
 | Argon-Gold | 1 | 0 | need ≥ 10 trades to settle |
 
 ## Aggregate
 - **Promoted (⬆)**: 0
 - **Demoted (⬇)**: 0
-- **Held (flat)**: 4
-- **Insufficient data**: 12
+- **Held (flat)**: 5
+- **Insufficient data**: 11
 - **Total evaluated**: 16
