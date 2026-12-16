@@ -1,58 +1,26 @@
 {
-  "ts": "2026-12-17T03:53:31.472012+08:00",
+  "ts": "2026-12-17T04:30:46.112489+08:00",
   "ticker": "BTC-USD",
-  "h4_bars": 179,
-  "m15_bars": 656,
+  "h4_bars": 180,
+  "m15_bars": 659,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "no C2 closure (sweep+reclaim) on C2",
+      "stage": "no POI",
+      "detail": "C2 [42485, 43804] misses nearest swing 46806 by 3002",
+      "direction": "long",
       "strategy": "TTrades-L12",
       "has_levels": false
     },
     "TTrades-L13": {
-      "fired": true,
+      "fired": false,
+      "stage": "C3 not an expansion candle (wick too large)",
       "strategy": "TTrades-L13",
-      "direction": "short",
-      "stage": "C3 continuation order block",
-      "cisd": {
-        "confirmed": true,
-        "opposing_open": 49142.12109375,
-        "series_length": 2,
-        "last_close": 43715.23046875,
-        "reason": "cisd_short"
-      },
-      "order_block": {
-        "ob_high": 43799.26171875,
-        "ob_low": 43563.6015625,
-        "ob_eq": 43681.431640625,
-        "rule": "opposing (bullish) candle confirms HTF wick"
-      },
-      "c2_eq": 43489.404296875,
-      "c2_high": 44361.80859375,
-      "c2_low": 42617.0,
-      "c3_high": 43799.26171875,
-      "c3_low": 42485.359375,
-      "swing_level": 44361.80859375,
-      "entry_ref": 43715.23046875,
-      "target_r": 2.0,
-      "has_levels": true,
-      "entry": 43715.23,
-      "sl": 43987.69,
-      "t1": 43442.78,
-      "t2_close": 43274.4,
-      "t3": 43001.94,
-      "risk": 272.45,
-      "sl_basis": "outside continuation order block (L13 \u00a72)",
-      "sl_buffer": 188.42,
-      "atr_h4": 1256.16
+      "has_levels": false
     },
     "TTrades-L14": {
       "fired": false,
-      "stage": "no POI",
-      "detail": "C2 [43405, 44530] misses nearest swing 46803 by 2273",
-      "direction": "long",
-      "closure": "c2_closure",
+      "stage": "swept but did not close back inside C1 \u2014 continuation, not a closure",
       "strategy": "TTrades-L14",
       "has_levels": false
     }
