@@ -1,23 +1,23 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-17T00:37:30.974239+00:00
+- Generated: 2026-12-17T01:19:15.829613+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 40 | resolved: 31 | still open: 1 | blocked before paper: 8
-- Active policy: hier_ts | bandit take rate: 0.6774
+- Intents: 41 | resolved: 32 | still open: 1 | blocked before paper: 8
+- Active policy: hier_ts | bandit take rate: 0.6562
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
 | bandit | 21 | 589.40 USD | +5.89 | 42.9% | 430.00 | 1.56 | 78.96% |
-| take_all | 31 | 263.00 USD | +2.63 | 35.5% | 651.40 | 1.15 | 137.03% |
+| take_all | 32 | 258.00 USD | +2.58 | 34.4% | 651.40 | 1.15 | 139.69% |
 | crt_stair_only | 5 | 560.40 USD | +5.60 | 60.0% | 210.00 | 3.67 | 91.65% |
 
 ## Per strategy
 
 | strategy | resolved | bandit taken | all net P/L | bandit net P/L | net R |
 |---|---|---|---|---|---|
-| B1-3in1 | 4 | 3 | 80.00 | 85.00 | +0.80 |
+| B1-3in1 | 5 | 3 | 75.00 | 85.00 | +0.75 |
 | H-Pattern | 2 | 0 | -110.00 | 0.00 | -1.10 |
 | OCS-BTC-5m | 7 | 3 | -211.40 | -53.20 | -2.11 |
 | RSI-Div | 1 | 1 | 156.80 | 156.80 | +1.57 |
@@ -31,24 +31,24 @@
 | strategy | resolved | bandit taken | net P/L |
 |---|---|---|---|
 | B1 | 0 | 0 | 0.00 |
-| B1-3in1 | 4 | 3 | 80.00 |
+| B1-3in1 | 5 | 3 | 75.00 |
 | OCS-BTC-5m | 7 | 3 | -211.40 |
 | TTrades | 0 | 0 | 0.00 |
 | Argon-Gold | 0 | 0 | 0.00 |
 
 ## Reconciliation against the live book
 
-- Matched signals: 25
+- Matched signals: 27
 - Mismatched: 0
 
 ## Context features measured
 
-- atr_pct: 35/40 (87.5%)
-- dxy_dir: 38/40 (95.0%)
-- htf_flow: 0/40 (0.0%)
-- red_green: 0/40 (0.0%)
+- atr_pct: 36/41 (87.8%)
+- dxy_dir: 39/41 (95.1%)
+- htf_flow: 0/41 (0.0%)
+- red_green: 0/41 (0.0%)
 
 ## Apex buffer
 
-- PAAPEX…091: buffer 0.00 USD left, day P/L -338.20, hold=False
+- PAAPEX…091: buffer 0.00 USD left, day P/L -238.20, hold=False
 
