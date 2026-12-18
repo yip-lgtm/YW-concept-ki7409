@@ -1,51 +1,23 @@
 {
-  "ts": "2026-12-18T07:35:59.706760+08:00",
+  "ts": "2026-12-18T09:37:53.661169+08:00",
   "ticker": "MNQ=F",
-  "h4_bars": 151,
-  "m15_bars": 530,
+  "h4_bars": 152,
+  "m15_bars": 538,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "no C2 closure (sweep+reclaim) on C2",
+      "stage": "no POI",
+      "detail": "C2 [27408, 27725] misses nearest swing 27332 by 75",
+      "direction": "short",
       "strategy": "TTrades-L12",
       "has_levels": false
     },
     "TTrades-L13": {
-      "fired": true,
+      "fired": false,
+      "stage": "C2 already swept the target \u2014 do not chase",
+      "direction": "short",
       "strategy": "TTrades-L13",
-      "direction": "long",
-      "stage": "C3 continuation order block",
-      "cisd": {
-        "confirmed": true,
-        "opposing_open": 26563.5,
-        "series_length": 2,
-        "last_close": 27463.25,
-        "reason": "cisd_long"
-      },
-      "order_block": {
-        "ob_high": 27486.0,
-        "ob_low": 27454.0,
-        "ob_eq": 27470.0,
-        "rule": "opposing (bearish) candle confirms HTF wick"
-      },
-      "c2_eq": 27600.5,
-      "c2_high": 27706.5,
-      "c2_low": 27494.5,
-      "c3_high": 27725.25,
-      "c3_low": 27454.0,
-      "swing_level": 27494.5,
-      "entry_ref": 27463.25,
-      "target_r": 2.0,
-      "has_levels": true,
-      "entry": 27463.25,
-      "sl": 27407.76,
-      "t1": 27518.74,
-      "t2_close": 27553.03,
-      "t3": 27608.52,
-      "risk": 55.49,
-      "sl_basis": "outside continuation order block (L13 \u00a72)",
-      "sl_buffer": 46.24,
-      "atr_h4": 308.25
+      "has_levels": false
     },
     "TTrades-L14": {
       "fired": false,
