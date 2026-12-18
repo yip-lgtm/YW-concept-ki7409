@@ -8,17 +8,17 @@
 | 1 | TTrades-Fractal | 8 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+920 | — |
 | 2 | CRT | 6 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+3,584 | — |
 | 3 | B1 | 6 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+471 | — |
-| 4 | 3-Pushes | 5 | hold | 1 | down 0% | down 0.00 | down 0.00 | $-100 | $+901 | — |
+| 4 | 3-Pushes | 5 | hold | 1 | down 0% | down 0.00 | down 0.00 | $-100 | $+964 | — |
 | 5 | Stair | 5 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+1,696 | — |
-| 6 | Two-Yang | 5 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-2,235 | 1 單 · $-100 |
+| 6 | Two-Yang | 5 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-2,335 | 2 單 · $-200 |
 | 7 | Kell-Cycle | 4 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+663 | — |
 | 8 | H-Pattern | 4 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-967 | — |
-| 9 | 50-20-Pullback | 3 | hold | 1 | down 0% | down 0.00 | down 0.00 | $-100 | $-1,917 | 1 單 · $+162 |
+| 9 | 50-20-Pullback | 3 | hold | 1 | down 0% | down 0.00 | down 0.00 | $-100 | $-2,017 | 2 單 · $+62 |
 | 10 | OCS-BTC-5m | 3 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+256 | — |
 | 11 | Argon-Gold | 2 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-148 | — |
 | 12 | RSI-Div | 2 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-3,102 | — |
-| 13 | TTrades-L13 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+10,536 | — |
-| 14 | TTrades-L12 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+5 | — |
+| 13 | TTrades-L13 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+10,560 | — |
+| 14 | TTrades-L12 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+11 | — |
 | 15 | TTrades-L14 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-700 | — |
 
 ──── 互噴環節 ────
