@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-18T08:35:29.935915+00:00",
+  "timestamp": "2026-12-18T23:14:56.092085+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -16,19 +16,26 @@
   "ranking": {
     "component": "strategy-ranking",
     "issues": [],
-    "latest_file": "ranking_2026-12-18.md",
-    "latest_date": "2026-12-18"
+    "latest_file": "ranking_2026-12-19.md",
+    "latest_date": "2026-12-19"
   },
   "yw_daily_today": {
     "workflow": "yw-daily",
     "today": "2026-12-18",
-    "ran_today": false,
-    "success_today": false
+    "ran_today": true,
+    "success_today": true,
+    "last_id": 50381071430
   },
   "workflows": [
     {
       "workflow": "yw-daily.yml",
       "runs": [
+        {
+          "id": 50381071430,
+          "conclusion": "success",
+          "created_at": "2026-12-18T20:23:20Z",
+          "event": "schedule"
+        },
         {
           "id": 50149291738,
           "conclusion": "success",
@@ -40,12 +47,6 @@
           "conclusion": "success",
           "created_at": "2026-12-16T22:56:40Z",
           "event": "schedule"
-        },
-        {
-          "id": 49745545477,
-          "conclusion": "success",
-          "created_at": "2026-12-16T07:38:12Z",
-          "event": "schedule"
         }
       ],
       "issues": []
@@ -53,6 +54,12 @@
     {
       "workflow": "yw-publish-signal.yml",
       "runs": [
+        {
+          "id": 50381759864,
+          "conclusion": "failure",
+          "created_at": "2026-12-18T20:27:22Z",
+          "event": "schedule"
+        },
         {
           "id": 50150564652,
           "conclusion": "failure",
@@ -64,38 +71,32 @@
           "conclusion": "failure",
           "created_at": "2026-12-16T22:59:42Z",
           "event": "schedule"
-        },
-        {
-          "id": 49745841597,
-          "conclusion": "success",
-          "created_at": "2026-12-16T07:40:12Z",
-          "event": "schedule"
         }
       ],
       "issues": [
-        "scheduled run failed: #50150564652 2026-12-17T20:29:45Z"
+        "scheduled run failed: #50381759864 2026-12-18T20:27:22Z"
       ]
     },
     {
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
-          "id": 50257628277,
-          "conclusion": "cancelled",
-          "created_at": "2026-12-18T08:31:52Z",
-          "event": "workflow_dispatch"
-        },
-        {
-          "id": 50252445304,
-          "conclusion": "cancelled",
-          "created_at": "2026-12-18T07:57:36Z",
-          "event": "workflow_dispatch"
-        },
-        {
-          "id": 50246094312,
+          "id": 50408316325,
           "conclusion": "success",
-          "created_at": "2026-12-18T07:11:49Z",
+          "created_at": "2026-12-18T23:12:40Z",
+          "event": "workflow_dispatch"
+        },
+        {
+          "id": 50401425905,
+          "conclusion": "failure",
+          "created_at": "2026-12-18T22:26:14Z",
           "event": "schedule"
+        },
+        {
+          "id": 50383849748,
+          "conclusion": "cancelled",
+          "created_at": "2026-12-18T20:39:36Z",
+          "event": "workflow_dispatch"
         }
       ],
       "issues": []
@@ -103,6 +104,12 @@
     {
       "workflow": "strategy-ranking.yml",
       "runs": [
+        {
+          "id": 50380273573,
+          "conclusion": "success",
+          "created_at": "2026-12-18T20:18:41Z",
+          "event": "schedule"
+        },
         {
           "id": 50148238257,
           "conclusion": "success",
@@ -114,12 +121,6 @@
           "conclusion": "success",
           "created_at": "2026-12-16T22:53:53Z",
           "event": "schedule"
-        },
-        {
-          "id": 49745412585,
-          "conclusion": "success",
-          "created_at": "2026-12-16T07:37:18Z",
-          "event": "schedule"
         }
       ],
       "issues": []
@@ -127,6 +128,12 @@
     {
       "workflow": "strategy-reward.yml",
       "runs": [
+        {
+          "id": 50382016293,
+          "conclusion": "success",
+          "created_at": "2026-12-18T20:28:55Z",
+          "event": "schedule"
+        },
         {
           "id": 50150976949,
           "conclusion": "success",
@@ -138,12 +145,6 @@
           "conclusion": "success",
           "created_at": "2026-12-16T23:01:02Z",
           "event": "schedule"
-        },
-        {
-          "id": 49745951543,
-          "conclusion": "success",
-          "created_at": "2026-12-16T07:40:55Z",
-          "event": "schedule"
         }
       ],
       "issues": []
@@ -151,19 +152,19 @@
   ],
   "health": {
     "issues": [
-      "yw-publish-signal.yml: scheduled run failed: #50150564652 2026-12-17T20:29:45Z"
+      "yw-publish-signal.yml: scheduled run failed: #50381759864 2026-12-18T20:27:22Z"
     ],
     "status": "warning",
     "n_issues": 1
   },
   "live_scan_positions": {
     "source": "live_scan",
-    "n_open": 1,
+    "n_open": 0,
     "n_stale_24h": 0,
     "issues": [],
     "long_count": 0,
-    "short_count": 1,
-    "total_risk": 128.12321428571428,
+    "short_count": 0,
+    "total_risk": 0.0,
     "deep_loss_positions": []
   }
 }
