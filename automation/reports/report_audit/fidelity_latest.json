@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T11:51:16.393599+00:00",
-  "generated_at_hkt": "2026-12-17 19:51 HKT",
+  "generated_at": "2026-12-18T11:30:45.581406+00:00",
+  "generated_at_hkt": "2026-12-18 19:30 HKT",
   "counts": {
     "red": 0,
     "amber": 1,
@@ -12,9 +12,9 @@
       "check": "implements the SOP",
       "severity": "amber",
       "subject": "Argon Gold (argon-gold)",
-      "expected": "the SOP implemented in code",
-      "actual": "partial (score 48)",
-      "detail": "missing: Model A does not verify a preceding M5/M15 swing low or prior secondary low; it only sweeps the 15M box low., Model A does not require the sweep/rejection setup to be in the value zone or at the specified prior-low location., Model B does not establish a M5 downtrend consisting of consecutive Lower High and Lower Low before the double bottom.; diverges: The body-break test uses max(Open, Close) for longs and min(Open, Close) for shorts. This accepts a bar that opens outside the box but closes back inside it, rather than requiring a close-based body breakout as stated., The stop-cap check is performed against the trigger body's edge, not the eventual entry price/current close. After re-deriving risk from the current close, the code does not recheck the $5 cap., The code emits a 2.0R target as t3, although the SOP specifies 1.5R take profit."
+      "expected": "a judgement",
+      "actual": "unverifiable",
+      "detail": "HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"07744c653f823709f8914f217aaddae2\"}\n"
     }
   ]
 }

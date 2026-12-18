@@ -2,7 +2,7 @@
 
 Every published number recomputed from the trade logs and compared with the number on the page.
 
-**7 red** - 13 amber - 25 ok
+**7 red** - 13 amber - 24 ok
 
 red = the recomputed value disagrees with the reported value.
 amber = a number with no data file to check it against.
@@ -11,7 +11,7 @@ amber = a number with no data file to check it against.
 
 | Family | Subject | Check | Expected | Reported |
 |---|---|---|---|---|
-| ranking_daily | OCS BTC 5m (ocs-btc) | row metrics | a prefix reproducing n_trades=27, wins=10, losses=17, win_rate=0.3704, profit_factor=0.952, total_R=-0.82, total_pnl_usd=-638.92, rr_ratio=1.618 | no prefix of the trade log reproduces this row |
+| ranking_daily | OCS BTC 5m (ocs-btc) | row metrics | a prefix reproducing n_trades=29, wins=12, losses=17, win_rate=0.4138, profit_factor=1.142, total_R=2.416, total_pnl_usd=107.77, rr_ratio=1.618 | no prefix of the trade log reproduces this row |
 | rl_iteration | rl arm | arm metrics | the canonical dollar result | the stored pnl_usd figure |
 | rl_iteration | control arm | arm metrics | the canonical dollar result | the stored pnl_usd figure |
 | weight_optimization | B1 | row metrics | the canonical dollar result | the stored pnl_usd figure |
@@ -61,20 +61,19 @@ amber = a number with no data file to check it against.
 
 ## Verified
 
+- Two-Yang MNQ=F: row metrics
 - B1-3in1 MES=F: row metrics
 - H-Pattern BTC-USD: row metrics
 - OCS-BTC-5m BTC-USD: row metrics
-- Two-Yang M2K=F: row metrics
-- Stair MNQ=F: row metrics
-- CRT MNQ=F: row metrics
-- Stair Pattern (stair-pattern): row metrics
-- CRT (crt): row metrics
+- Stair M2K=F: row metrics
+- B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1): row metrics
 - 兩陽夾一陰 (two-yang): row metrics
+- CRT (crt): row metrics
+- Stair Pattern (stair-pattern): row metrics
 - RSI Divergence (rsi-div): row metrics
 - TTrades L14 (ttrades-l14): row metrics
 - TTrades L13 (ttrades-l13): row metrics
 - TTrades L12 (ttrades-l12): row metrics
-- B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1): row metrics
 - H-Pattern (h-pattern): row metrics
 - 3-Pushes (3-pushes): row metrics
 - 50/20 Pullback (50-20-pullback): row metrics
