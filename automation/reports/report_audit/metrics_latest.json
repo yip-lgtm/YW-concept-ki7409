@@ -1,39 +1,12 @@
 {
-  "generated_at": "2026-12-18T11:30:43.812733+00:00",
-  "generated_at_hkt": "2026-12-18 19:30 HKT",
+  "generated_at": "2026-12-19T10:55:57.434269+00:00",
+  "generated_at_hkt": "2026-12-19 18:55 HKT",
   "counts": {
     "red": 7,
     "amber": 13,
-    "ok": 24
+    "ok": 20
   },
   "findings": [
-    {
-      "family": "ranking_24h",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "Two-Yang MNQ=F",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_24h",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "B1-3in1 MES=F",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_24h",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "H-Pattern BTC-USD",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
     {
       "family": "ranking_24h",
       "check": "row metrics",
@@ -44,10 +17,10 @@
       "detail": ""
     },
     {
-      "family": "ranking_24h",
+      "family": "ranking_daily",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "Stair M2K=F",
+      "subject": "B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1)",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -56,7 +29,7 @@
       "family": "ranking_daily",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1)",
+      "subject": "TTrades L13 (ttrades-l13)",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -93,7 +66,7 @@
       "check": "row metrics",
       "severity": "red",
       "subject": "OCS BTC 5m (ocs-btc)",
-      "expected": "a prefix reproducing n_trades=29, wins=12, losses=17, win_rate=0.4138, profit_factor=1.142, total_R=2.416, total_pnl_usd=107.77, rr_ratio=1.618",
+      "expected": "a prefix reproducing n_trades=33, wins=12, losses=21, win_rate=0.3636, profit_factor=0.925, total_R=-1.584, total_pnl_usd=-284.55, rr_ratio=1.618",
       "actual": "no prefix of the trade log reproduces this row",
       "detail": "the numbers cannot be produced from the trade log at all"
     },
@@ -111,15 +84,6 @@
       "check": "row metrics",
       "severity": "ok",
       "subject": "TTrades L14 (ttrades-l14)",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_daily",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "TTrades L13 (ttrades-l13)",
       "expected": "",
       "actual": "",
       "detail": ""

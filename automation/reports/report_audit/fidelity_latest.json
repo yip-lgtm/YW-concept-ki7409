@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-18T11:30:45.581406+00:00",
-  "generated_at_hkt": "2026-12-18 19:30 HKT",
+  "generated_at": "2026-12-19T10:56:07.939254+00:00",
+  "generated_at_hkt": "2026-12-19 18:56 HKT",
   "counts": {
-    "red": 0,
-    "amber": 1,
+    "red": 1,
+    "amber": 0,
     "ok": 0
   },
   "findings": [
     {
       "family": "strategy_fidelity",
       "check": "implements the SOP",
-      "severity": "amber",
+      "severity": "red",
       "subject": "Argon Gold (argon-gold)",
-      "expected": "a judgement",
-      "actual": "unverifiable",
-      "detail": "HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"07744c653f823709f8914f217aaddae2\"}\n"
+      "expected": "the SOP implemented in code",
+      "actual": "divergent (score 35)",
+      "detail": "missing: Model A does not require the sweep/rejection sequence to occur at the candidate trigger bar: confirmation is always read from the final two M5 bars, even when an older bar in the six-bar window is being evaluated., Model B does not verify the required prior M5 downtrend of consecutive Lower High + Lower Low, and it does not use the actual prior Lower High; it uses the highest high between the two lows., Model A does not require price to pull back into the value zone or reach the M15 prior secondary low before the sweep; it only compares the sweep with the box low.; diverges: The detector reports an entry at the current close even when the qualifying trigger occurred up to six M5 bars earlier, contradicting the stated requirement to enter immediately after the confirming bar closes or on a breakout order from that bar., For long entries, `_evaluate_bar` treats body_top greater than box_high as a body breakout, even if the body did not close above the box high; the SOP requires an M5 close with the body breaking the box edge., The `$5.00` cap is enforced in `_evaluate_bar` using `abs(entry - sl_ref)` for the trigger bar, then the entry is replaced with the current close and the risk is recomputed without reapplying the cap."
     }
   ]
 }
