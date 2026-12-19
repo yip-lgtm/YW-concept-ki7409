@@ -2,20 +2,20 @@
   "_meta": {
     "_comment": "Per-agent settlement threshold overrides — managed by settlement_llm_intervene.py. Applied by daily_settlement.py BEFORE computing promote_ok / demote_ok. Currently empty: no agent has been stuck ≥3 consecutive days in the neutral zone yet (needs 3 days of history).",
     "created": "2026-10-07T13:00:00+00:00",
-    "runs": 73,
-    "last_run": "2026-12-18T20:19:56.791117+00:00",
-    "last_applied": 0,
+    "runs": 74,
+    "last_run": "2026-12-19T19:31:09.644959+00:00",
+    "last_applied": 2,
     "last_log": [
       {
-        "agent": "H-Pattern",
-        "action": "error"
+        "agent": "Two-Yang",
+        "action": "relax"
       },
       {
         "agent": "TTrades-L13",
-        "action": "error"
+        "action": "relax"
       },
       {
-        "agent": "Two-Yang",
+        "agent": "H-Pattern",
         "action": "error"
       },
       {
@@ -40,14 +40,14 @@
     "tightened_count": 0
   },
   "Two-Yang": {
-    "last_revised": "2026-12-09T01:40:34.463608+00:00",
+    "last_revised": "2026-12-19T19:31:09.644959+00:00",
     "stuck_days_at_revision": 3,
     "action": "relax",
-    "reasoning": "Candle pattern...",
-    "response_raw": "<think>We need answer exact format, JSON only? User says exact format REASONING one sentence then JSON, despite \"JSON only, 唔好其他文字\" contradictory because REASONING outside JSON required. Likely need output:\n\nREASONING: Candle pattern... \n{\n...\n}\n\nNeed analyze actual data and strategy. Metrics PF .180, WR .083, RR 1.978, n12. We can relax max 2 indicators. Promotion currently PF >1, WR >.5, RR >1, n>=10. Actual RR passes, n passes. Only PF and WR fail, so can relax those two. Need agent-specific thresholds within ranges. Candle pattern low sample count typical, but actual performance terrible. Need perhaps relax WR substantially because candle patterns low win rate, while PF must reflect expectancy and shouldn't relax too much? PF .18 is atrocious. We can tighten? Tighten means making promo",
+    "reasoning": "呢個 Candle pattern 策略屬高 RR、低 WR 型，26 筆下 PF 2.412、RR 3.859 已符合放宽後門檻，而 WR 38.5% 略低於 40%，因此只放寬 WR 並下調 min_trades 至 10。</think>",
+    "response_raw": "<think>REASONING: 呢個 Candle pattern 策略屬高 RR、低 WR 型，26 筆下 PF 2.412、RR 3.859 已符合放宽後門檻，而 WR 38.5% 略低於 40%，因此只放寬 WR 並下調 min_trades 至 10。</think>\n\nREASONING: 呢個 Candle pattern 屬高 RR、低 WR 型，26 筆下 PF 2.412、RR 3.859 已符合門檻，而 WR 38.5% 略低於 40%，因此只放寬 WR 並下調 min_trades 至 10。\n\n{\n  \"min_PF\": 1.0,\n  \"min_WR\": 0.4,\n  \"min_RR\": 1.0,\n  \"min_trades\": 10,\n  \"action\": \"relax\"\n}",
     "overrides": {
       "min_PF": 1.0,
-      "min_WR": 0.3,
+      "min_WR": 0.4,
       "min_RR": 1.0,
       "min_trades": 10
     },
@@ -137,16 +137,16 @@
     "tightened_count": 0
   },
   "TTrades-L13": {
-    "last_revised": "2026-12-10T04:24:20.630838+00:00",
+    "last_revised": "2026-12-19T19:31:09.644959+00:00",
     "stuck_days_at_revision": 3,
     "action": "relax",
-    "reasoning": "sentence\" then JSON, contradictory \"JSON only, no other text\" but exact format includes reasoning line. We should follow exact format likely REASONING then JSON. Need assess metrics. PF 10, WR 1.0, RR",
-    "response_raw": "<think>We need answer exact format JSON only? They demand \"REASONING: sentence\" then JSON, contradictory \"JSON only, no other text\" but exact format includes reasoning line. We should follow exact format likely REASONING then JSON. Need assess metrics. PF 10, WR 1.0, RR 10, n8. Global thresholds PF &gt;1, WR &gt;50%, RR &gt;1, n&gt;=10. Unknown strategy character. Agent stuck because only min trades missing, performance strong. Max relax 2 indicators. Need suggest override. Could lower min trades to 8 (or 5) while leave performance thresholds? That's only one indicator relaxed. But PF 10 and RR 10 values far above allowed threshold range max 1.5 / 2.0, likely thresholds need represent profile. Since unknown character, conservative: keep PF &gt;1 perhaps threshold 1.0? Strict inequalities m",
+    "reasoning": "<one sentence>",
+    "response_raw": "<think>We need answer exact format JSON only? User says use EXACT format (JSON only, no other text):\n\nREASONING: <one sentence>\n\n{\n...\n}\n\nThis is not strictly JSON due reasoning line, but exact requested likely output reasoning plus JSON, no extra. Need assess. Need determine per-agent override based actual metrics and unknown strategy character. Need not relax all 3. Need choose thresholds within ranges, min trades >=5, based on data + strategy nature unknown. Agent metrics PF 1.416, WR .467, RR 1.618, n15. Global thresholds PF>1, WR>.5, RR>1. It fails WR only; PF/RR pass. \"stuck neutral zone 3 days\", likely relax WR threshold to allow promotion. Need set per-agent thresholds perhaps min_PF 1.0, min_WR 0.40 or 0.45, min_RR 1.0, min_trades 10. Since actual WR 46.7%; set WR 0.45 or 0.46. Ne",
     "overrides": {
       "min_PF": 1.0,
-      "min_WR": 0.5,
+      "min_WR": 0.45,
       "min_RR": 1.0,
-      "min_trades": 8
+      "min_trades": 10
     },
     "relaxed_count": 1,
     "tightened_count": 0
