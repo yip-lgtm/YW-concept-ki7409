@@ -1,13 +1,52 @@
 {
-  "ts": "2026-12-19T18:17:23.329246-05:00",
+  "ts": "2026-12-19T19:12:07.400286-05:00",
   "ticker": "BTC-USD",
-  "actionable": false,
-  "reason": "no H4 C3 closure (Fractal quiet)",
+  "strategy": "TTrades-Fractal",
+  "swing_type": "C2",
+  "side": "bearish",
+  "swing": {
+    "type": "c2_closure",
+    "side": "bearish",
+    "c2_high": 47281.0390625,
+    "c2_low": 46805.80078125,
+    "c2_close": 47170.26171875,
+    "c2_eq": 47043.419921875,
+    "c3_close": 46879.390625,
+    "swing_level": 47281.0390625,
+    "direction": "short"
+  },
+  "cisd": {
+    "confirmed": true,
+    "opposing_open": 47609.69140625,
+    "series_length": 1,
+    "last_close": 46879.390625,
+    "reason": "cisd_short"
+  },
+  "eq_respected": true,
+  "d1_trend": {
+    "aligned": true,
+    "trend": "downtrend",
+    "d1_close": 46879.390625,
+    "d1_ema50": 57851.345385434586,
+    "d1_ema20": 49264.27898245526,
+    "reason": "D1 downtrend"
+  },
   "weekly_profile": {
     "profile": "unknown",
     "valid_for_signal": true,
     "notes": ""
   },
+  "daily_profile": {
+    "london_expanded": true,
+    "london_range": 583.94140625,
+    "skip_ny": true
+  },
   "account_size": 247000,
-  "risk_amount": 617.5
+  "risk_pct": 0.0025,
+  "risk_amount": 617.5,
+  "actionable": false,
+  "reason": "London expanded (skip NY)",
+  "paper_mode": true,
+  "trade_mode": "paper",
+  "paper_reason": "no paper trade history (default paper)"
 }
