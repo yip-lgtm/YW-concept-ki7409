@@ -1,54 +1,14 @@
 {
-  "ts": "2026-12-20T08:12:07.759999+08:00",
+  "ts": "2026-12-20T08:53:31.351051+08:00",
   "ticker": "BTC-USD",
   "h4_bars": 175,
-  "m15_bars": 568,
+  "m15_bars": 565,
   "strategies": {
     "TTrades-L12": {
-      "fired": true,
+      "fired": false,
+      "stage": "no C2 closure (sweep+reclaim) on C2",
       "strategy": "TTrades-L12",
-      "direction": "short",
-      "stage": "all L12 gates passed",
-      "poi": {
-        "found": true,
-        "basis": "structural pivots",
-        "prior_extreme": 48740.171875,
-        "swing_levels": [
-          47104.828125,
-          48118.1484375,
-          48241.78125,
-          48665.1484375,
-          48740.171875
-        ],
-        "pivot_count": 23,
-        "fvg_count": 8
-      },
-      "poi_note": "C2 range [46806, 47281] contains swing 47105",
-      "cisd": {
-        "confirmed": true,
-        "opposing_open": 47609.69140625,
-        "series_length": 1,
-        "last_close": 46879.390625,
-        "reason": "cisd_short"
-      },
-      "c2_eq": 47043.419921875,
-      "c2_high": 47281.0390625,
-      "c2_low": 46805.80078125,
-      "c2_close": 47170.26171875,
-      "c3_close": 46879.390625,
-      "swing_level": 47281.0390625,
-      "entry_ref": 46879.390625,
-      "target_r": 2.0,
-      "has_levels": true,
-      "entry": 46879.39,
-      "sl": 47408.9,
-      "t1": 46349.88,
-      "t2_close": 46022.65,
-      "t3": 45493.14,
-      "risk": 529.51,
-      "sl_basis": "beyond protected swing (C2/C3 extreme)",
-      "sl_buffer": 127.86,
-      "atr_h4": 852.39
+      "has_levels": false
     },
     "TTrades-L13": {
       "fired": false,
