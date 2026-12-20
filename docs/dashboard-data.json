@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21 03:49 HKT",
-  "hkt_timestamp": "2026-12-21T03:49:33.904458+08:00",
+  "generated_at": "2026-12-21 04:51 HKT",
+  "hkt_timestamp": "2026-12-21T04:51:13.039957+08:00",
   "window": "last_24h + today",
   "aggregate": {
     "trades_24h": 0,
@@ -33,7 +33,7 @@
     "total_R": -0.1,
     "total_pnl_usd": -10.0
   },
-  "ranking_24h_updated": "2026-12-20T19:49:33.904479+00:00",
+  "ranking_24h_updated": "2026-12-20T20:51:13.039978+00:00",
   "strategies": [
     {
       "id": "ocs-btc",
@@ -1120,20 +1120,20 @@
       },
       {
         "ticker": "BTC-USD",
-        "updated": "2026-12-21T03:41:58.400188+08:00",
+        "updated": "2026-12-21T04:37:48.655121+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "Monday skip (OSOK rule)",
-          "ts": "2026-12-20T14:41:58.054091-05:00"
+          "ts": "2026-12-20T15:37:48.247283-05:00"
         },
         "l_series": [
           {
             "strategy": "TTrades-L12",
             "fired": false,
-            "stage": "no POI",
-            "detail": "C2 [45985, 47375] misses nearest swing 47420 by 45",
-            "direction": "short",
+            "stage": "no C2 closure (sweep+reclaim) on C2",
+            "detail": null,
+            "direction": null,
             "closure": null,
             "trade_candle": null,
             "poi_note": null,
@@ -1151,7 +1151,7 @@
           {
             "strategy": "TTrades-L13",
             "fired": false,
-            "stage": "C2 not an expansion candle (wick too large)",
+            "stage": "C3 not an expansion candle (wick too large)",
             "detail": null,
             "direction": null,
             "closure": null,
@@ -1170,23 +1170,23 @@
           },
           {
             "strategy": "TTrades-L14",
-            "fired": false,
-            "stage": "no POI",
-            "detail": "C2 [46233, 46629] misses nearest swing 46644 by 15",
-            "direction": "long",
+            "fired": true,
+            "stage": "c2_closure \u2014 trade C3",
+            "detail": null,
+            "direction": "short",
             "closure": "c2_closure",
-            "trade_candle": null,
-            "poi_note": null,
-            "entry_ref": null,
-            "swing_level": null,
-            "target_r": null,
-            "has_levels": false,
-            "entry": null,
-            "sl": null,
-            "t1": null,
-            "t2_close": null,
-            "risk": null,
-            "sl_basis": null
+            "trade_candle": "C3",
+            "poi_note": "C2 range [45915, 47315] contains swing 47279",
+            "entry_ref": 46782.28125,
+            "swing_level": 47314.98046875,
+            "target_r": 2.0,
+            "has_levels": true,
+            "entry": 46782.28,
+            "sl": 47419.6,
+            "t1": 46144.96,
+            "t2_close": 45751.1,
+            "risk": 637.32,
+            "sl_basis": "beyond protected swing (C2/C3 extreme)"
           }
         ]
       }
@@ -1245,17 +1245,28 @@
         }
       }
     ],
-    "open_positions": [],
+    "open_positions": [
+      {
+        "strategy": "TTrades-L14",
+        "ticker": "BTC-USD",
+        "direction": "short",
+        "entry": 46847.99,
+        "sl": 47417.25,
+        "t2": 45926.92,
+        "entry_time": "2026-12-21T04:00:31.581302+08:00",
+        "status": "open"
+      }
+    ],
     "n_closed": 170,
     "note": "All four agents publish entry/SL/T1/T2 (T2 closes at 1.618R) as of 2026-10-09, so the whole family is trackable and scoreable. A fired row with has_levels=false means the stop reference sat on the wrong side of entry, which is reported rather than papered over."
   },
   "bandit_shadow": {
     "available": true,
-    "generated_at": "2026-12-20T19:43:41.819642+00:00",
+    "generated_at": "2026-12-20T20:44:52.773532+00:00",
     "shadow_only": true,
-    "n_intents": 130,
+    "n_intents": 132,
     "n_resolved": 93,
-    "n_open": 1,
+    "n_open": 3,
     "take_rate": 0.5591,
     "active_policy": "hier_ts",
     "groups": {
@@ -1304,22 +1315,22 @@
     "context_coverage": {
       "atr_pct": {
         "n_measured": 112,
-        "n_total": 130,
-        "pct": 86.2
+        "n_total": 132,
+        "pct": 84.8
       },
       "dxy_dir": {
-        "n_measured": 128,
-        "n_total": 130,
+        "n_measured": 130,
+        "n_total": 132,
         "pct": 98.5
       },
       "htf_flow": {
         "n_measured": 0,
-        "n_total": 130,
+        "n_total": 132,
         "pct": 0.0
       },
       "red_green": {
         "n_measured": 0,
-        "n_total": 130,
+        "n_total": 132,
         "pct": 0.0
       }
     },
