@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T08:00:10.007887+00:00",
+  "timestamp": "2026-12-20T14:07:44.089014+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -78,25 +78,27 @@
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
-          "id": 50597331313,
-          "conclusion": "success",
-          "created_at": "2026-12-20T07:37:14Z",
+          "id": 50633137438,
+          "conclusion": "failure",
+          "created_at": "2026-12-20T13:46:22Z",
           "event": "schedule"
         },
         {
-          "id": 50593858734,
-          "conclusion": "cancelled",
-          "created_at": "2026-12-20T06:58:16Z",
+          "id": 50629432633,
+          "conclusion": "failure",
+          "created_at": "2026-12-20T13:10:24Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 50583547534,
+          "id": 50614245918,
           "conclusion": "cancelled",
-          "created_at": "2026-12-20T04:59:46Z",
+          "created_at": "2026-12-20T10:36:45Z",
           "event": "workflow_dispatch"
         }
       ],
-      "issues": []
+      "issues": [
+        "scheduled run failed: #50633137438 2026-12-20T13:46:22Z"
+      ]
     },
     {
       "workflow": "strategy-ranking.yml",
@@ -148,9 +150,11 @@
     }
   ],
   "health": {
-    "issues": [],
-    "status": "ok",
-    "n_issues": 0
+    "issues": [
+      "ocs-btc-5m.yml: scheduled run failed: #50633137438 2026-12-20T13:46:22Z"
+    ],
+    "status": "warning",
+    "n_issues": 1
   },
   "live_scan_positions": {
     "source": "live_scan",
