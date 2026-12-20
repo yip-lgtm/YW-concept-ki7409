@@ -5596,8 +5596,33 @@
     "entry_time": "2026-12-20T10:28:30.046483+08:00",
     "entry_ts": "2026-12-20T02:28:30.046483+00:00",
     "t1_hit": false,
-    "status": "open",
+    "status": "expired",
     "reason": "TTrades-L12: all L12 gates passed",
-    "swing_type": "all L12 gates passed"
+    "swing_type": "all L12 gates passed",
+    "note": "no SL/T2 within 96 bars"
+  },
+  "TTrades-L13|BTC-USD|2026-12-20T13:23:36.597745+08:00": {
+    "signal_id": "TTrades-L13|BTC-USD|2026-12-20T13:23:36.597745+08:00",
+    "strategy": "TTrades-L13",
+    "ticker": "BTC-USD",
+    "direction": "short",
+    "grade": null,
+    "confidence": null,
+    "entry": 46271.58,
+    "sl": 46538.01,
+    "t1": 46005.14,
+    "t2": 45840.49,
+    "units": 0.5,
+    "risk_per_unit": 266.43,
+    "usd_per_point": 1.0,
+    "entry_time": "2026-12-20T13:23:36.597745+08:00",
+    "entry_ts": "2026-12-20T05:23:36.597745+00:00",
+    "t1_hit": false,
+    "status": "closed",
+    "reason": "TTrades-L13: C3 continuation order block",
+    "swing_type": "C3 continuation order block",
+    "exit_time": "2026-12-20T06:00:00+00:00",
+    "exit_level": "SL",
+    "R_multiple": -1.0
   }
 }
