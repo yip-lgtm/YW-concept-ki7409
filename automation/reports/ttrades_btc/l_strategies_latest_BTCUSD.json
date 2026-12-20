@@ -1,12 +1,14 @@
 {
-  "ts": "2026-12-20T19:00:51.964768+08:00",
+  "ts": "2026-12-20T20:01:10.553257+08:00",
   "ticker": "BTC-USD",
-  "h4_bars": 177,
-  "m15_bars": 621,
+  "h4_bars": 178,
+  "m15_bars": 625,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "no C2 closure (sweep+reclaim) on C2",
+      "stage": "no POI",
+      "detail": "C2 [46213, 46632] misses nearest swing 46644 by 13",
+      "direction": "long",
       "strategy": "TTrades-L12",
       "has_levels": false
     },
@@ -18,7 +20,10 @@
     },
     "TTrades-L14": {
       "fired": false,
-      "stage": "swept but did not close back inside C1 \u2014 continuation, not a closure",
+      "stage": "no POI",
+      "detail": "C2 [46213, 46632] misses nearest swing 47419 by 787",
+      "direction": "short",
+      "closure": "c3_closure",
       "strategy": "TTrades-L14",
       "has_levels": false
     }
