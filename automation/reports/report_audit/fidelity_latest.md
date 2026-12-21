@@ -13,5 +13,5 @@ amber = a number with no data file to check it against.
 |---|---|---|---|---|
 | strategy_fidelity | Argon Gold (argon-gold) | implements the SOP | a judgement | unverifiable |
 
-- **Argon Gold (argon-gold)** - HTTP 402: {"type":"error","error":{"type":"insufficient_balance_error","message":"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)","http_code":"402"},"request_id":"0776e814f482fceb22ba7f089dd924c8"}
+- **Argon Gold (argon-gold)** - HTTP 402: {"type":"error","error":{"type":"insufficient_balance_error","message":"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)","http_code":"402"},"request_id":"07785b4db86d77f7f1adc2e488845829"}
 
