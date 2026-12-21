@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T14:07:44.089014+00:00",
+  "timestamp": "2026-12-21T06:35:10.192000+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -16,12 +16,12 @@
   "ranking": {
     "component": "strategy-ranking",
     "issues": [],
-    "latest_file": "ranking_2026-12-20.md",
-    "latest_date": "2026-12-20"
+    "latest_file": "ranking_2026-12-21.md",
+    "latest_date": "2026-12-21"
   },
   "yw_daily_today": {
     "workflow": "yw-daily",
-    "today": "2026-12-20",
+    "today": "2026-12-21",
     "ran_today": false,
     "success_today": false
   },
@@ -29,6 +29,12 @@
     {
       "workflow": "yw-daily.yml",
       "runs": [
+        {
+          "id": 50671344037,
+          "conclusion": "success",
+          "created_at": "2026-12-20T19:44:24Z",
+          "event": "schedule"
+        },
         {
           "id": 50529897616,
           "conclusion": "success",
@@ -40,12 +46,6 @@
           "conclusion": "success",
           "created_at": "2026-12-18T20:23:20Z",
           "event": "schedule"
-        },
-        {
-          "id": 50149291738,
-          "conclusion": "success",
-          "created_at": "2026-12-17T20:23:04Z",
-          "event": "schedule"
         }
       ],
       "issues": []
@@ -53,6 +53,12 @@
     {
       "workflow": "yw-publish-signal.yml",
       "runs": [
+        {
+          "id": 50674305331,
+          "conclusion": "success",
+          "created_at": "2026-12-20T20:12:50Z",
+          "event": "workflow_dispatch"
+        },
         {
           "id": 50532608358,
           "conclusion": "failure",
@@ -64,12 +70,6 @@
           "conclusion": "failure",
           "created_at": "2026-12-18T20:27:22Z",
           "event": "schedule"
-        },
-        {
-          "id": 50150564652,
-          "conclusion": "failure",
-          "created_at": "2026-12-17T20:29:45Z",
-          "event": "schedule"
         }
       ],
       "issues": []
@@ -78,31 +78,37 @@
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
-          "id": 50633137438,
+          "id": 50742510351,
           "conclusion": "failure",
-          "created_at": "2026-12-20T13:46:22Z",
+          "created_at": "2026-12-21T06:23:26Z",
           "event": "schedule"
         },
         {
-          "id": 50629432633,
+          "id": 50708968529,
           "conclusion": "failure",
-          "created_at": "2026-12-20T13:10:24Z",
+          "created_at": "2026-12-21T01:39:59Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 50614245918,
-          "conclusion": "cancelled",
-          "created_at": "2026-12-20T10:36:45Z",
-          "event": "workflow_dispatch"
+          "id": 50702766013,
+          "conclusion": "success",
+          "created_at": "2026-12-21T00:43:47Z",
+          "event": "schedule"
         }
       ],
       "issues": [
-        "scheduled run failed: #50633137438 2026-12-20T13:46:22Z"
+        "scheduled run failed: #50742510351 2026-12-21T06:23:26Z"
       ]
     },
     {
       "workflow": "strategy-ranking.yml",
       "runs": [
+        {
+          "id": 50671586717,
+          "conclusion": "success",
+          "created_at": "2026-12-20T19:47:03Z",
+          "event": "schedule"
+        },
         {
           "id": 50530051625,
           "conclusion": "success",
@@ -114,12 +120,6 @@
           "conclusion": "success",
           "created_at": "2026-12-18T20:18:41Z",
           "event": "schedule"
-        },
-        {
-          "id": 50148238257,
-          "conclusion": "success",
-          "created_at": "2026-12-17T20:17:42Z",
-          "event": "schedule"
         }
       ],
       "issues": []
@@ -127,6 +127,12 @@
     {
       "workflow": "strategy-reward.yml",
       "runs": [
+        {
+          "id": 50674302806,
+          "conclusion": "success",
+          "created_at": "2026-12-20T20:12:48Z",
+          "event": "workflow_dispatch"
+        },
         {
           "id": 50532606321,
           "conclusion": "success",
@@ -138,12 +144,6 @@
           "conclusion": "success",
           "created_at": "2026-12-18T20:28:55Z",
           "event": "schedule"
-        },
-        {
-          "id": 50150976949,
-          "conclusion": "success",
-          "created_at": "2026-12-17T20:31:47Z",
-          "event": "schedule"
         }
       ],
       "issues": []
@@ -151,7 +151,7 @@
   ],
   "health": {
     "issues": [
-      "ocs-btc-5m.yml: scheduled run failed: #50633137438 2026-12-20T13:46:22Z"
+      "ocs-btc-5m.yml: scheduled run failed: #50742510351 2026-12-21T06:23:26Z"
     ],
     "status": "warning",
     "n_issues": 1
