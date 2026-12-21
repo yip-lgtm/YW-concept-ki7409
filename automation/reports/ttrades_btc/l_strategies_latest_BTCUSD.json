@@ -1,66 +1,66 @@
 {
-  "ts": "2026-12-21T11:31:27.377998+08:00",
+  "ts": "2026-12-21T14:31:02.067551+08:00",
   "ticker": "BTC-USD",
-  "h4_bars": 175,
-  "m15_bars": 589,
+  "h4_bars": 176,
+  "m15_bars": 603,
   "strategies": {
     "TTrades-L12": {
-      "fired": true,
+      "fired": false,
+      "stage": "no C2 closure (sweep+reclaim) on C2",
       "strategy": "TTrades-L12",
+      "has_levels": false
+    },
+    "TTrades-L13": {
+      "fired": false,
+      "stage": "CISD not confirmed",
+      "detail": "no break",
+      "direction": "short",
+      "strategy": "TTrades-L13",
+      "has_levels": false
+    },
+    "TTrades-L14": {
+      "fired": true,
+      "strategy": "TTrades-L14",
       "direction": "long",
-      "stage": "all L12 gates passed",
+      "closure": "c2_closure",
+      "trade_candle": "C3",
+      "stage": "c2_closure \u2014 trade C3",
       "poi": {
         "found": true,
         "basis": "structural pivots",
         "prior_extreme": 46644.3984375,
         "swing_levels": [
           46644.3984375,
-          47107.2109375,
+          47101.78125,
           47360.828125,
-          47404.859375,
-          47422.2890625
+          47398.41015625,
+          47418.12109375
         ],
-        "pivot_count": 26,
+        "pivot_count": 28,
         "fvg_count": 7
       },
-      "poi_note": "C2 range [45689, 46913] contains swing 46644",
+      "poi_note": "C2 range [45694, 46916] contains swing 46644",
       "cisd": {
         "confirmed": true,
-        "opposing_open": 45571.328125,
-        "series_length": 2,
-        "last_close": 45642.96875,
+        "opposing_open": 45645.078125,
+        "series_length": 1,
+        "last_close": 45932.48046875,
         "reason": "cisd_long"
       },
-      "c2_eq": 46301.095703125,
-      "c2_high": 46912.80078125,
-      "c2_low": 45689.390625,
-      "c2_close": 46374.6015625,
-      "c3_close": 45642.96875,
-      "swing_level": 45689.390625,
-      "entry_ref": 45642.96875,
+      "c_eq": 46304.775390625,
+      "swing_level": 45693.69140625,
+      "entry_ref": 45932.48046875,
       "target_r": 2.0,
       "has_levels": true,
-      "entry": 45642.97,
-      "sl": 45574.65,
-      "t1": 45711.28,
-      "t2_close": 45753.5,
-      "t3": 45821.82,
-      "risk": 68.31,
+      "entry": 45932.48,
+      "sl": 45580.56,
+      "t1": 46284.4,
+      "t2_close": 46501.89,
+      "t3": 46853.82,
+      "risk": 351.92,
       "sl_basis": "beyond protected swing (C2/C3 extreme)",
-      "sl_buffer": 114.74,
-      "atr_h4": 764.91
-    },
-    "TTrades-L13": {
-      "fired": false,
-      "stage": "C2 not an expansion candle (wick too large)",
-      "strategy": "TTrades-L13",
-      "has_levels": false
-    },
-    "TTrades-L14": {
-      "fired": false,
-      "stage": "no sweep and no body break \u2014 outside the model, no subjective fill",
-      "strategy": "TTrades-L14",
-      "has_levels": false
+      "sl_buffer": 113.13,
+      "atr_h4": 754.23
     }
   }
 }
