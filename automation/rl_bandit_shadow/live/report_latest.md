@@ -1,6 +1,6 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-21T06:18:59.719323+00:00
+- Generated: 2026-12-21T06:31:02.671498+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
 - Intents: 150 | resolved: 104 | still open: 5 | blocked before paper: 41
 - Active policy: hier_ts | bandit take rate: 0.5481
@@ -40,7 +40,7 @@
 
 ## Reconciliation against the live book
 
-- Matched signals: 80
+- Matched signals: 81
 - Mismatched: 0
 
 ## Context features measured
@@ -52,5 +52,5 @@
 
 ## Apex buffer
 
-- PAAPEX…091: buffer 420.00 USD left, day P/L 320.00, hold=False
+- PAAPEX…091: buffer 550.00 USD left, day P/L 450.00, hold=False
 
