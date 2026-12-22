@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-21T13:23:23.328878+00:00",
-  "generated_at_hkt": "2026-12-21 21:23 HKT",
+  "generated_at": "2026-12-22T12:53:40.557712+00:00",
+  "generated_at_hkt": "2026-12-22 20:53 HKT",
   "counts": {
-    "red": 7,
+    "red": 6,
     "amber": 13,
-    "ok": 20
+    "ok": 21
   },
   "findings": [
     {
@@ -12,15 +12,6 @@
       "check": "row metrics",
       "severity": "ok",
       "subject": "OCS-BTC-5m BTC-USD",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_daily",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1)",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -56,6 +47,15 @@
       "family": "ranking_daily",
       "check": "row metrics",
       "severity": "ok",
+      "subject": "OCS BTC 5m (ocs-btc)",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "ranking_daily",
+      "check": "row metrics",
+      "severity": "ok",
       "subject": "Stair Pattern (stair-pattern)",
       "expected": "",
       "actual": "",
@@ -64,17 +64,17 @@
     {
       "family": "ranking_daily",
       "check": "row metrics",
-      "severity": "red",
-      "subject": "OCS BTC 5m (ocs-btc)",
-      "expected": "a prefix reproducing n_trades=44, wins=17, losses=27, win_rate=0.3864, profit_factor=1.093, total_R=2.234, total_pnl_usd=287.3, rr_ratio=1.736",
-      "actual": "no prefix of the trade log reproduces this row",
-      "detail": "the numbers cannot be produced from the trade log at all"
+      "severity": "ok",
+      "subject": "RSI Divergence (rsi-div)",
+      "expected": "",
+      "actual": "",
+      "detail": ""
     },
     {
       "family": "ranking_daily",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "RSI Divergence (rsi-div)",
+      "subject": "B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1)",
       "expected": "",
       "actual": "",
       "detail": ""

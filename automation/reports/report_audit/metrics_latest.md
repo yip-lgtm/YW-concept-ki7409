@@ -2,7 +2,7 @@
 
 Every published number recomputed from the trade logs and compared with the number on the page.
 
-**7 red** - 13 amber - 20 ok
+**6 red** - 13 amber - 21 ok
 
 red = the recomputed value disagrees with the reported value.
 amber = a number with no data file to check it against.
@@ -11,7 +11,6 @@ amber = a number with no data file to check it against.
 
 | Family | Subject | Check | Expected | Reported |
 |---|---|---|---|---|
-| ranking_daily | OCS BTC 5m (ocs-btc) | row metrics | a prefix reproducing n_trades=44, wins=17, losses=27, win_rate=0.3864, profit_factor=1.093, total_R=2.234, total_pnl_usd=287.3, rr_ratio=1.736 | no prefix of the trade log reproduces this row |
 | rl_iteration | rl arm | arm metrics | the canonical dollar result | the stored pnl_usd figure |
 | rl_iteration | control arm | arm metrics | the canonical dollar result | the stored pnl_usd figure |
 | weight_optimization | B1 | row metrics | the canonical dollar result | the stored pnl_usd figure |
@@ -19,7 +18,6 @@ amber = a number with no data file to check it against.
 | weight_optimization | RSI-Div | row metrics | the canonical dollar result | the stored pnl_usd figure |
 | weight_optimization | Two-Yang | row metrics | the canonical dollar result | the stored pnl_usd figure |
 
-- **OCS BTC 5m (ocs-btc)** - the numbers cannot be produced from the trade log at all
 - **rl arm** - the report sums the stored pnl_usd field, which for trades closed before the sizing fix was the bare price difference rather than dollars
 - **control arm** - the report sums the stored pnl_usd field, which for trades closed before the sizing fix was the bare price difference rather than dollars
 - **B1** - the report sums the stored pnl_usd field. Trades closed before the sizing fix recorded the bare price difference there, which was dollars only on BTC-USD, so the published dollar figure is not the dollar result.
@@ -62,12 +60,13 @@ amber = a number with no data file to check it against.
 ## Verified
 
 - OCS-BTC-5m BTC-USD: row metrics
-- B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1): row metrics
 - TTrades L13 (ttrades-l13): row metrics
 - 兩陽夾一陰 (two-yang): row metrics
 - CRT (crt): row metrics
+- OCS BTC 5m (ocs-btc): row metrics
 - Stair Pattern (stair-pattern): row metrics
 - RSI Divergence (rsi-div): row metrics
+- B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1): row metrics
 - TTrades L14 (ttrades-l14): row metrics
 - TTrades L12 (ttrades-l12): row metrics
 - H-Pattern (h-pattern): row metrics
