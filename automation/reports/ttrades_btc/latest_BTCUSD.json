@@ -1,13 +1,51 @@
 {
-  "ts": "2026-12-22T00:37:48.216187-05:00",
+  "ts": "2026-12-22T03:19:32.580582-05:00",
   "ticker": "BTC-USD",
-  "actionable": false,
-  "reason": "no H4 C3 closure (Fractal quiet)",
+  "strategy": "TTrades-Fractal",
+  "swing_type": "C2",
+  "side": "bearish",
+  "swing": {
+    "type": "c2_closure",
+    "side": "bearish",
+    "c2_high": 45857.5390625,
+    "c2_low": 44603.3984375,
+    "c2_close": 44908.83984375,
+    "c2_eq": 45230.46875,
+    "c3_close": 44978.578125,
+    "swing_level": 45857.5390625,
+    "direction": "short"
+  },
+  "cisd": {
+    "confirmed": false,
+    "opposing_open": 44428.9296875,
+    "series_length": 1,
+    "last_close": 44978.578125,
+    "reason": "no break"
+  },
+  "eq_respected": true,
+  "d1_trend": {
+    "aligned": true,
+    "trend": "downtrend",
+    "d1_close": 44978.578125,
+    "d1_ema50": 56453.24102643419,
+    "d1_ema20": 48276.32395758999,
+    "reason": "D1 downtrend"
+  },
   "weekly_profile": {
     "profile": "early_week",
     "valid_for_signal": true,
     "notes": "day 2 - too early, not blocking"
   },
+  "daily_profile": {
+    "london_expanded": false,
+    "skip_ny": false
+  },
   "account_size": 247000,
-  "risk_amount": 617.5
+  "risk_pct": 0.0025,
+  "risk_amount": 617.5,
+  "actionable": false,
+  "reason": "CISD not confirmed",
+  "paper_mode": true,
+  "trade_mode": "paper",
+  "paper_reason": "no paper trade history (default paper)"
 }
