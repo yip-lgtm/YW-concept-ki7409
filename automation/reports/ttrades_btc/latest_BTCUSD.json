@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-22T04:15:12.693660-05:00",
+  "ts": "2026-12-22T05:52:44.611937-05:00",
   "ticker": "BTC-USD",
   "strategy": "TTrades-Fractal",
   "swing_type": "C2",
@@ -7,28 +7,28 @@
   "swing": {
     "type": "c2_closure",
     "side": "bearish",
-    "c2_high": 45857.5390625,
-    "c2_low": 44603.3984375,
+    "c2_high": 45855.8203125,
+    "c2_low": 44594.3984375,
     "c2_close": 44908.83984375,
-    "c2_eq": 45230.46875,
-    "c3_close": 45515.9296875,
-    "swing_level": 45857.5390625,
+    "c2_eq": 45225.109375,
+    "c3_close": 45577.46875,
+    "swing_level": 45855.8203125,
     "direction": "short"
   },
   "cisd": {
     "confirmed": false,
-    "opposing_open": 44384.94921875,
-    "series_length": 5,
-    "last_close": 45515.9296875,
+    "opposing_open": 44390.76171875,
+    "series_length": 4,
+    "last_close": 45577.46875,
     "reason": "no break"
   },
   "eq_respected": false,
   "d1_trend": {
     "aligned": true,
     "trend": "downtrend",
-    "d1_close": 45515.9296875,
-    "d1_ema50": 56474.31363672831,
-    "d1_ema20": 48327.50029687571,
+    "d1_close": 45577.46875,
+    "d1_ema50": 56476.72693329693,
+    "d1_ema20": 48333.36115997095,
     "reason": "D1 downtrend"
   },
   "weekly_profile": {
@@ -37,14 +37,15 @@
     "notes": "day 2 - too early, not blocking"
   },
   "daily_profile": {
-    "london_expanded": false,
-    "skip_ny": false
+    "london_expanded": true,
+    "london_range": 897.7734375,
+    "skip_ny": true
   },
   "account_size": 247000,
   "risk_pct": 0.0025,
   "risk_amount": 617.5,
   "actionable": false,
-  "reason": "CISD not confirmed; EQ not respected",
+  "reason": "CISD not confirmed; EQ not respected; London expanded (skip NY)",
   "paper_mode": true,
   "trade_mode": "paper",
   "paper_reason": "no paper trade history (default paper)"
