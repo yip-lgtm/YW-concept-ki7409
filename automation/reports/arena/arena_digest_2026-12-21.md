@@ -17,6 +17,6 @@
 | 10 | OCS-BTC-5m | 3 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+256 | — |
 | 11 | Argon-Gold | 2 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-148 | — |
 | 12 | RSI-Div | 2 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-3,102 | — |
-| 13 | TTrades-L13 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+10,435 | — |
-| 14 | TTrades-L12 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-33 | — |
-| 15 | TTrades-L14 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-418 | — |
+| 13 | TTrades-L13 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+9,475 | — |
+| 14 | TTrades-L12 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-74 | — |
+| 15 | TTrades-L14 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-800 | 1 單 · $-100 |
