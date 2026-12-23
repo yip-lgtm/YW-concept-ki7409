@@ -2,7 +2,7 @@
 
 Every published number recomputed from the trade logs and compared with the number on the page.
 
-**6 red** - 13 amber - 21 ok
+**6 red** - 13 amber - 22 ok
 
 red = the recomputed value disagrees with the reported value.
 amber = a number with no data file to check it against.
@@ -60,11 +60,12 @@ amber = a number with no data file to check it against.
 ## Verified
 
 - OCS-BTC-5m BTC-USD: row metrics
+- Stair MNQ=F: row metrics
 - TTrades L13 (ttrades-l13): row metrics
 - 兩陽夾一陰 (two-yang): row metrics
-- CRT (crt): row metrics
 - OCS BTC 5m (ocs-btc): row metrics
 - Stair Pattern (stair-pattern): row metrics
+- CRT (crt): row metrics
 - RSI Divergence (rsi-div): row metrics
 - B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1): row metrics
 - TTrades L14 (ttrades-l14): row metrics
