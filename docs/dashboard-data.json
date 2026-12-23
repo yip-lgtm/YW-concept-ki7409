@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23 17:49 HKT",
-  "hkt_timestamp": "2026-12-23T17:49:11.128042+08:00",
+  "generated_at": "2026-12-23 23:41 HKT",
+  "hkt_timestamp": "2026-12-23T23:41:51.202866+08:00",
   "window": "last_24h + today",
   "aggregate": {
     "trades_24h": 1,
@@ -14,12 +14,12 @@
     {
       "strategy": "OCS-BTC-5m",
       "ticker": "BTC-USD",
-      "n_trades": 4,
+      "n_trades": 3,
       "n_wins": 1,
-      "n_losses": 3,
-      "win_rate": 25.0,
+      "n_losses": 2,
+      "win_rate": 33.3,
       "total_R": 0.3,
-      "avg_R": 0.075,
+      "avg_R": 0.1,
       "total_pnl_usd": 30.0,
       "profit_factor": 1.3,
       "rank": 1,
@@ -41,13 +41,13 @@
     }
   ],
   "ranking_24h_aggregate": {
-    "n_trades": 5,
+    "n_trades": 4,
     "n_wins": 1,
-    "win_rate": 20.0,
+    "win_rate": 25.0,
     "total_R": -0.7,
     "total_pnl_usd": -70.0
   },
-  "ranking_24h_updated": "2026-12-23T09:49:11.128058+00:00",
+  "ranking_24h_updated": "2026-12-23T15:41:51.202883+00:00",
   "strategies": [
     {
       "id": "ocs-btc",
@@ -990,12 +990,12 @@
     "agents": [
       {
         "ticker": "MNQ=F",
-        "updated": "2026-12-23T17:20:11.711938+08:00",
+        "updated": "2026-12-23T18:34:35.099364+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
-          "reason": "CISD not confirmed; EQ not respected; D1 counter-trend (ranging); London expanded (skip NY)",
-          "ts": "2026-12-23T04:20:11.382559-05:00"
+          "reason": "CISD not confirmed; EQ not respected; D1 counter-trend (ranging)",
+          "ts": "2026-12-23T05:34:34.786827-05:00"
         },
         "l_series": [
           {
@@ -1062,12 +1062,12 @@
       },
       {
         "ticker": "MGC=F",
-        "updated": "2026-12-23T17:20:13.187514+08:00",
+        "updated": "2026-12-23T18:34:37.578231+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "CISD not confirmed; D1 counter-trend (downtrend)",
-          "ts": "2026-12-23T04:20:12.904265-05:00"
+          "ts": "2026-12-23T05:34:37.308427-05:00"
         },
         "l_series": [
           {
@@ -1134,12 +1134,12 @@
       },
       {
         "ticker": "BTC-USD",
-        "updated": "2026-12-23T17:20:14.560924+08:00",
+        "updated": "2026-12-23T18:34:39.916534+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "no H4 C3 closure (Fractal quiet)",
-          "ts": "2026-12-23T04:20:14.279337-05:00"
+          "ts": "2026-12-23T05:34:39.633968-05:00"
         },
         "l_series": [
           {
@@ -1265,11 +1265,11 @@
   },
   "bandit_shadow": {
     "available": true,
-    "generated_at": "2026-12-23T09:21:34.574135+00:00",
+    "generated_at": "2026-12-23T13:35:34.648876+00:00",
     "shadow_only": true,
-    "n_intents": 168,
+    "n_intents": 169,
     "n_resolved": 125,
-    "n_open": 0,
+    "n_open": 1,
     "take_rate": 0.568,
     "active_policy": "hier_ts",
     "groups": {
@@ -1317,23 +1317,23 @@
     ],
     "context_coverage": {
       "atr_pct": {
-        "n_measured": 134,
-        "n_total": 168,
-        "pct": 79.8
+        "n_measured": 135,
+        "n_total": 169,
+        "pct": 79.9
       },
       "dxy_dir": {
-        "n_measured": 166,
-        "n_total": 168,
+        "n_measured": 167,
+        "n_total": 169,
         "pct": 98.8
       },
       "htf_flow": {
         "n_measured": 0,
-        "n_total": 168,
+        "n_total": 169,
         "pct": 0.0
       },
       "red_green": {
         "n_measured": 0,
-        "n_total": 168,
+        "n_total": 169,
         "pct": 0.0
       }
     },
