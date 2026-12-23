@@ -1,16 +1,16 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-23T16:52:35.083165+00:00
+- Generated: 2026-12-23T17:36:49.533495+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 174 | resolved: 126 | still open: 3 | blocked before paper: 45
-- Active policy: hier_ts | bandit take rate: 0.5714
+- Intents: 178 | resolved: 127 | still open: 5 | blocked before paper: 46
+- Active policy: hier_ts | bandit take rate: 0.5748
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
-| bandit | 72 | -584.80 USD | -5.85 | 31.9% | 1,831.00 | 0.87 | 0.00% |
-| take_all | 126 | 1,169.43 USD | +11.69 | 38.1% | 1,036.00 | 1.18 | 58.03% |
+| bandit | 73 | -589.80 USD | -5.90 | 31.5% | 1,831.00 | 0.86 | 0.00% |
+| take_all | 127 | 1,164.43 USD | +11.64 | 37.8% | 1,036.00 | 1.18 | 58.28% |
 | crt_stair_only | 18 | -542.80 USD | -5.43 | 22.2% | 1,103.20 | 0.63 | 0.00% |
 
 ## Per strategy
@@ -20,7 +20,7 @@
 | B1-3in1 | 12 | 7 | 649.00 | 450.40 | +6.49 |
 | CRT | 2 | 1 | -210.00 | -105.00 | -2.10 |
 | H-Pattern | 3 | 1 | 46.80 | 156.80 | +0.47 |
-| OCS-BTC-5m | 44 | 23 | 772.60 | 118.60 | +7.73 |
+| OCS-BTC-5m | 45 | 24 | 767.60 | 113.60 | +7.68 |
 | RSI-Div | 1 | 1 | 156.80 | 156.80 | +1.57 |
 | Stair | 16 | 11 | -332.80 | -69.60 | -3.33 |
 | TTrades-L12 | 6 | 3 | -106.40 | -315.00 | -1.06 |
@@ -34,21 +34,21 @@
 |---|---|---|---|
 | B1 | 0 | 0 | 0.00 |
 | B1-3in1 | 12 | 7 | 649.00 |
-| OCS-BTC-5m | 44 | 23 | 772.60 |
+| OCS-BTC-5m | 45 | 24 | 767.60 |
 | TTrades | 0 | 0 | 0.00 |
 | Argon-Gold | 0 | 0 | 0.00 |
 
 ## Reconciliation against the live book
 
-- Matched signals: 92
+- Matched signals: 93
 - Mismatched: 0
 
 ## Context features measured
 
-- atr_pct: 140/174 (80.5%)
-- dxy_dir: 172/174 (98.9%)
-- htf_flow: 0/174 (0.0%)
-- red_green: 0/174 (0.0%)
+- atr_pct: 142/178 (79.8%)
+- dxy_dir: 176/178 (98.9%)
+- htf_flow: 0/178 (0.0%)
+- red_green: 0/178 (0.0%)
 
 ## Apex buffer
 
