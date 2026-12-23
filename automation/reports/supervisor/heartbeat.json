@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22T22:36:27.061823+00:00",
+  "timestamp": "2026-12-23T16:47:54.772809+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -21,10 +21,9 @@
   },
   "yw_daily_today": {
     "workflow": "yw-daily",
-    "today": "2026-12-22",
-    "ran_today": true,
-    "success_today": true,
-    "last_id": 51171906930
+    "today": "2026-12-23",
+    "ran_today": false,
+    "success_today": false
   },
   "workflows": [
     {
@@ -79,21 +78,21 @@
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
-          "id": 51187757270,
-          "conclusion": "success",
-          "created_at": "2026-12-22T22:34:41Z",
-          "event": "workflow_dispatch"
-        },
-        {
-          "id": 51162428661,
+          "id": 51385576037,
           "conclusion": "cancelled",
-          "created_at": "2026-12-22T20:30:47Z",
+          "created_at": "2026-12-23T16:45:33Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 51133364225,
-          "conclusion": "failure",
-          "created_at": "2026-12-22T18:14:57Z",
+          "id": 51371355796,
+          "conclusion": "cancelled",
+          "created_at": "2026-12-23T15:39:15Z",
+          "event": "workflow_dispatch"
+        },
+        {
+          "id": 51310614580,
+          "conclusion": "cancelled",
+          "created_at": "2026-12-23T10:33:52Z",
           "event": "workflow_dispatch"
         }
       ],
@@ -155,12 +154,12 @@
   },
   "live_scan_positions": {
     "source": "live_scan",
-    "n_open": 0,
+    "n_open": 1,
     "n_stale_24h": 0,
     "issues": [],
-    "long_count": 0,
+    "long_count": 1,
     "short_count": 0,
-    "total_risk": 0.0,
+    "total_risk": 183.2232142857143,
     "deep_loss_positions": []
   }
 }
