@@ -1,12 +1,35 @@
 {
-  "ts": "2026-12-23T16:55:46.102271+08:00",
+  "ts": "2026-12-23T17:20:11.711938+08:00",
   "ticker": "MNQ=F",
-  "h4_bars": 147,
-  "m15_bars": 476,
+  "h4_bars": 148,
+  "m15_bars": 477,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "no C2 closure (sweep+reclaim) on C2",
+      "stage": "CISD not confirmed",
+      "detail": "no break",
+      "direction": "short",
+      "poi": {
+        "found": true,
+        "basis": "structural pivots",
+        "prior_extreme": 28342.5,
+        "swing_levels": [
+          27033.25,
+          27071.5,
+          27725.25,
+          28283.0,
+          28342.5
+        ],
+        "pivot_count": 20,
+        "fvg_count": 15
+      },
+      "cisd": {
+        "confirmed": false,
+        "opposing_open": 26296.75,
+        "series_length": 1,
+        "last_close": 27816.25,
+        "reason": "no break"
+      },
       "strategy": "TTrades-L12",
       "has_levels": false
     },
