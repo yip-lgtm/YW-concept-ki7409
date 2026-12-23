@@ -1,8 +1,8 @@
 {
-  "ts": "2026-12-24T05:32:59.873794+08:00",
+  "ts": "2026-12-24T05:42:54.595346+08:00",
   "ticker": "MNQ=F",
   "h4_bars": 151,
-  "m15_bars": 526,
+  "m15_bars": 527,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
@@ -11,10 +11,41 @@
       "has_levels": false
     },
     "TTrades-L13": {
-      "fired": false,
-      "stage": "C3 not an expansion candle (wick too large)",
+      "fired": true,
       "strategy": "TTrades-L13",
-      "has_levels": false
+      "direction": "long",
+      "stage": "C3 continuation order block",
+      "cisd": {
+        "confirmed": true,
+        "opposing_open": 26321.25,
+        "series_length": 2,
+        "last_close": 28170.25,
+        "reason": "cisd_long"
+      },
+      "order_block": {
+        "ob_high": 28094.5,
+        "ob_low": 28057.25,
+        "ob_eq": 28075.875,
+        "rule": "opposing (bearish) candle confirms HTF wick"
+      },
+      "c2_eq": 28043.125,
+      "c2_high": 28166.0,
+      "c2_low": 27920.25,
+      "c3_high": 28185.75,
+      "c3_low": 28140.5,
+      "swing_level": 27920.25,
+      "entry_ref": 28170.25,
+      "target_r": 2.0,
+      "has_levels": true,
+      "entry": 28170.25,
+      "sl": 28027.57,
+      "t1": 28312.93,
+      "t2_close": 28401.11,
+      "t3": 28543.79,
+      "risk": 142.68,
+      "sl_basis": "outside continuation order block (L13 \u00a72)",
+      "sl_buffer": 29.68,
+      "atr_h4": 197.88
     },
     "TTrades-L14": {
       "fired": true,
@@ -40,22 +71,22 @@
       "poi_note": "C2 range [27700, 28004] contains swing 27970",
       "cisd": {
         "confirmed": true,
-        "opposing_open": 26288.25,
+        "opposing_open": 26321.25,
         "series_length": 2,
-        "last_close": 28169.25,
+        "last_close": 28170.25,
         "reason": "cisd_long"
       },
       "c_eq": 27852.375,
       "swing_level": 27700.25,
-      "entry_ref": 28169.25,
+      "entry_ref": 28170.25,
       "target_r": 2.0,
       "has_levels": true,
-      "entry": 28169.25,
+      "entry": 28170.25,
       "sl": 27670.57,
-      "t1": 28667.93,
-      "t2_close": 28976.12,
-      "t3": 29474.8,
-      "risk": 498.68,
+      "t1": 28669.93,
+      "t2_close": 28978.73,
+      "t3": 29478.42,
+      "risk": 499.68,
       "sl_basis": "beyond protected swing (C2/C3 extreme)",
       "sl_buffer": 29.68,
       "atr_h4": 197.88
