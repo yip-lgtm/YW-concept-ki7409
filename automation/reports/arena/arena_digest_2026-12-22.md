@@ -18,5 +18,5 @@
 | 11 | Argon-Gold | 2 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-148 | — |
 | 12 | RSI-Div | 2 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-3,102 | — |
 | 13 | TTrades-L14 | 1 | hold | 1 | down 0% | down 0.00 | down 0.00 | $-100 | $-800 | — |
-| 14 | TTrades-L13 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+9,808 | — |
-| 15 | TTrades-L12 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-60 | — |
+| 14 | TTrades-L13 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+9,911 | — |
+| 15 | TTrades-L12 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-85 | — |
