@@ -1,24 +1,47 @@
 {
-  "ts": "2026-12-24T07:52:32.135098+08:00",
+  "ts": "2026-12-24T09:23:54.436584+08:00",
   "ticker": "BTC-USD",
-  "h4_bars": 180,
-  "m15_bars": 672,
+  "h4_bars": 175,
+  "m15_bars": 579,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "no C2 closure (sweep+reclaim) on C2",
+      "stage": "CISD not confirmed",
+      "detail": "no break",
+      "direction": "short",
+      "poi": {
+        "found": true,
+        "basis": "structural pivots",
+        "prior_extreme": 49473.3984375,
+        "swing_levels": [
+          46438.80859375,
+          47281.0390625,
+          47374.91015625,
+          47419.671875,
+          49473.3984375
+        ],
+        "pivot_count": 24,
+        "fvg_count": 8
+      },
+      "cisd": {
+        "confirmed": false,
+        "opposing_open": 45190.359375,
+        "series_length": 2,
+        "last_close": 47099.87109375,
+        "reason": "no break"
+      },
       "strategy": "TTrades-L12",
       "has_levels": false
     },
     "TTrades-L13": {
       "fired": false,
-      "stage": "C3 not an expansion candle (wick too large)",
+      "stage": "C2 not an expansion candle (wick too large)",
       "strategy": "TTrades-L13",
       "has_levels": false
     },
     "TTrades-L14": {
       "fired": false,
-      "stage": "swept but did not close back inside C1 \u2014 continuation, not a closure",
+      "stage": "no sweep and no body break \u2014 outside the model, no subjective fill",
       "strategy": "TTrades-L14",
       "has_levels": false
     }

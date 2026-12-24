@@ -1,64 +1,28 @@
 {
-  "ts": "2026-12-24T07:52:25.695862+08:00",
+  "ts": "2026-12-24T09:23:49.714830+08:00",
   "ticker": "MNQ=F",
-  "h4_bars": 151,
-  "m15_bars": 531,
+  "h4_bars": 152,
+  "m15_bars": 537,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "no C2 closure (sweep+reclaim) on C2",
+      "stage": "no POI",
+      "detail": "C2 [28094, 28258] misses nearest swing 28283 by 25",
+      "direction": "short",
       "strategy": "TTrades-L12",
       "has_levels": false
     },
     "TTrades-L13": {
       "fired": false,
-      "stage": "C3 not an expansion candle (wick too large)",
+      "stage": "C2 not an expansion candle (wick too large)",
       "strategy": "TTrades-L13",
       "has_levels": false
     },
     "TTrades-L14": {
-      "fired": true,
+      "fired": false,
+      "stage": "swept but did not close back inside C1 \u2014 continuation, not a closure",
       "strategy": "TTrades-L14",
-      "direction": "long",
-      "closure": "c2_closure",
-      "trade_candle": "C3",
-      "stage": "c2_closure \u2014 trade C3",
-      "poi": {
-        "found": true,
-        "basis": "structural pivots",
-        "prior_extreme": 27370.75,
-        "swing_levels": [
-          27370.75,
-          27577.75,
-          27585.25,
-          27970.5,
-          27989.0
-        ],
-        "pivot_count": 21,
-        "fvg_count": 15
-      },
-      "poi_note": "C2 range [27700, 28004] contains swing 27970",
-      "cisd": {
-        "confirmed": true,
-        "opposing_open": 26297.0,
-        "series_length": 1,
-        "last_close": 28182.25,
-        "reason": "cisd_long"
-      },
-      "c_eq": 27852.375,
-      "swing_level": 27700.25,
-      "entry_ref": 28182.25,
-      "target_r": 2.0,
-      "has_levels": true,
-      "entry": 28182.25,
-      "sl": 27669.79,
-      "t1": 28694.71,
-      "t2_close": 29011.41,
-      "t3": 29523.87,
-      "risk": 512.46,
-      "sl_basis": "beyond protected swing (C2/C3 extreme)",
-      "sl_buffer": 30.46,
-      "atr_h4": 203.05
+      "has_levels": false
     }
   }
 }

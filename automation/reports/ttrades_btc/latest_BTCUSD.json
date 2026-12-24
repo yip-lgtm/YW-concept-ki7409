@@ -1,33 +1,35 @@
 {
-  "ts": "2026-12-23T18:52:31.830246-05:00",
+  "ts": "2026-12-23T20:23:54.201939-05:00",
   "ticker": "BTC-USD",
   "strategy": "TTrades-Fractal",
-  "swing_type": "C3",
-  "side": "bullish",
+  "swing_type": "C2",
+  "side": "bearish",
   "swing": {
-    "type": "c3_closure",
-    "side": "bullish",
-    "c2_low": 46088.94921875,
-    "c2_eq": 46720.958984375,
-    "c4_close": 46977.26953125,
-    "swing_level": 46088.94921875,
-    "direction": "long"
+    "type": "c2_closure",
+    "side": "bearish",
+    "c2_high": 47299.9296875,
+    "c2_low": 46800.01171875,
+    "c2_close": 47021.23046875,
+    "c2_eq": 47049.970703125,
+    "c3_close": 47099.87109375,
+    "swing_level": 47299.9296875,
+    "direction": "short"
   },
   "cisd": {
-    "confirmed": true,
-    "opposing_open": 44618.66015625,
+    "confirmed": false,
+    "opposing_open": 45190.359375,
     "series_length": 2,
-    "last_close": 46977.26953125,
-    "reason": "cisd_long"
+    "last_close": 47099.87109375,
+    "reason": "no break"
   },
-  "eq_respected": true,
+  "eq_respected": false,
   "d1_trend": {
-    "aligned": false,
+    "aligned": true,
     "trend": "downtrend",
-    "d1_close": 46977.26953125,
-    "d1_ema50": 56194.853931202946,
-    "d1_ema20": 48411.53367988301,
-    "reason": "D1 downtrend (counter-trend)"
+    "d1_close": 47099.87109375,
+    "d1_ema50": 56199.66183561552,
+    "d1_ema20": 48423.21001916873,
+    "reason": "D1 downtrend"
   },
   "weekly_profile": {
     "profile": "unknown",
@@ -36,14 +38,14 @@
   },
   "daily_profile": {
     "london_expanded": true,
-    "london_range": 1322.19140625,
+    "london_range": 1264.01953125,
     "skip_ny": true
   },
   "account_size": 247000,
   "risk_pct": 0.0025,
   "risk_amount": 617.5,
   "actionable": false,
-  "reason": "D1 counter-trend (downtrend); London expanded (skip NY)",
+  "reason": "CISD not confirmed; EQ not respected; London expanded (skip NY)",
   "paper_mode": true,
   "trade_mode": "paper",
   "paper_reason": "no paper trade history (default paper)"
