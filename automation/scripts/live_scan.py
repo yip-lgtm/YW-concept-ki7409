@@ -220,6 +220,10 @@ STATS_FILE = LIVE_DIR / "stats.json"
 # inside a freshness + price-drift window or expired. See
 # automation/src/pending_grades.py.
 PENDING_FILE = LIVE_DIR / "pending_grades.jsonl"
+# Verdicts the LLM already paid for. A setup that stays on the chart gets
+# re-detected by every scan, and the grader has no memory of the answer it
+# gave last time. This file is that memory. See automation/src/grade_cache.py.
+GRADE_CACHE_FILE = LIVE_DIR / "grade_cache.json"
 DAILY_DIR = LIVE_DIR / "daily"
 DAILY_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -1573,8 +1577,16 @@ Detector result: {json.dumps(det_summary, default=str)[:500]}
         content, _llm_err = chat(
             prompt,
             system="你是量化交易員。直接輸出 GRADE/CONFIDENCE/REASON。",
-            max_tokens=1024,
+            max_tokens=512,
             timeout=30,
+            # The grader is a fixed-shape judge - the prompt asks for
+            # "GRADE: X | CONFIDENCE: n | REASON: ..." and nothing else.
+            # In adaptive mode MiniMax-M3 spent ~140 reasoning tokens per
+            # call before emitting the same answer (measured on this exact
+            # prompt: 505 tokens/call adaptive vs 342 with thinking off),
+            # and in the worst case burned the whole budget reasoning and
+            # never answered at all.
+            thinking="disabled",
         )
         if _llm_err:
             # Keep the full error. The old [:80] cut the body off mid-word
@@ -1609,6 +1621,42 @@ Detector result: {json.dumps(det_summary, default=str)[:500]}
         return {"grade": "?", "confidence": 0, "reason": f"err: {type(e).__name__}: {e}"}
     _llm_fail("no parse: %s" % content[:200])
     return {"grade": "?", "confidence": 0, "reason": "no parse"}
+
+
+def _resolve_grade(det: dict, cache: dict, scan_grades: dict):
+    """Grade one candidate, reusing a verdict we already paid for.
+
+    Returns (grade_data, hit, direction, cacheable).
+
+    * hit is True when the verdict came out of the cache instead of a
+      fresh LLM call - that is the whole point of the cache.
+    * cacheable is False for a candidate whose direction is unknown: the
+      cache key would be "strategy|ticker|unknown", which could serve a
+      verdict for a different setup. Those always get a fresh call.
+
+    Kept as a separate function so it can be tested without a network or
+    an API key.
+    """
+    _cdir = _normalize_direction(det.get("direction", ""))
+    _ckey = grade_cache.key(det.get("strategy"), det.get("ticker"), _cdir)
+    _cprice = det.get("last_close")
+    _cacheable = _cdir != "unknown"
+    grade_data = scan_grades.get(_ckey)
+    if grade_data is not None:
+        # Already answered in this very scan (the same setup arrived
+        # twice). One answer serves both.
+        return grade_data, True, _cdir, _cacheable
+    if _cacheable:
+        grade_data = grade_cache.get(cache, det.get("strategy"),
+                                     det.get("ticker"), _cdir, _cprice)
+        if grade_data is not None:
+            _age = int(max(0.0, time.time() - float(grade_data.get("ts") or 0)) // 60)
+            print(f"    [cache] reuse verdict for {_ckey} (age {_age} min)")
+            scan_grades[_ckey] = grade_data
+            return grade_data, True, _cdir, _cacheable
+    grade_data = llm_grade(det.get("strategy"), det.get("ticker"), det)
+    scan_grades[_ckey] = grade_data
+    return grade_data, False, _cdir, _cacheable
 
 
 def send_telegram(text: str) -> int:
@@ -1701,6 +1749,7 @@ if _SRC not in _sys.path:
 
 from llm_client import chat  # noqa: E402
 import pending_grades  # noqa: E402
+import grade_cache  # noqa: E402
 from contract_specs import size_position, usd_per_point  # noqa: E402
 from tg_ledger import mark_sent  # noqa: E402
 from audit import log_action
@@ -1895,6 +1944,17 @@ def main() -> int:
     # Step 3: LLM grading on detector signals
     fired = []
     _enqueued = 0
+    # Verdicts the LLM already paid for. A setup that stays on the chart is
+    # re-detected by every scan, and the grader has no memory of the answer
+    # it gave last time - so the same question was being bought over and
+    # over until the Token Plan window ran dry. See
+    # automation/src/grade_cache.py for the rules.
+    _cache = grade_cache.prune(grade_cache.load(GRADE_CACHE_FILE))
+    _cache_hits = 0
+    _cache_misses = 0
+    # Inside one scan the same setup can arrive twice (two detectors, or the
+    # same detector on two bars). One answer serves both.
+    _scan_grades = {}
     for det in detections:
         if not det.get("present"):
             continue
@@ -1915,9 +1975,18 @@ def main() -> int:
             grade = "A" if abs(det.get("vote", 0)) >= 4 and det.get("conf", 0) >= 0.55 else "B"
             conf = int(det.get("conf", 0) * 100)
             reason = f"OCS vote={det.get('vote')} conf={det.get('conf'):.2f} layer={det.get('layer_score', 0):.2f}"
+            grade_data = {"grade": grade, "confidence": conf, "reason": reason}
         else:
-            # Invoke LLM
-            grade_data = llm_grade(det["strategy"], det["ticker"], det)
+            # Reuse a verdict the LLM already gave for this exact setup,
+            # while it is still fresh and still describes the current
+            # price. A different strategy, ticker, direction or a price
+            # that ran away is a different question and gets a fresh call.
+            grade_data, _hit, _cdir, _cacheable = _resolve_grade(
+                det, _cache, _scan_grades)
+            if _hit:
+                _cache_hits += 1
+            elif _cacheable:
+                _cache_misses += 1
             grade = grade_data["grade"]
             conf = grade_data["confidence"]
             reason = grade_data["reason"]
@@ -1934,6 +2003,20 @@ def main() -> int:
             except Exception as _qe:
                 print(f"    [pending] could not queue candidate: {_qe}")
             continue
+        # A verdict the LLM actually gave is worth remembering: the same
+        # setup is re-detected by the next scan, and buying the same answer
+        # twice is exactly what drained the Token Plan window.
+        if (det.get("strategy") != "OCS-BTC-5m" and _cdir != "unknown"
+                and not _grading_failed(grade_data)):
+            try:
+                _cache = grade_cache.put(_cache, det.get("strategy"),
+                                         det.get("ticker"), _cdir,
+                                         det.get("last_close"),
+                                         grade_data.get("grade"),
+                                         grade_data.get("confidence"),
+                                         grade_data.get("reason"))
+            except Exception as _ce:
+                print(f"    [cache] could not store verdict: {_ce}")
         # BTC amplification: boost conf by +10 (volatility bonus)
         ticker = det.get("ticker", "")
         if ticker == "BTC-USD" and BTC_FORCE_MODE:
@@ -1997,6 +2080,14 @@ def main() -> int:
         log_action("strategy-agent", "signal", f"{det['strategy']} {det['ticker']}", grade,
                   f"conf={conf}% dir={signal.get('direction', '?')}", "Power 3 (Strategy Agent)")
     print(f"[live_scan] LLM-confirmed signals: {len(fired)}")
+    # Persist the verdicts this scan bought so the next scan of the same
+    # setup does not have to buy them again.
+    try:
+        grade_cache.save(GRADE_CACHE_FILE, _cache)
+        print(f"[live_scan] grade cache saved ({len(_cache)} verdicts, "
+              f"{_cache_hits} reused this scan)")
+    except Exception as _se:
+        print(f"[live_scan] grade cache not saved: {_se}")
     # Time-of-day filter
     filtered = []
     for sig in fired:
@@ -2239,6 +2330,11 @@ def main() -> int:
             "failures": LLM_CALL_STATS["failures"],
             "ok": LLM_CALL_STATS["failures"] == 0,
             "last_error": LLM_CALL_STATS["errors"][0] if LLM_CALL_STATS["errors"] else "",
+            # How many verdicts were reused instead of bought again. The
+            # difference between these two numbers is what the cache saved.
+            "cache_hits": _cache_hits,
+            "cache_misses": _cache_misses,
+            "cache_entries": len(_cache),
         },
         # Candidates the grader could not judge, and what happened to the
         # ones carried over from earlier scans. n_enqueued > 0 with

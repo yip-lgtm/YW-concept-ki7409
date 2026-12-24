@@ -94,8 +94,10 @@ def check_llm_grade() -> None:
     ls = load("live_scan", SCRIPTS / "live_scan.py")
     calls: list[dict] = []
 
-    def fake_chat(prompt, system="", max_tokens=2048, temperature=0.2, timeout=45):
-        calls.append({"system": system, "max_tokens": max_tokens})
+    def fake_chat(prompt, system="", max_tokens=2048, temperature=0.2, timeout=45,
+                  thinking=None):
+        calls.append({"system": system, "max_tokens": max_tokens,
+                      "thinking": thinking})
         return "GRADE: A | CONFIDENCE: 82 | REASON: 結構完整", ""
 
     ls.chat = fake_chat
@@ -110,6 +112,14 @@ def check_llm_grade() -> None:
         FAILURES.append(f"llm_grade made {len(calls)} LLM calls, expected 1")
     if not calls or not calls[0]["system"]:
         FAILURES.append("llm_grade did not pass a system prompt")
+    # The grader is a fixed-shape judge ("GRADE: X | CONFIDENCE: n |
+    # REASON: ..."), so it does not need the model's reasoning budget. In
+    # adaptive mode MiniMax-M3 spent ~140 reasoning tokens per call before
+    # emitting the same answer (measured on this exact prompt: 505 tokens
+    # per call adaptive vs 342 with thinking off), and in the worst case
+    # burned the whole budget reasoning and never answered at all.
+    if calls[0].get("thinking") != "disabled":
+        FAILURES.append(f"llm_grade did not turn thinking off: {calls[0]}")
     print(f"[functional] llm_grade -> {res.get('grade')}/{res.get('confidence')}, "
           f"{len(calls)} call(s)")
 

@@ -18,8 +18,14 @@ name: '12 Strategy Live Scan — 24/7 Detector Sweep'
 on:
   schedule:
     # Restored 2026-09-22: was dispatch-only (comments still claimed 288/day) → HB went stale
-    # Match quota-reduced cadence used by unified-pipeline / ocs-btc (*/15)
-    - cron: '*/15 * * * *'
+    # 2026-12-24: */15 → */30. The Token Plan window ran dry three times in
+    # two days and the scans were buying the same verdict over and over: a
+    # setup that stays on the chart is re-detected and re-graded by every
+    # sweep. The grade cache in live_scan.py removes the duplicate LLM
+    # calls; halving the sweep removes the duplicate detector work too.
+    # The dispatcher cron (every 30 min) and the unified pipeline's own
+    # job still cover the gaps.
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
