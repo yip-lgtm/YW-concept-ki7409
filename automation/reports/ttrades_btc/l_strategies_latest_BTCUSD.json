@@ -1,12 +1,35 @@
 {
-  "ts": "2026-12-25T02:44:35.019715+08:00",
+  "ts": "2026-12-25T04:45:03.150505+08:00",
   "ticker": "BTC-USD",
-  "h4_bars": 179,
-  "m15_bars": 651,
+  "h4_bars": 180,
+  "m15_bars": 659,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "no C2 closure (sweep+reclaim) on C2",
+      "stage": "CISD not confirmed",
+      "detail": "no break",
+      "direction": "short",
+      "poi": {
+        "found": true,
+        "basis": "structural pivots",
+        "prior_extreme": 49482.55078125,
+        "swing_levels": [
+          47278.859375,
+          47299.9296875,
+          47314.98046875,
+          47419.078125,
+          49482.55078125
+        ],
+        "pivot_count": 25,
+        "fvg_count": 9
+      },
+      "cisd": {
+        "confirmed": false,
+        "opposing_open": 45287.890625,
+        "series_length": 2,
+        "last_close": 48396.5703125,
+        "reason": "no break"
+      },
       "strategy": "TTrades-L12",
       "has_levels": false
     },
