@@ -1,7 +1,7 @@
 {
-  "day": "2026-12-22",
-  "live_day": "2026-12-23",
-  "generated_at": "2026-12-24T02:36:24.721471+00:00",
+  "day": "2026-12-23",
+  "live_day": "2026-12-24",
+  "generated_at": "2026-12-24T06:07:59.128179+00:00",
   "rules": {
     "_meta": {
       "_comment": "Arena rules \u2014 the 15 strategy agents trade each other on virtual accounts. This is a PAPER competition: it never places a broker order, it only moves numbers in its own account files. The governance ladder in strategy_levels.json is NOT touched by the arena; the arena keeps its own level counter so the live promotion rules (n>=10 over 14 days, 2 consecutive days) stay intact.",
@@ -77,6 +77,37 @@
       "rank": 1
     },
     {
+      "agent": "Two-Yang",
+      "level": 6,
+      "level_before": 5,
+      "action": "promote",
+      "reason": "PF 99.0 > 1.0, WR 100%, n=1",
+      "equity_usd": -2173.0,
+      "live": {
+        "n": 0,
+        "PF": 0.0,
+        "WR": 0.0,
+        "RR": 0.0,
+        "pnl_usd": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "realised_usd": -2173.0,
+      "open_positions": 0,
+      "unrealised_usd": 0,
+      "today": {
+        "n": 1,
+        "PF": 99.0,
+        "WR": 1.0,
+        "RR": 99.0,
+        "pnl_usd": 161.8,
+        "wins": 1,
+        "losses": 0
+      },
+      "instruments": [],
+      "rank": 2
+    },
+    {
       "agent": "CRT",
       "level": 6,
       "level_before": 6,
@@ -105,7 +136,7 @@
         "losses": 0
       },
       "instruments": [],
-      "rank": 2
+      "rank": 3
     },
     {
       "agent": "3-Pushes",
@@ -113,7 +144,7 @@
       "level_before": 6,
       "action": "hold",
       "reason": "no settled day yet",
-      "equity_usd": 1201.2,
+      "equity_usd": 1257.05,
       "live": {
         "n": 0,
         "PF": 0.0,
@@ -124,8 +155,8 @@
         "losses": 0
       },
       "realised_usd": 1201.2,
-      "open_positions": 0,
-      "unrealised_usd": 0,
+      "open_positions": 2,
+      "unrealised_usd": 55.85,
       "today": {
         "n": 0,
         "PF": 0.0,
@@ -135,8 +166,11 @@
         "wins": 0,
         "losses": 0
       },
-      "instruments": [],
-      "rank": 3
+      "instruments": [
+        "GC=F",
+        "MNQ=F"
+      ],
+      "rank": 4
     },
     {
       "agent": "B1",
@@ -167,7 +201,7 @@
         "losses": 0
       },
       "instruments": [],
-      "rank": 4
+      "rank": 5
     },
     {
       "agent": "Stair",
@@ -186,37 +220,6 @@
         "losses": 0
       },
       "realised_usd": 1695.6,
-      "open_positions": 0,
-      "unrealised_usd": 0,
-      "today": {
-        "n": 0,
-        "PF": 0.0,
-        "WR": 0.0,
-        "RR": 0.0,
-        "pnl_usd": 0,
-        "wins": 0,
-        "losses": 0
-      },
-      "instruments": [],
-      "rank": 5
-    },
-    {
-      "agent": "Two-Yang",
-      "level": 5,
-      "level_before": 5,
-      "action": "hold",
-      "reason": "no settled day yet",
-      "equity_usd": -2334.8,
-      "live": {
-        "n": 0,
-        "PF": 0.0,
-        "WR": 0.0,
-        "RR": 0.0,
-        "pnl_usd": 0,
-        "wins": 0,
-        "losses": 0
-      },
-      "realised_usd": -2334.8,
       "open_positions": 0,
       "unrealised_usd": 0,
       "today": {
@@ -299,7 +302,7 @@
       "level_before": 4,
       "action": "hold",
       "reason": "no settled day yet",
-      "equity_usd": -2016.8,
+      "equity_usd": -1871.51,
       "live": {
         "n": 0,
         "PF": 0.0,
@@ -310,8 +313,8 @@
         "losses": 0
       },
       "realised_usd": -2016.8,
-      "open_positions": 0,
-      "unrealised_usd": 0,
+      "open_positions": 4,
+      "unrealised_usd": 145.29,
       "today": {
         "n": 0,
         "PF": 0.0,
@@ -321,7 +324,12 @@
         "wins": 0,
         "losses": 0
       },
-      "instruments": [],
+      "instruments": [
+        "M2K=F",
+        "MES=F",
+        "MGC=F",
+        "MNQ=F"
+      ],
       "rank": 9
     },
     {
@@ -372,8 +380,8 @@
         "losses": 0
       },
       "realised_usd": -148.39,
-      "open_positions": 0,
-      "unrealised_usd": 0,
+      "open_positions": 1,
+      "unrealised_usd": 0.0,
       "today": {
         "n": 0,
         "PF": 0.0,
@@ -383,7 +391,9 @@
         "wins": 0,
         "losses": 0
       },
-      "instruments": [],
+      "instruments": [
+        "GC=F"
+      ],
       "rank": 11
     },
     {
@@ -418,45 +428,12 @@
       "rank": 12
     },
     {
-      "agent": "TTrades-L14",
-      "level": 1,
-      "level_before": 1,
-      "action": "hold",
-      "reason": "n=1, PF 0.0, WR 0% \u2014 did not qualify",
-      "equity_usd": -815.44,
-      "live": {
-        "n": 0,
-        "PF": 0.0,
-        "WR": 0.0,
-        "RR": 0.0,
-        "pnl_usd": 0,
-        "wins": 0,
-        "losses": 0
-      },
-      "realised_usd": -800.0,
-      "open_positions": 1,
-      "unrealised_usd": -15.44,
-      "today": {
-        "n": 1,
-        "PF": 0.0,
-        "WR": 0.0,
-        "RR": 0.0,
-        "pnl_usd": -100.0,
-        "wins": 0,
-        "losses": 1
-      },
-      "instruments": [
-        "MNQ=F"
-      ],
-      "rank": 13
-    },
-    {
       "agent": "TTrades-L13",
       "level": 1,
       "level_before": 1,
       "action": "hold",
       "reason": "no settled day yet",
-      "equity_usd": 9824.9,
+      "equity_usd": 9672.25,
       "live": {
         "n": 0,
         "PF": 0.0,
@@ -468,7 +445,7 @@
       },
       "realised_usd": -600.0,
       "open_positions": 1,
-      "unrealised_usd": 10424.9,
+      "unrealised_usd": 10272.25,
       "today": {
         "n": 0,
         "PF": 0.0,
@@ -481,7 +458,7 @@
       "instruments": [
         "BTC-USD"
       ],
-      "rank": 14
+      "rank": 13
     },
     {
       "agent": "TTrades-L12",
@@ -489,7 +466,7 @@
       "level_before": 1,
       "action": "hold",
       "reason": "no settled day yet",
-      "equity_usd": -113.1,
+      "equity_usd": -121.06,
       "live": {
         "n": 0,
         "PF": 0.0,
@@ -501,7 +478,40 @@
       },
       "realised_usd": -400.0,
       "open_positions": 1,
-      "unrealised_usd": 286.9,
+      "unrealised_usd": 278.94,
+      "today": {
+        "n": 0,
+        "PF": 0.0,
+        "WR": 0.0,
+        "RR": 0.0,
+        "pnl_usd": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "instruments": [
+        "MNQ=F"
+      ],
+      "rank": 14
+    },
+    {
+      "agent": "TTrades-L14",
+      "level": 1,
+      "level_before": 1,
+      "action": "hold",
+      "reason": "no settled day yet",
+      "equity_usd": -807.12,
+      "live": {
+        "n": 0,
+        "PF": 0.0,
+        "WR": 0.0,
+        "RR": 0.0,
+        "pnl_usd": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "realised_usd": -800.0,
+      "open_positions": 1,
+      "unrealised_usd": -7.12,
       "today": {
         "n": 0,
         "PF": 0.0,
