@@ -59,10 +59,10 @@ amber = a number with no data file to check it against.
 
 ## Verified
 
+- Two-Yang MGC=F: row metrics
 - OCS-BTC-5m BTC-USD: row metrics
-- Stair MNQ=F: row metrics
-- TTrades L13 (ttrades-l13): row metrics
 - 兩陽夾一陰 (two-yang): row metrics
+- TTrades L13 (ttrades-l13): row metrics
 - OCS BTC 5m (ocs-btc): row metrics
 - Stair Pattern (stair-pattern): row metrics
 - CRT (crt): row metrics

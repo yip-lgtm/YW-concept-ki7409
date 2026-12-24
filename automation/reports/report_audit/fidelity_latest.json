@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-23T12:33:48.676710+00:00",
-  "generated_at_hkt": "2026-12-23 20:33 HKT",
+  "generated_at": "2026-12-24T12:42:26.826111+00:00",
+  "generated_at_hkt": "2026-12-24 20:42 HKT",
   "counts": {
-    "red": 0,
-    "amber": 1,
+    "red": 1,
+    "amber": 0,
     "ok": 0
   },
   "findings": [
     {
       "family": "strategy_fidelity",
       "check": "implements the SOP",
-      "severity": "amber",
+      "severity": "red",
       "subject": "Argon Gold (argon-gold)",
-      "expected": "a judgement",
-      "actual": "unverifiable",
-      "detail": "HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"077af2acaa0fe566c0702be47198e6a1\"}\n"
+      "expected": "the SOP implemented in code",
+      "actual": "divergent (score 48)",
+      "detail": "missing: Model A is not tied to the trigger bar and may accept a sweep/rejection that occurred before the M5 box-body breakout; the SOP requires the M5/M15 confirmation candle and entry flow to be coherent., Model B is not evaluated relative to the trigger bar or the preceding Lower High that must be broken; the implementation checks only the last bar of the entire M5 frame and can report a model whose MSB predates the box breakout., No explicit $50 per-trade risk sizing is implemented; the constant SPOT_RISK_USD=50 is unused.; diverges: The detector scans up to six historical M5 bars but assigns the entry to the current close rather than requiring the trigger candle itself to be the confirming/entry candle. This can turn an old breakout into a new entry and changes the 1R/1.5R distances., The stop-distance cap is checked using the trigger candle's body edge, but after selecting a historical trigger the implementation re-derives risk from the current close without rechecking that the current-close stop remains within $5.0., The implementation adds a 2.0R third target, which the SOP does not specify."
     }
   ]
 }
