@@ -1,16 +1,16 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-24T01:55:08.911899+00:00
+- Generated: 2026-12-24T02:35:16.601093+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 191 | resolved: 131 | still open: 11 | blocked before paper: 49
-- Active policy: hier_ts | bandit take rate: 0.5878
+- Intents: 192 | resolved: 132 | still open: 10 | blocked before paper: 50
+- Active policy: hier_ts | bandit take rate: 0.5909
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
-| bandit | 77 | 190.20 USD | +1.90 | 33.8% | 1,831.00 | 1.04 | 407.47% |
-| take_all | 131 | 1,944.43 USD | +19.44 | 38.9% | 1,036.00 | 1.29 | 39.86% |
+| bandit | 78 | 85.20 USD | +0.85 | 33.3% | 1,831.00 | 1.02 | 786.38% |
+| take_all | 132 | 1,839.43 USD | +18.39 | 38.6% | 1,036.00 | 1.27 | 36.89% |
 | crt_stair_only | 18 | -542.80 USD | -5.43 | 22.2% | 1,103.20 | 0.63 | 0.00% |
 
 ## Per strategy
@@ -26,7 +26,7 @@
 | TTrades-L12 | 6 | 3 | -106.40 | -315.00 | -1.06 |
 | TTrades-L13 | 18 | 10 | -580.97 | -1,050.00 | -5.81 |
 | TTrades-L14 | 10 | 5 | 259.00 | -263.20 | +2.59 |
-| Two-Yang | 17 | 13 | 1,400.40 | 1,220.40 | +14.00 |
+| Two-Yang | 18 | 14 | 1,295.40 | 1,115.40 | +12.95 |
 
 ## Coverage of the strategies with no backtest data
 
@@ -40,17 +40,17 @@
 
 ## Reconciliation against the live book
 
-- Matched signals: 97
+- Matched signals: 98
 - Mismatched: 0
 
 ## Context features measured
 
-- atr_pct: 147/191 (77.0%)
-- dxy_dir: 189/191 (99.0%)
-- htf_flow: 0/191 (0.0%)
-- red_green: 0/191 (0.0%)
+- atr_pct: 148/192 (77.1%)
+- dxy_dir: 190/192 (99.0%)
+- htf_flow: 0/192 (0.0%)
+- red_green: 0/192 (0.0%)
 
 ## Apex buffer
 
-- PAAPEX…091: buffer 900.00 USD left, day P/L 800.00, hold=False
+- PAAPEX…091: buffer 800.00 USD left, day P/L 700.00, hold=False
 
