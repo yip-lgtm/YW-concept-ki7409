@@ -8,18 +8,18 @@
 | 1 | TTrades-Fractal | 8 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+920 | — |
 | 2 | Two-Yang | 6 | promote | 1 | up 100% | up 99.00 | up 99.00 | $+162 | $-2,173 | — |
 | 3 | CRT | 6 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+3,584 | — |
-| 4 | 3-Pushes | 6 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+1,257 | — |
+| 4 | 3-Pushes | 6 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+1,263 | 2 單 · $+62 |
 | 5 | B1 | 6 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+471 | — |
 | 6 | Stair | 5 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+1,696 | — |
 | 7 | Kell-Cycle | 4 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+663 | — |
 | 8 | H-Pattern | 4 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-967 | — |
-| 9 | 50-20-Pullback | 4 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-1,872 | — |
+| 9 | 50-20-Pullback | 4 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-1,461 | 3 單 · $+500 |
 | 10 | OCS-BTC-5m | 3 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+256 | — |
-| 11 | Argon-Gold | 2 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-148 | — |
+| 11 | Argon-Gold | 2 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-248 | 1 單 · $-100 |
 | 12 | RSI-Div | 2 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-3,102 | — |
-| 13 | TTrades-L13 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+9,552 | — |
-| 14 | TTrades-L12 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-121 | — |
-| 15 | TTrades-L14 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-807 | — |
+| 13 | TTrades-L13 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $+9,038 | — |
+| 14 | TTrades-L12 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-161 | — |
+| 15 | TTrades-L14 | 1 | hold | 0 | down 0% | down 0.00 | down 0.00 | $+0 | $-766 | — |
 
 ⬆️ 升級：Two-Yang
 
