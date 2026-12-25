@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-25T14:47:34.759626+00:00",
+  "timestamp": "2026-12-25T20:12:23.980758+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -80,21 +80,21 @@
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
-          "id": 51801559084,
+          "id": 51841286724,
           "conclusion": "cancelled",
-          "created_at": "2026-12-25T14:43:16Z",
+          "created_at": "2026-12-25T20:09:03Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 51758134924,
+          "id": 51814097553,
           "conclusion": "cancelled",
-          "created_at": "2026-12-25T08:50:15Z",
+          "created_at": "2026-12-25T16:24:24Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 51751441517,
+          "id": 51807744170,
           "conclusion": "success",
-          "created_at": "2026-12-25T07:58:54Z",
+          "created_at": "2026-12-25T15:33:03Z",
           "event": "schedule"
         }
       ],
@@ -151,23 +151,22 @@
   ],
   "health": {
     "issues": [
-      "yw-daily not run today (2026-12-25 HKT)",
       "yw-publish-signal.yml: scheduled run failed: #51668154927 2026-12-24T21:14:25Z"
     ],
     "status": "warning",
-    "n_issues": 2
+    "n_issues": 1
   },
   "live_scan_positions": {
     "source": "live_scan",
     "n_open": 5,
-    "n_stale_24h": 0,
+    "n_stale_24h": 1,
     "issues": [
-      "All 5 positions SHORT (correlated bear risk)",
-      "High total risk: $270"
+      "Stale: Two-Yang M2K=F open 28h",
+      "High total risk: $288"
     ],
-    "long_count": 0,
-    "short_count": 5,
-    "total_risk": 270.1348214285714,
+    "long_count": 1,
+    "short_count": 4,
+    "total_risk": 288.1125,
     "deep_loss_positions": []
   }
 }
