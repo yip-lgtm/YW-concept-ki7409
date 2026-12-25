@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24T21:25:43.513359+00:00",
+  "timestamp": "2026-12-25T00:51:05.452018+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -21,10 +21,9 @@
   },
   "yw_daily_today": {
     "workflow": "yw-daily",
-    "today": "2026-12-24",
-    "ran_today": true,
-    "success_today": true,
-    "last_id": 51667242967
+    "today": "2026-12-25",
+    "ran_today": false,
+    "success_today": false
   },
   "workflows": [
     {
@@ -81,6 +80,12 @@
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
+          "id": 51696615932,
+          "conclusion": "cancelled",
+          "created_at": "2026-12-25T00:47:43Z",
+          "event": "workflow_dispatch"
+        },
+        {
           "id": 51668375719,
           "conclusion": "failure",
           "created_at": "2026-12-24T21:15:59Z",
@@ -91,17 +96,9 @@
           "conclusion": "cancelled",
           "created_at": "2026-12-24T20:44:33Z",
           "event": "workflow_dispatch"
-        },
-        {
-          "id": 51620394751,
-          "conclusion": "success",
-          "created_at": "2026-12-24T16:01:30Z",
-          "event": "schedule"
         }
       ],
-      "issues": [
-        "scheduled run failed: #51668375719 2026-12-24T21:15:59Z"
-      ]
+      "issues": []
     },
     {
       "workflow": "strategy-ranking.yml",
@@ -154,23 +151,21 @@
   ],
   "health": {
     "issues": [
-      "yw-publish-signal.yml: scheduled run failed: #51668154927 2026-12-24T21:14:25Z",
-      "ocs-btc-5m.yml: scheduled run failed: #51668375719 2026-12-24T21:15:59Z"
+      "yw-publish-signal.yml: scheduled run failed: #51668154927 2026-12-24T21:14:25Z"
     ],
     "status": "warning",
-    "n_issues": 2
+    "n_issues": 1
   },
   "live_scan_positions": {
     "source": "live_scan",
     "n_open": 5,
     "n_stale_24h": 0,
     "issues": [
-      "All 5 positions SHORT (correlated bear risk)",
-      "High total risk: $397"
+      "High total risk: $331"
     ],
-    "long_count": 0,
-    "short_count": 5,
-    "total_risk": 396.9790178571429,
+    "long_count": 1,
+    "short_count": 4,
+    "total_risk": 330.63482142857146,
     "deep_loss_positions": []
   }
 }
