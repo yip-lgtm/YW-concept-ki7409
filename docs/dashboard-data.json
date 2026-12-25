@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-25 09:56 HKT",
-  "hkt_timestamp": "2026-12-25T09:56:22.493126+08:00",
+  "generated_at": "2026-12-25 16:53 HKT",
+  "hkt_timestamp": "2026-12-25T16:53:18.976188+08:00",
   "window": "last_24h + today",
   "aggregate": {
     "trades_24h": 2,
     "trades_today": 1,
     "wins_24h": 1,
     "R_24h": 0.3,
-    "signals_24h": 22,
+    "signals_24h": 21,
     "wr_24h": 50.0
   },
   "ranking_24h": [
@@ -55,7 +55,7 @@
     },
     {
       "strategy": "Two-Yang",
-      "ticker": "BTC-USD",
+      "ticker": "GC=F",
       "n_trades": 5,
       "n_wins": 1,
       "n_losses": 4,
@@ -89,7 +89,7 @@
     "total_R": -5.08,
     "total_pnl_usd": -508.2
   },
-  "ranking_24h_updated": "2026-12-25T01:56:22.493143+00:00",
+  "ranking_24h_updated": "2026-12-25T08:53:18.976205+00:00",
   "strategies": [
     {
       "id": "ocs-btc",
@@ -488,7 +488,7 @@
         "pf": 0.0,
         "pnl": 0
       },
-      "signals_24h": 1,
+      "signals_24h": 0,
       "backtest_4d": {
         "n_trades": 0,
         "wr": 0,
@@ -1032,12 +1032,12 @@
     "agents": [
       {
         "ticker": "MNQ=F",
-        "updated": "2026-12-25T08:56:21.724510+08:00",
+        "updated": "2026-12-25T15:46:44.808258+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "no H4 C3 closure (Fractal quiet)",
-          "ts": "2026-12-24T19:56:21.495157-05:00"
+          "ts": "2026-12-25T02:46:44.464791-05:00"
         },
         "l_series": [
           {
@@ -1104,12 +1104,12 @@
       },
       {
         "ticker": "MGC=F",
-        "updated": "2026-12-25T08:56:23.273692+08:00",
+        "updated": "2026-12-25T15:46:46.683397+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "London expanded (skip NY)",
-          "ts": "2026-12-24T19:56:23.034875-05:00"
+          "ts": "2026-12-25T02:46:46.331058-05:00"
         },
         "l_series": [
           {
@@ -1176,20 +1176,20 @@
       },
       {
         "ticker": "BTC-USD",
-        "updated": "2026-12-25T08:56:24.745624+08:00",
+        "updated": "2026-12-25T15:46:48.605663+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
-          "reason": "D1 counter-trend (downtrend); London expanded (skip NY)",
-          "ts": "2026-12-24T19:56:24.514954-05:00"
+          "reason": "CISD not confirmed; EQ not respected",
+          "ts": "2026-12-25T02:46:48.248273-05:00"
         },
         "l_series": [
           {
             "strategy": "TTrades-L12",
             "fired": false,
-            "stage": "no POI",
-            "detail": "C2 [48174, 49456] misses nearest swing 46644 by 1530",
-            "direction": "long",
+            "stage": "CISD not confirmed",
+            "detail": "no break",
+            "direction": "short",
             "closure": null,
             "trade_candle": null,
             "poi_note": null,
@@ -1207,7 +1207,7 @@
           {
             "strategy": "TTrades-L13",
             "fired": false,
-            "stage": "C3 not an expansion candle (wick too large)",
+            "stage": "C2 not an expansion candle (wick too large)",
             "detail": null,
             "direction": null,
             "closure": null,
@@ -1227,9 +1227,9 @@
           {
             "strategy": "TTrades-L14",
             "fired": false,
-            "stage": "CISD not confirmed",
-            "detail": "no break",
-            "direction": "short",
+            "stage": "no POI",
+            "detail": "C2 [48174, 49456] misses nearest swing 46644 by 1530",
+            "direction": "long",
             "closure": "c2_closure",
             "trade_candle": null,
             "poi_note": null,
@@ -1307,29 +1307,29 @@
   },
   "bandit_shadow": {
     "available": true,
-    "generated_at": "2026-12-25T01:42:36.725409+00:00",
+    "generated_at": "2026-12-25T07:48:48.964551+00:00",
     "shadow_only": true,
-    "n_intents": 244,
-    "n_resolved": 145,
+    "n_intents": 247,
+    "n_resolved": 147,
     "n_open": 16,
-    "take_rate": 0.6069,
+    "take_rate": 0.6054,
     "active_policy": "hier_ts",
     "groups": {
       "bandit": {
-        "n": 88,
-        "net_pnl_usd": -141.2,
-        "net_r": -1.412,
-        "win_rate": 33.0,
+        "n": 89,
+        "net_pnl_usd": -246.2,
+        "net_r": -2.462,
+        "win_rate": 32.6,
         "max_drawdown_usd": 1831.0,
         "best_day_share": 0.0
       },
       "take_all": {
-        "n": 145,
-        "net_pnl_usd": 1528.03,
-        "net_r": 15.28,
-        "win_rate": 37.9,
+        "n": 147,
+        "net_pnl_usd": 1318.03,
+        "net_r": 13.18,
+        "win_rate": 37.4,
         "max_drawdown_usd": 1036.0,
-        "best_day_share": 0.4441
+        "best_day_share": 0.5149
       },
       "crt_stair_only": {
         "n": 18,
@@ -1341,7 +1341,7 @@
       }
     },
     "reconciliation": {
-      "n_matched": 110,
+      "n_matched": 112,
       "n_mismatched": 0,
       "examples": []
     },
@@ -1349,9 +1349,9 @@
       {
         "id": "PAAPEX\u2026091",
         "dd_limit_usd": -100.0,
-        "day_pnl": -8.2,
-        "buffer_raw_usd": 91.8,
-        "buffer_usd": 91.8,
+        "day_pnl": -208.2,
+        "buffer_raw_usd": -108.2,
+        "buffer_usd": 0.0,
         "hold": false,
         "date": "2026-12-25",
         "source": "ops_dd_hold"
@@ -1359,23 +1359,23 @@
     ],
     "context_coverage": {
       "atr_pct": {
-        "n_measured": 198,
-        "n_total": 244,
-        "pct": 81.1
+        "n_measured": 201,
+        "n_total": 247,
+        "pct": 81.4
       },
       "dxy_dir": {
-        "n_measured": 242,
-        "n_total": 244,
+        "n_measured": 245,
+        "n_total": 247,
         "pct": 99.2
       },
       "htf_flow": {
         "n_measured": 0,
-        "n_total": 244,
+        "n_total": 247,
         "pct": 0.0
       },
       "red_green": {
         "n_measured": 0,
-        "n_total": 244,
+        "n_total": 247,
         "pct": 0.0
       }
     },
@@ -1409,11 +1409,11 @@
         "net_r": 0.668
       },
       "OCS-BTC-5m": {
-        "n_resolved": 49,
-        "n_bandit_taken": 28,
-        "net_pnl_usd": 347.6,
-        "bandit_net_pnl_usd": -306.4,
-        "net_r": 3.476
+        "n_resolved": 50,
+        "n_bandit_taken": 29,
+        "net_pnl_usd": 242.6,
+        "bandit_net_pnl_usd": -411.4,
+        "net_r": 2.426
       },
       "RSI-Div": {
         "n_resolved": 1,
@@ -1451,11 +1451,11 @@
         "net_r": 2.59
       },
       "Two-Yang": {
-        "n_resolved": 22,
+        "n_resolved": 23,
         "n_bandit_taken": 17,
-        "net_pnl_usd": 1137.2,
+        "net_pnl_usd": 1032.2,
         "bandit_net_pnl_usd": 1062.2,
-        "net_r": 11.372
+        "net_r": 10.322
       }
     },
     "no_backtest_strategies": {
@@ -1472,11 +1472,11 @@
         "net_r": 7.39
       },
       "OCS-BTC-5m": {
-        "n_resolved": 49,
-        "n_bandit_taken": 28,
-        "net_pnl_usd": 347.6,
-        "bandit_net_pnl_usd": -306.4,
-        "net_r": 3.476
+        "n_resolved": 50,
+        "n_bandit_taken": 29,
+        "net_pnl_usd": 242.6,
+        "bandit_net_pnl_usd": -411.4,
+        "net_r": 2.426
       },
       "TTrades": {
         "n_resolved": 0,
