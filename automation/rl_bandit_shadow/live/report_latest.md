@@ -1,6 +1,6 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-25T17:33:35.008562+00:00
+- Generated: 2026-12-25T17:55:24.506195+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
 - Intents: 273 | resolved: 149 | still open: 16 | blocked before paper: 108
 - Active policy: hier_ts | bandit take rate: 0.604
