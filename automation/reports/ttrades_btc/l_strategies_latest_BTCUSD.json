@@ -1,28 +1,49 @@
 {
-  "ts": "2026-12-25T11:17:59.992570+08:00",
+  "ts": "2026-12-25T15:39:56.990664+08:00",
   "ticker": "BTC-USD",
-  "h4_bars": 175,
-  "m15_bars": 590,
+  "h4_bars": 176,
+  "m15_bars": 607,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "no POI",
-      "detail": "C2 [48174, 49456] misses nearest swing 46644 by 1530",
-      "direction": "long",
+      "stage": "CISD not confirmed",
+      "detail": "no break",
+      "direction": "short",
+      "poi": {
+        "found": true,
+        "basis": "structural pivots",
+        "prior_extreme": 49482.55078125,
+        "swing_levels": [
+          47278.859375,
+          47299.9296875,
+          47314.98046875,
+          47419.078125,
+          49482.55078125
+        ],
+        "pivot_count": 24,
+        "fvg_count": 9
+      },
+      "cisd": {
+        "confirmed": false,
+        "opposing_open": 47104.62890625,
+        "series_length": 1,
+        "last_close": 49569.48046875,
+        "reason": "no break"
+      },
       "strategy": "TTrades-L12",
       "has_levels": false
     },
     "TTrades-L13": {
       "fired": false,
-      "stage": "C3 not an expansion candle (wick too large)",
+      "stage": "C2 not an expansion candle (wick too large)",
       "strategy": "TTrades-L13",
       "has_levels": false
     },
     "TTrades-L14": {
       "fired": false,
-      "stage": "CISD not confirmed",
-      "detail": "no break",
-      "direction": "short",
+      "stage": "no POI",
+      "detail": "C2 [48174, 49458] misses nearest swing 46644 by 1530",
+      "direction": "long",
       "closure": "c2_closure",
       "strategy": "TTrades-L14",
       "has_levels": false
