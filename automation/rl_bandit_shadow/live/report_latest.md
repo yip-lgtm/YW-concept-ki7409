@@ -1,16 +1,16 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-25T07:48:48.964551+00:00
+- Generated: 2026-12-25T08:53:15.489745+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 247 | resolved: 147 | still open: 16 | blocked before paper: 84
-- Active policy: hier_ts | bandit take rate: 0.6054
+- Intents: 248 | resolved: 148 | still open: 15 | blocked before paper: 85
+- Active policy: hier_ts | bandit take rate: 0.6081
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
-| bandit | 89 | -246.20 USD | -2.46 | 32.6% | 1,831.00 | 0.95 | 0.00% |
-| take_all | 147 | 1,318.03 USD | +13.18 | 37.4% | 1,036.00 | 1.17 | 51.49% |
+| bandit | 90 | -351.20 USD | -3.51 | 32.2% | 1,831.00 | 0.94 | 0.00% |
+| take_all | 148 | 1,213.03 USD | +12.13 | 37.2% | 1,036.00 | 1.15 | 55.94% |
 | crt_stair_only | 18 | -542.80 USD | -5.43 | 22.2% | 1,103.20 | 0.63 | 0.00% |
 
 ## Per strategy
@@ -21,7 +21,7 @@
 | B1-3in1 | 14 | 9 | 739.00 | 540.40 | +7.39 |
 | CRT | 2 | 1 | -210.00 | -105.00 | -2.10 |
 | H-Pattern | 5 | 2 | 66.80 | 51.80 | +0.67 |
-| OCS-BTC-5m | 50 | 29 | 242.60 | -411.40 | +2.43 |
+| OCS-BTC-5m | 51 | 30 | 137.60 | -516.40 | +1.38 |
 | RSI-Div | 1 | 1 | 156.80 | 156.80 | +1.57 |
 | Stair | 16 | 11 | -332.80 | -69.60 | -3.33 |
 | TTrades-L12 | 6 | 3 | -106.40 | -315.00 | -1.06 |
@@ -35,23 +35,23 @@
 |---|---|---|---|
 | B1 | 0 | 0 | 0.00 |
 | B1-3in1 | 14 | 9 | 739.00 |
-| OCS-BTC-5m | 50 | 29 | 242.60 |
+| OCS-BTC-5m | 51 | 30 | 137.60 |
 | TTrades | 0 | 0 | 0.00 |
 | Argon-Gold | 1 | 0 | -105.00 |
 
 ## Reconciliation against the live book
 
-- Matched signals: 112
+- Matched signals: 113
 - Mismatched: 0
 
 ## Context features measured
 
-- atr_pct: 201/247 (81.4%)
-- dxy_dir: 245/247 (99.2%)
-- htf_flow: 0/247 (0.0%)
-- red_green: 0/247 (0.0%)
+- atr_pct: 202/248 (81.5%)
+- dxy_dir: 246/248 (99.2%)
+- htf_flow: 0/248 (0.0%)
+- red_green: 0/248 (0.0%)
 
 ## Apex buffer
 
-- PAAPEX…091: buffer 0.00 USD left, day P/L -208.20, hold=False
+- PAAPEX…091: buffer 0.00 USD left, day P/L -308.20, hold=False
 
