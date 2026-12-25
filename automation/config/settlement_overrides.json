@@ -2,12 +2,20 @@
   "_meta": {
     "_comment": "Per-agent settlement threshold overrides — managed by settlement_llm_intervene.py. Applied by daily_settlement.py BEFORE computing promote_ok / demote_ok. Currently empty: no agent has been stuck ≥3 consecutive days in the neutral zone yet (needs 3 days of history).",
     "created": "2026-10-07T13:00:00+00:00",
-    "runs": 78,
-    "last_run": "2026-12-23T21:05:10.284633+00:00",
-    "last_applied": 0,
+    "runs": 79,
+    "last_run": "2026-12-25T00:52:14.080833+00:00",
+    "last_applied": 2,
     "last_log": [
       {
-        "agent": "CRT",
+        "agent": "B1-3in1",
+        "action": "relax"
+      },
+      {
+        "agent": "H-Pattern",
+        "action": "error"
+      },
+      {
+        "agent": "Stair",
         "action": "error"
       },
       {
@@ -15,15 +23,11 @@
         "action": "error"
       },
       {
-        "agent": "H-Pattern",
-        "action": "error"
-      },
-      {
-        "agent": "B1-3in1",
-        "action": "error"
-      },
-      {
         "agent": "TTrades-L14",
+        "action": "relax"
+      },
+      {
+        "agent": "OCS-BTC-5m",
         "action": "error"
       }
     ]
@@ -89,11 +93,19 @@
     "tightened_count": 0
   },
   "B1-3in1": {
-    "last_revised": "2026-12-10T04:24:20.630838+00:00",
+    "last_revised": "2026-12-25T00:52:14.080833+00:00",
     "stuck_days_at_revision": 3,
-    "action": "hold",
-    "reasoning": "... { ... }\". They call \"JSON only\" but include reasoning outside JSON, exact format. We should follow exact format with reasoning line and JSON. No Markdown fences. \"直接輸出\". Traditional Cantonese perh",
-    "response_raw": "<think>We need answer exact format JSON? User says REASONING one sentence then JSON, \"JSON only, 唔好其他文字\" contradictory perhaps means exact response with reasoning and JSON, no extra. Need choose thresholds based actual data and strategy nature. Need understand task. Agent B1-3in1 multi-asset combined diversified moderate both. Metrics 7d n=11: PF 1.571, WR .545, RR 1.309. Global thresholds stated PF >1, WR >.5, RR >1, min n≥10. Actually all metrics exceed, but stuck neutral likely strict comparisons maybe threshold and current? User asks recommend per-agent override. Need maybe relax at most two indicators. Current metrics pass global thresholds. Could hold because no need? But stuck due maybe actual hidden promotion rule includes e.g. score/conditions. They explicitly ask per-agent thresh"
+    "action": "relax",
+    "reasoning": "sentence then { ... }, but says JSON only. We need decide. Maybe they expect exact text with REASONING then JSON despite \"JSON only\" meaning no extra commentary. They said \"請用 EXACT format 回覆 (JSON on",
+    "response_raw": "<think>We need answer exact JSON only? User says EXACT format JSON only no other text, but template includes REASONING line then JSON, contradiction \"JSON only\". Need perhaps output reasoning field? They explicitly exact format says REASONING: sentence then { ... }, but says JSON only. We need decide. Maybe they expect exact text with REASONING then JSON despite \"JSON only\" meaning no extra commentary. They said \"請用 EXACT format 回覆 (JSON only, 唔好其他文字): REASONING: ... { ... }\". That's not valid JSON. Could provide valid JSON including reasoning? But exact keys only maybe not. We need honor likely requested format, perhaps REASONING line plus JSON. Yet \"JSON only\" strong. Could make a JSON object with \"REASONING\" and fields, but violates exact format slightly. Need analyze substance.\n\nMetric",
+    "overrides": {
+      "min_PF": 1.0,
+      "min_WR": 0.48,
+      "min_RR": 1.0,
+      "min_trades": 10
+    },
+    "relaxed_count": 1,
+    "tightened_count": 0
   },
   "CRT": {
     "last_revised": "2026-12-15T12:29:59.796314+00:00",
@@ -156,19 +168,19 @@
     "tightened_count": 0
   },
   "TTrades-L14": {
-    "last_revised": "2026-11-14T20:26:35.537739+00:00",
+    "last_revised": "2026-12-25T00:52:14.080833+00:00",
     "stuck_days_at_revision": 3,
-    "action": "tighten",
-    "reasoning": "and JSON, contradiction \"JSON only\" perhaps they explicitly demand format with reasoning line and JSON object. Need follow template likely. Need judge metrics. PF .270 catastrophic; WR .143 catastroph",
-    "response_raw": "<think>We need answer exact requested: first REASONING sentence then JSON? They say EXACT format (JSON only, no other text), but template includes REASONING: and JSON, contradiction \"JSON only\" perhaps they explicitly demand format with reasoning line and JSON object. Need follow template likely. Need judge metrics. PF .270 catastrophic; WR .143 catastrophic; RR 1.618 good; n7 below min10. Strategy unknown, can't infer high RR/low WR design. Can relax at most 2 metrics. Need recommend per-agent thresholds. We need perhaps hold? Need decide.\n\nThey say promotion threshold reviewer; actual performance is really poor. PF 0.27, WR14.3%, RR1.618, n7. Unknown character means cannot excuse WR. We can tighten PF/WR, perhaps keep RR and n. Need thresholds in ranges. Since performance poor, tighten t",
+    "action": "relax",
+    "reasoning": "sentence\", blank then JSON. They call JSON only but exact format includes reasoning non-JSON? They say EXACT format and show. Need output exactly that, no code fence. Could reasoning mention PF/WR/RR ",
+    "response_raw": "<think>We need answer exact format. Need decide thresholds. Agent metrics PF 2.157, WR .571, RR 1.618, n7. Current generic promote thresholds > PF1, WR.5, RR1, min n>=10. Thus only fails n. Strategy unknown, so based actual data. Could relax min_trades from 10 to perhaps 7 or 8, not thresholds? Task per-agent override. Max relax 2 indicators. min_trades lowest 5. n=7 actual; meaningful? They say sample meaningful. Could set min_trades 7, and perhaps thresholds adjusted because observed performance higher. But need be sensible, avoid chasing metrics / overfit. Set min PF perhaps 1.5? WR .5? RR 1.2? Existing thresholds likely assumed. Since actual PF/RR excellent, promotion only blocked by sample. We can relax min trades to 7, perhaps set performance thresholds to some lower? But min trades ",
     "overrides": {
-      "min_PF": 1.2,
-      "min_WR": 0.6,
+      "min_PF": 1.0,
+      "min_WR": 0.5,
       "min_RR": 1.0,
-      "min_trades": 10
+      "min_trades": 7
     },
-    "relaxed_count": 0,
-    "tightened_count": 2
+    "relaxed_count": 1,
+    "tightened_count": 0
   },
   "OCS-BTC-5m": {
     "last_revised": "2026-12-16T22:56:52.465632+00:00",
