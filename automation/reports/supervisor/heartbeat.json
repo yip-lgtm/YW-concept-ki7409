@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-25T00:51:05.452018+00:00",
+  "timestamp": "2026-12-25T07:13:11.763472+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -16,8 +16,8 @@
   "ranking": {
     "component": "strategy-ranking",
     "issues": [],
-    "latest_file": "ranking_2026-12-24.md",
-    "latest_date": "2026-12-24"
+    "latest_file": "ranking_2026-12-25.md",
+    "latest_date": "2026-12-25"
   },
   "yw_daily_today": {
     "workflow": "yw-daily",
@@ -80,21 +80,21 @@
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
-          "id": 51696615932,
+          "id": 51745094860,
           "conclusion": "cancelled",
-          "created_at": "2026-12-25T00:47:43Z",
+          "created_at": "2026-12-25T07:09:58Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 51668375719,
-          "conclusion": "failure",
-          "created_at": "2026-12-24T21:15:59Z",
+          "id": 51702067657,
+          "conclusion": "success",
+          "created_at": "2026-12-25T01:29:56Z",
           "event": "schedule"
         },
         {
-          "id": 51663946088,
+          "id": 51696615932,
           "conclusion": "cancelled",
-          "created_at": "2026-12-24T20:44:33Z",
+          "created_at": "2026-12-25T00:47:43Z",
           "event": "workflow_dispatch"
         }
       ],
@@ -103,6 +103,12 @@
     {
       "workflow": "strategy-ranking.yml",
       "runs": [
+        {
+          "id": 51697055470,
+          "conclusion": "success",
+          "created_at": "2026-12-25T00:51:06Z",
+          "event": "workflow_dispatch"
+        },
         {
           "id": 51666181504,
           "conclusion": "cancelled",
@@ -113,12 +119,6 @@
           "id": 51437684518,
           "conclusion": "success",
           "created_at": "2026-12-23T21:04:10Z",
-          "event": "schedule"
-        },
-        {
-          "id": 51171516172,
-          "conclusion": "success",
-          "created_at": "2026-12-22T21:14:07Z",
           "event": "schedule"
         }
       ],
@@ -161,11 +161,12 @@
     "n_open": 5,
     "n_stale_24h": 0,
     "issues": [
-      "High total risk: $331"
+      "All 5 positions SHORT (correlated bear risk)",
+      "High total risk: $220"
     ],
-    "long_count": 1,
-    "short_count": 4,
-    "total_risk": 330.63482142857146,
+    "long_count": 0,
+    "short_count": 5,
+    "total_risk": 220.1325892857143,
     "deep_loss_positions": []
   }
 }
