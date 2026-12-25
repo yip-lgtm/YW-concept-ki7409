@@ -1,17 +1,44 @@
 {
-  "generated_at": "2026-12-24T12:42:10.233523+00:00",
-  "generated_at_hkt": "2026-12-24 20:42 HKT",
+  "generated_at": "2026-12-25T12:28:54.633228+00:00",
+  "generated_at_hkt": "2026-12-25 20:28 HKT",
   "counts": {
-    "red": 6,
+    "red": 8,
     "amber": 13,
-    "ok": 22
+    "ok": 23
   },
   "findings": [
     {
       "family": "ranking_24h",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "Two-Yang MGC=F",
+      "subject": "B1-3in1 MES=F",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "ranking_24h",
+      "check": "row metrics",
+      "severity": "ok",
+      "subject": "H-Pattern BTC-USD",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "ranking_24h",
+      "check": "row metrics",
+      "severity": "ok",
+      "subject": "Argon-Gold GC=F",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "ranking_24h",
+      "check": "row metrics",
+      "severity": "ok",
+      "subject": "Two-Yang GC=F",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -37,8 +64,17 @@
     {
       "family": "ranking_daily",
       "check": "row metrics",
-      "severity": "ok",
+      "severity": "red",
       "subject": "TTrades L13 (ttrades-l13)",
+      "expected": "a prefix reproducing n_trades=22, wins=11, losses=11, win_rate=0.5, profit_factor=1.618, total_R=6.798, total_pnl_usd=973.65, rr_ratio=1.618",
+      "actual": "no prefix of the trade log reproduces this row",
+      "detail": "the numbers cannot be produced from the trade log at all"
+    },
+    {
+      "family": "ranking_daily",
+      "check": "row metrics",
+      "severity": "ok",
+      "subject": "Stair Pattern (stair-pattern)",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -48,15 +84,6 @@
       "check": "row metrics",
       "severity": "ok",
       "subject": "OCS BTC 5m (ocs-btc)",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_daily",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "Stair Pattern (stair-pattern)",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -82,11 +109,11 @@
     {
       "family": "ranking_daily",
       "check": "row metrics",
-      "severity": "ok",
+      "severity": "red",
       "subject": "B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1)",
-      "expected": "",
-      "actual": "",
-      "detail": ""
+      "expected": "a prefix reproducing n_trades=17, wins=10, losses=7, win_rate=0.5882, profit_factor=7.472, total_R=12.944, total_pnl_usd=1294.4, rr_ratio=5.23",
+      "actual": "no prefix of the trade log reproduces this row",
+      "detail": "the numbers cannot be produced from the trade log at all"
     },
     {
       "family": "ranking_daily",
