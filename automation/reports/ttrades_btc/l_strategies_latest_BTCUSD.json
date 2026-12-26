@@ -1,8 +1,8 @@
 {
-  "ts": "2026-12-26T16:55:11.326042+08:00",
+  "ts": "2026-12-26T21:43:22.057247+08:00",
   "ticker": "BTC-USD",
-  "h4_bars": 177,
-  "m15_bars": 612,
+  "h4_bars": 178,
+  "m15_bars": 631,
   "strategies": {
     "TTrades-L12": {
       "fired": true,
@@ -23,32 +23,32 @@
         "pivot_count": 26,
         "fvg_count": 10
       },
-      "poi_note": "C2 range [48712, 49226] contains swing 49126",
+      "poi_note": "C2 range [48662, 49401] contains swing 49126",
       "cisd": {
         "confirmed": true,
-        "opposing_open": 47003.30859375,
+        "opposing_open": 46922.62109375,
         "series_length": 2,
-        "last_close": 49134.078125,
+        "last_close": 49291.7109375,
         "reason": "cisd_long"
       },
-      "c2_eq": 48969.00390625,
-      "c2_high": 49225.859375,
-      "c2_low": 48712.1484375,
-      "c2_close": 49193.98828125,
-      "c3_close": 49134.078125,
-      "swing_level": 48712.1484375,
-      "entry_ref": 49134.078125,
+      "c2_eq": 49031.349609375,
+      "c2_high": 49401.109375,
+      "c2_low": 48661.58984375,
+      "c2_close": 49240.25,
+      "c3_close": 49291.9296875,
+      "swing_level": 48661.58984375,
+      "entry_ref": 49291.9296875,
       "target_r": 2.0,
       "has_levels": true,
-      "entry": 49134.08,
-      "sl": 48570.28,
-      "t1": 49697.88,
-      "t2_close": 50046.3,
-      "t3": 50610.1,
-      "risk": 563.8,
+      "entry": 49291.93,
+      "sl": 48520.4,
+      "t1": 50063.46,
+      "t2_close": 50540.27,
+      "t3": 51311.81,
+      "risk": 771.53,
       "sl_basis": "beyond protected swing (C2/C3 extreme)",
-      "sl_buffer": 141.87,
-      "atr_h4": 945.79
+      "sl_buffer": 141.19,
+      "atr_h4": 941.3
     },
     "TTrades-L13": {
       "fired": false,
@@ -57,10 +57,48 @@
       "has_levels": false
     },
     "TTrades-L14": {
-      "fired": false,
-      "stage": "swept but did not close back inside C1 \u2014 continuation, not a closure",
+      "fired": true,
       "strategy": "TTrades-L14",
-      "has_levels": false
+      "direction": "long",
+      "closure": "c2_closure",
+      "trade_candle": "C3",
+      "stage": "c2_closure \u2014 trade C3",
+      "poi": {
+        "found": true,
+        "basis": "structural pivots",
+        "prior_extreme": 46085.08984375,
+        "swing_levels": [
+          46085.08984375,
+          46175.87109375,
+          46644.3984375,
+          48174.48046875,
+          49126.01171875
+        ],
+        "pivot_count": 26,
+        "fvg_count": 10
+      },
+      "poi_note": "C2 range [48712, 49226] contains swing 49126",
+      "cisd": {
+        "confirmed": true,
+        "opposing_open": 46922.62109375,
+        "series_length": 2,
+        "last_close": 49291.7109375,
+        "reason": "cisd_long"
+      },
+      "c_eq": 48969.00390625,
+      "swing_level": 48712.1484375,
+      "entry_ref": 49291.9296875,
+      "target_r": 2.0,
+      "has_levels": true,
+      "entry": 49291.93,
+      "sl": 48570.95,
+      "t1": 50012.91,
+      "t2_close": 50458.47,
+      "t3": 51179.44,
+      "risk": 720.98,
+      "sl_basis": "beyond protected swing (C2/C3 extreme)",
+      "sl_buffer": 141.19,
+      "atr_h4": 941.3
     }
   }
 }
