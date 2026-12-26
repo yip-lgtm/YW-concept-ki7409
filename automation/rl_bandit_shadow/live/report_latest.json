@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-26T18:36:50.601397+00:00",
+  "generated_at": "2026-12-26T19:34:12.081936+00:00",
   "shadow_only": true,
   "note": "Paper comparison. The live system traded every signal it gated through; this ledger only records what a bandit would have done with the same signals.",
-  "n_intents": 298,
-  "n_resolved": 157,
-  "n_open": 23,
-  "n_blocked_unresolved": 118,
+  "n_intents": 299,
+  "n_resolved": 158,
+  "n_open": 22,
+  "n_blocked_unresolved": 119,
   "active_policy": "hier_ts",
   "policies_logged": [
     "hier_ts",
@@ -13,13 +13,13 @@
   ],
   "groups": {
     "bandit": {
-      "n": 93,
-      "net_pnl_usd": -190.56,
-      "net_r": -1.906,
-      "win_rate": 33.3,
-      "avg_net_r": -0.0205,
+      "n": 94,
+      "net_pnl_usd": -295.56,
+      "net_r": -2.956,
+      "win_rate": 33.0,
+      "avg_net_r": -0.0314,
       "max_drawdown_usd": 1831.0,
-      "profit_factor": 0.97,
+      "profit_factor": 0.95,
       "best_day_share": 0.0,
       "days": {
         "2026-12-13": 156.8,
@@ -34,23 +34,24 @@
         "2026-12-23": -200.0,
         "2026-12-24": 496.8,
         "2026-12-25": -154.36,
-        "2026-12-26": 51.8
+        "2026-12-26": 51.8,
+        "2026-12-27": -105.0
       },
       "exit_levels": {
         "T2": 30,
-        "SL": 62,
+        "SL": 63,
         "TIMEOUT": 1
       }
     },
     "take_all": {
-      "n": 157,
-      "net_pnl_usd": 1449.31,
-      "net_r": 14.493,
-      "win_rate": 38.2,
-      "avg_net_r": 0.0923,
+      "n": 158,
+      "net_pnl_usd": 1344.31,
+      "net_r": 13.443,
+      "win_rate": 38.0,
+      "avg_net_r": 0.0851,
       "max_drawdown_usd": 1036.0,
-      "profit_factor": 1.17,
-      "best_day_share": 0.4682,
+      "profit_factor": 1.16,
+      "best_day_share": 0.5048,
       "days": {
         "2026-12-13": 156.8,
         "2026-12-14": 198.6,
@@ -65,11 +66,12 @@
         "2026-12-23": -358.18,
         "2026-12-24": 391.8,
         "2026-12-25": -235.52,
-        "2026-12-26": 123.6
+        "2026-12-26": 123.6,
+        "2026-12-27": -105.0
       },
       "exit_levels": {
         "T2": 58,
-        "SL": 97,
+        "SL": 98,
         "TIMEOUT": 2
       }
     },
@@ -96,7 +98,7 @@
       }
     }
   },
-  "take_rate": 0.5924,
+  "take_rate": 0.5949,
   "per_strategy": {
     "Argon-Gold": {
       "n_resolved": 1,
@@ -127,11 +129,11 @@
       "net_r": 1.918
     },
     "OCS-BTC-5m": {
-      "n_resolved": 55,
-      "n_bandit_taken": 31,
-      "net_pnl_usd": -282.4,
-      "bandit_net_pnl_usd": -621.4,
-      "net_r": -2.824
+      "n_resolved": 56,
+      "n_bandit_taken": 32,
+      "net_pnl_usd": -387.4,
+      "bandit_net_pnl_usd": -726.4,
+      "net_r": -3.874
     },
     "RSI-Div": {
       "n_resolved": 1,
@@ -190,11 +192,11 @@
       "net_r": 7.39
     },
     "OCS-BTC-5m": {
-      "n_resolved": 55,
-      "n_bandit_taken": 31,
-      "net_pnl_usd": -282.4,
-      "bandit_net_pnl_usd": -621.4,
-      "net_r": -2.824
+      "n_resolved": 56,
+      "n_bandit_taken": 32,
+      "net_pnl_usd": -387.4,
+      "bandit_net_pnl_usd": -726.4,
+      "net_r": -3.874
     },
     "TTrades": {
       "n_resolved": 0,
@@ -211,28 +213,28 @@
   },
   "context_coverage": {
     "atr_pct": {
-      "n_measured": 243,
-      "n_total": 298,
-      "pct": 81.5
+      "n_measured": 244,
+      "n_total": 299,
+      "pct": 81.6
     },
     "dxy_dir": {
-      "n_measured": 296,
-      "n_total": 298,
+      "n_measured": 297,
+      "n_total": 299,
       "pct": 99.3
     },
     "htf_flow": {
       "n_measured": 0,
-      "n_total": 298,
+      "n_total": 299,
       "pct": 0.0
     },
     "red_green": {
       "n_measured": 0,
-      "n_total": 298,
+      "n_total": 299,
       "pct": 0.0
     }
   },
   "reconciliation": {
-    "n_matched": 120,
+    "n_matched": 121,
     "n_mismatched": 0,
     "examples": []
   },
@@ -240,9 +242,9 @@
     {
       "id": "PAAPEX\u2026091",
       "dd_limit_usd": -100.0,
-      "day_pnl": 0.0,
-      "buffer_raw_usd": 100.0,
-      "buffer_usd": 100.0,
+      "day_pnl": -100.0,
+      "buffer_raw_usd": -0.0,
+      "buffer_usd": 0.0,
       "hold": false,
       "date": "2026-12-26",
       "source": "ops_dd_hold"
@@ -370,7 +372,8 @@
     "2026-12-23": 0.0,
     "2026-12-24": 0.0,
     "2026-12-25": 0.0,
-    "2026-12-26": 0.0
+    "2026-12-26": 0.0,
+    "2026-12-27": -100.0
   },
-  "best_day_share": 0.4655
+  "best_day_share": 0.4708
 }
