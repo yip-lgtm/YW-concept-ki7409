@@ -1,16 +1,16 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-26T20:29:31.994859+00:00
+- Generated: 2026-12-26T22:14:40.828742+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 302 | resolved: 160 | still open: 22 | blocked before paper: 120
-- Active policy: hier_ts | bandit take rate: 0.5938
+- Intents: 303 | resolved: 166 | still open: 16 | blocked before paper: 121
+- Active policy: hier_ts | bandit take rate: 0.5964
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
-| bandit | 95 | -239.61 USD | -2.40 | 33.7% | 1,831.00 | 0.96 | 0.00% |
-| take_all | 160 | 1,456.21 USD | +14.56 | 38.8% | 1,036.00 | 1.17 | 46.60% |
+| bandit | 99 | 15.70 USD | +0.16 | 36.4% | 1,831.00 | 1.00 | 3323.57% |
+| take_all | 166 | 1,797.70 USD | +17.98 | 41.0% | 1,036.00 | 1.21 | 37.75% |
 | crt_stair_only | 18 | -542.80 USD | -5.43 | 22.2% | 1,103.20 | 0.63 | 0.00% |
 
 ## Per strategy
@@ -21,12 +21,12 @@
 | B1-3in1 | 14 | 9 | 739.00 | 540.40 | +7.39 |
 | CRT | 2 | 1 | -210.00 | -105.00 | -2.10 |
 | H-Pattern | 6 | 2 | 191.80 | 51.80 | +1.92 |
-| OCS-BTC-5m | 56 | 32 | -387.40 | -726.40 | -3.87 |
+| OCS-BTC-5m | 57 | 33 | -230.60 | -569.60 | -2.31 |
 | RSI-Div | 1 | 1 | 156.80 | 156.80 | +1.57 |
 | Stair | 16 | 11 | -332.80 | -69.60 | -3.33 |
-| TTrades-L12 | 8 | 4 | 58.39 | -206.16 | +0.58 |
-| TTrades-L13 | 19 | 11 | -424.17 | -893.20 | -4.24 |
-| TTrades-L14 | 12 | 6 | 423.79 | -207.25 | +4.24 |
+| TTrades-L12 | 9 | 5 | 99.34 | -165.21 | +0.99 |
+| TTrades-L13 | 20 | 11 | -354.35 | -893.20 | -3.54 |
+| TTrades-L14 | 15 | 8 | 497.71 | -149.69 | +4.98 |
 | Two-Yang | 25 | 18 | 1,345.80 | 1,219.00 | +13.46 |
 
 ## Coverage of the strategies with no backtest data
@@ -35,23 +35,23 @@
 |---|---|---|---|
 | B1 | 0 | 0 | 0.00 |
 | B1-3in1 | 14 | 9 | 739.00 |
-| OCS-BTC-5m | 56 | 32 | -387.40 |
+| OCS-BTC-5m | 57 | 33 | -230.60 |
 | TTrades | 0 | 0 | 0.00 |
 | Argon-Gold | 1 | 0 | -105.00 |
 
 ## Reconciliation against the live book
 
-- Matched signals: 121
+- Matched signals: 122
 - Mismatched: 0
 
 ## Context features measured
 
-- atr_pct: 246/302 (81.5%)
-- dxy_dir: 300/302 (99.3%)
-- htf_flow: 0/302 (0.0%)
-- red_green: 0/302 (0.0%)
+- atr_pct: 247/303 (81.5%)
+- dxy_dir: 301/303 (99.3%)
+- htf_flow: 0/303 (0.0%)
+- red_green: 0/303 (0.0%)
 
 ## Apex buffer
 
-- PAAPEX…091: buffer 0.00 USD left, day P/L -100.00, hold=False
+- PAAPEX…091: buffer 161.80 USD left, day P/L 61.80, hold=False
 
