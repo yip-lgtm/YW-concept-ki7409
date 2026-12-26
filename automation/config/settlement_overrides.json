@@ -2,21 +2,21 @@
   "_meta": {
     "_comment": "Per-agent settlement threshold overrides — managed by settlement_llm_intervene.py. Applied by daily_settlement.py BEFORE computing promote_ok / demote_ok. Currently empty: no agent has been stuck ≥3 consecutive days in the neutral zone yet (needs 3 days of history).",
     "created": "2026-10-07T13:00:00+00:00",
-    "runs": 80,
-    "last_run": "2026-12-25T21:09:22.931373+00:00",
-    "last_applied": 2,
+    "runs": 81,
+    "last_run": "2026-12-26T19:56:46.904033+00:00",
+    "last_applied": 3,
     "last_log": [
       {
-        "agent": "OCS-BTC-5m",
-        "action": "relax"
-      },
-      {
-        "agent": "H-Pattern",
+        "agent": "TTrades-L13",
         "action": "relax"
       },
       {
         "agent": "Stair",
-        "action": "error"
+        "action": "relax"
+      },
+      {
+        "agent": "Two-Yang",
+        "action": "relax"
       },
       {
         "agent": "TTrades-L12",
@@ -40,11 +40,11 @@
     "tightened_count": 0
   },
   "Two-Yang": {
-    "last_revised": "2026-12-19T19:31:09.644959+00:00",
+    "last_revised": "2026-12-26T19:56:46.904033+00:00",
     "stuck_days_at_revision": 3,
     "action": "relax",
-    "reasoning": "呢個 Candle pattern 策略屬高 RR、低 WR 型，26 筆下 PF 2.412、RR 3.859 已符合放宽後門檻，而 WR 38.5% 略低於 40%，因此只放寬 WR 並下調 min_trades 至 10。</think>",
-    "response_raw": "<think>REASONING: 呢個 Candle pattern 策略屬高 RR、低 WR 型，26 筆下 PF 2.412、RR 3.859 已符合放宽後門檻，而 WR 38.5% 略低於 40%，因此只放寬 WR 並下調 min_trades 至 10。</think>\n\nREASONING: 呢個 Candle pattern 屬高 RR、低 WR 型，26 筆下 PF 2.412、RR 3.859 已符合門檻，而 WR 38.5% 略低於 40%，因此只放寬 WR 並下調 min_trades 至 10。\n\n{\n  \"min_PF\": 1.0,\n  \"min_WR\": 0.4,\n  \"min_RR\": 1.0,\n  \"min_trades\": 10,\n  \"action\": \"relax\"\n}",
+    "reasoning": "Candle pattern 策略低勝率屬正常，而 PF、RR 同樣本量明顯達標，所以只將 WR 門檻由 50% 放寬至 40%。",
+    "response_raw": "<think>We need answer exact format JSON only? They specify REASONING line then JSON, contradictory \"JSON only\" but exact format includes reasoning. Need follow exact. Need decide override based strategy candle pattern low sample typical, metrics PF 2.471, WR .44, RR 3.145 n25. Candle pattern likely low WR normal, like high RR low WR. Can relax at most two indicators. Need thresholds within ranges. Need perhaps relax WR only? PF and RR actual exceed ranges and current >1.0. Per agent thresholds can be set perhaps PF 1.5? That's stricter than global, and RR 2.0 tighter. But action categorization perhaps promotion with adjusted thresholds. If set min_PF 1.0 (same), min_WR .40 (relax), min_RR 1.0 same, min_trades 10 same =&gt; passes, action relax. But max 2 relaxed, yes only WR. However PF/RR",
     "overrides": {
       "min_PF": 1.0,
       "min_WR": 0.4,
@@ -55,18 +55,18 @@
     "tightened_count": 0
   },
   "Stair": {
-    "last_revised": "2026-12-16T22:56:52.465632+00:00",
+    "last_revised": "2026-12-26T19:56:46.904033+00:00",
     "stuck_days_at_revision": 3,
     "action": "relax",
-    "reasoning": "PF、RR 同交易數已明顯達標，而 WR 恰好 50% 卡喺「高於 50%」門檻；按 trend continuation 性格將 WR 門檻適度降至 45%，其餘維持不變。",
-    "response_raw": "<think>We need answer exact format. Need parse. Need reason one sentence likely Cantonese. Need recommend per-agent thresholds, max relax 2 indicators relative current promotion thresholds? Current stated PF &gt;1.0, WR &gt;50%, RR &gt;1.0, n &gt;=10. Actual PF 2.163, WR 50.0%, RR 2.163, n22. Trend continuation, WR should be okay but PF thin common. Need infer issue: agent stuck because thresholds perhaps strict &gt;50 means 50 exactly fails; actual PF/RR strong but perhaps weird PF=RR same. Need relax at most 2 metrics. Need set thresholds within ranges. Need likely relax WR to maybe 0.45 and min_trades to 10? Could relax PF/RR? Current PF threshold 1.0, actual 2.163, no need. RR same. Main bottleneck WR at 50 (condition &gt;50), perhaps threshold 0.45 or 0.48. n meets 10. Need output thr",
+    "reasoning": "Trend continuation 對薄 PF、低 WR 較合理，而 RR 已達 2.368，所以只放寬 PF 同 WR，保留 RR 動能要求及 n≥10。\" This says WR 30%, PF .8.",
+    "response_raw": "<think>We need answer exact JSON only, Cantonese reasoning one sentence, then JSON. Need assess. Strategy trend continuation, high RR, lower WR can be normal. Metrics PF .789, WR .25, RR 2.368, n16. Promotion thresholds global PF &gt;1, WR &gt;.5, RR&gt;1. Need per agent override within ranges. Max relax 2 indicators. Min trades minimum only can to 5, but n already &gt;= global min10; no need relax n. Need perhaps relax WR and RR? Let's carefully interpret.\n\nWe need suggest thresholds. PF cannot be relaxed below global? PF range [0.80,1.50]. Actual 0.789, so min_PF 0.80 still doesn't meet (perhaps slightly), cannot make it pass because lower bound 0.8. Could tighten? Actual PF poor relative, but strategy says PF thin common and needs momentum, RR high. Could set PF 0.8. WR actual .25, allo",
     "overrides": {
-      "min_PF": 1.0,
-      "min_WR": 0.45,
+      "min_PF": 0.8,
+      "min_WR": 0.3,
       "min_RR": 1.0,
       "min_trades": 10
     },
-    "relaxed_count": 1,
+    "relaxed_count": 2,
     "tightened_count": 0
   },
   "50-20-Pullback": {
@@ -145,14 +145,14 @@
     "tightened_count": 0
   },
   "TTrades-L13": {
-    "last_revised": "2026-12-19T19:31:09.644959+00:00",
+    "last_revised": "2026-12-26T19:56:46.904033+00:00",
     "stuck_days_at_revision": 3,
     "action": "relax",
-    "reasoning": "<one sentence>",
-    "response_raw": "<think>We need answer exact format JSON only? User says use EXACT format (JSON only, no other text):\n\nREASONING: <one sentence>\n\n{\n...\n}\n\nThis is not strictly JSON due reasoning line, but exact requested likely output reasoning plus JSON, no extra. Need assess. Need determine per-agent override based actual metrics and unknown strategy character. Need not relax all 3. Need choose thresholds within ranges, min trades >=5, based on data + strategy nature unknown. Agent metrics PF 1.416, WR .467, RR 1.618, n15. Global thresholds PF>1, WR>.5, RR>1. It fails WR only; PF/RR pass. \"stuck neutral zone 3 days\", likely relax WR threshold to allow promotion. Need set per-agent thresholds perhaps min_PF 1.0, min_WR 0.40 or 0.45, min_RR 1.0, min_trades 10. Since actual WR 46.7%; set WR 0.45 or 0.46. Ne",
+    "reasoning": "<一句話>\" then JSON.</think>",
+    "response_raw": "<think>The agent: PF 1.324, WR 45%, RR 1.618, n=20. Global thresholds: PF>1.0, WR>50%, RR>1.0, n>=10. So it fails only WR (45% < 50%). PF and RR comfortably pass. n passes.\n\nStrategy character: Unknown. Hmm — \"Unknown strategy character\" means we don't know. But RR = 1.618 is quite high, and WR 45% is lowish, PF 1.324 → profit factor decent. Given RR 1.618 and PF 1.324, implied WR consistent.\n\nWe need at most 2 indicators relaxed. Here only WR is blocking. So relax WR only. Given unknown character, we should be moderate: set min_WR to something like 0.42 or 0.43 — just below current 45%, so it can promote. But careful: if we set 0.42, then the current 0.45 passes.\n\nAlso maybe min_PF could be raised? No — action is one of relax/tighten/hold overall. Since only WR blocks, relax WR.\n\nGiven un",
     "overrides": {
       "min_PF": 1.0,
-      "min_WR": 0.45,
+      "min_WR": 0.43,
       "min_RR": 1.0,
       "min_trades": 10
     },
