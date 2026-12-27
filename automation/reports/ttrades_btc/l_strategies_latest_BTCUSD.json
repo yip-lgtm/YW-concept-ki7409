@@ -1,8 +1,8 @@
 {
-  "ts": "2026-12-27T10:34:22.209213+08:00",
+  "ts": "2026-12-27T15:33:14.723088+08:00",
   "ticker": "BTC-USD",
-  "h4_bars": 175,
-  "m15_bars": 581,
+  "h4_bars": 176,
+  "m15_bars": 607,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
@@ -12,18 +12,53 @@
     },
     "TTrades-L13": {
       "fired": false,
-      "stage": "C3 not an expansion candle (wick too large)",
+      "stage": "C2 not an expansion candle (wick too large)",
       "strategy": "TTrades-L13",
       "has_levels": false
     },
     "TTrades-L14": {
-      "fired": false,
-      "stage": "CISD not confirmed",
-      "detail": "no break",
-      "direction": "short",
-      "closure": "c2_closure",
+      "fired": true,
       "strategy": "TTrades-L14",
-      "has_levels": false
+      "direction": "long",
+      "closure": "c2_closure",
+      "trade_candle": "C3",
+      "stage": "c2_closure \u2014 trade C3",
+      "poi": {
+        "found": true,
+        "basis": "structural pivots",
+        "prior_extreme": 46172.58984375,
+        "swing_levels": [
+          46172.58984375,
+          46644.3984375,
+          48174.48046875,
+          48661.58984375,
+          49129.01171875
+        ],
+        "pivot_count": 26,
+        "fvg_count": 10
+      },
+      "poi_note": "C2 range [48984, 49463] contains swing 49129",
+      "cisd": {
+        "confirmed": true,
+        "opposing_open": 45950.4296875,
+        "series_length": 2,
+        "last_close": 49443.16015625,
+        "reason": "cisd_long"
+      },
+      "c_eq": 49223.580078125,
+      "swing_level": 48983.921875,
+      "entry_ref": 49443.16015625,
+      "target_r": 2.0,
+      "has_levels": true,
+      "entry": 49443.16,
+      "sl": 48880.96,
+      "t1": 50005.36,
+      "t2_close": 50352.8,
+      "t3": 50915.0,
+      "risk": 562.2,
+      "sl_basis": "beyond protected swing (C2/C3 extreme)",
+      "sl_buffer": 102.96,
+      "atr_h4": 686.42
     }
   }
 }
