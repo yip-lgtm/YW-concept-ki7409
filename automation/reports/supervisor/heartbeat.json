@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-26T16:41:59.521707+00:00",
+  "timestamp": "2026-12-27T21:14:21.918096+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -16,35 +16,36 @@
   "ranking": {
     "component": "strategy-ranking",
     "issues": [],
-    "latest_file": "ranking_2026-12-26.md",
-    "latest_date": "2026-12-26"
+    "latest_file": "ranking_2026-12-28.md",
+    "latest_date": "2026-12-28"
   },
   "yw_daily_today": {
     "workflow": "yw-daily",
-    "today": "2026-12-26",
-    "ran_today": false,
-    "success_today": false
+    "today": "2026-12-27",
+    "ran_today": true,
+    "success_today": true,
+    "last_id": 52165742253
   },
   "workflows": [
     {
       "workflow": "yw-daily.yml",
       "runs": [
         {
+          "id": 52165742253,
+          "conclusion": "success",
+          "created_at": "2026-12-27T20:18:11Z",
+          "event": "schedule"
+        },
+        {
+          "id": 52000049952,
+          "conclusion": "success",
+          "created_at": "2026-12-26T19:53:05Z",
+          "event": "schedule"
+        },
+        {
           "id": 51848450308,
           "conclusion": "success",
           "created_at": "2026-12-25T21:10:10Z",
-          "event": "schedule"
-        },
-        {
-          "id": 51667242967,
-          "conclusion": "success",
-          "created_at": "2026-12-24T21:08:00Z",
-          "event": "schedule"
-        },
-        {
-          "id": 51438419107,
-          "conclusion": "success",
-          "created_at": "2026-12-23T21:08:00Z",
           "event": "schedule"
         }
       ],
@@ -54,48 +55,46 @@
       "workflow": "yw-publish-signal.yml",
       "runs": [
         {
+          "id": 52169646890,
+          "conclusion": "failure",
+          "created_at": "2026-12-27T20:50:55Z",
+          "event": "workflow_dispatch"
+        },
+        {
+          "id": 52002768086,
+          "conclusion": "failure",
+          "created_at": "2026-12-26T20:16:00Z",
+          "event": "workflow_dispatch"
+        },
+        {
           "id": 51849095148,
           "conclusion": "failure",
           "created_at": "2026-12-25T21:15:34Z",
           "event": "schedule"
-        },
-        {
-          "id": 51668154927,
-          "conclusion": "failure",
-          "created_at": "2026-12-24T21:14:25Z",
-          "event": "schedule"
-        },
-        {
-          "id": 51439637790,
-          "conclusion": "success",
-          "created_at": "2026-12-23T21:14:25Z",
-          "event": "schedule"
         }
       ],
-      "issues": [
-        "scheduled run failed: #51849095148 2026-12-25T21:15:34Z"
-      ]
+      "issues": []
     },
     {
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
-          "id": 51976634941,
+          "id": 52172232775,
           "conclusion": "cancelled",
-          "created_at": "2026-12-26T16:38:41Z",
+          "created_at": "2026-12-27T21:12:17Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 51966347536,
-          "conclusion": "cancelled",
-          "created_at": "2026-12-26T15:12:27Z",
-          "event": "workflow_dispatch"
-        },
-        {
-          "id": 51957387813,
+          "id": 52159817046,
           "conclusion": "failure",
-          "created_at": "2026-12-26T13:54:58Z",
+          "created_at": "2026-12-27T19:28:41Z",
           "event": "schedule"
+        },
+        {
+          "id": 52158338055,
+          "conclusion": "cancelled",
+          "created_at": "2026-12-27T19:16:18Z",
+          "event": "workflow_dispatch"
         }
       ],
       "issues": []
@@ -104,21 +103,21 @@
       "workflow": "strategy-ranking.yml",
       "runs": [
         {
-          "id": 51848062528,
+          "id": 52166187580,
           "conclusion": "success",
-          "created_at": "2026-12-25T21:06:51Z",
+          "created_at": "2026-12-27T20:21:52Z",
           "event": "schedule"
         },
         {
-          "id": 51697055470,
+          "id": 52000348758,
           "conclusion": "success",
-          "created_at": "2026-12-25T00:51:06Z",
-          "event": "workflow_dispatch"
+          "created_at": "2026-12-26T19:55:42Z",
+          "event": "schedule"
         },
         {
-          "id": 51666181504,
-          "conclusion": "cancelled",
-          "created_at": "2026-12-24T21:00:43Z",
+          "id": 51848062528,
+          "conclusion": "success",
+          "created_at": "2026-12-25T21:06:51Z",
           "event": "schedule"
         }
       ],
@@ -128,21 +127,21 @@
       "workflow": "strategy-reward.yml",
       "runs": [
         {
+          "id": 52169644026,
+          "conclusion": "success",
+          "created_at": "2026-12-27T20:50:53Z",
+          "event": "workflow_dispatch"
+        },
+        {
+          "id": 52002765306,
+          "conclusion": "success",
+          "created_at": "2026-12-26T20:15:59Z",
+          "event": "workflow_dispatch"
+        },
+        {
           "id": 51849269647,
           "conclusion": "success",
           "created_at": "2026-12-25T21:17:02Z",
-          "event": "schedule"
-        },
-        {
-          "id": 51668326882,
-          "conclusion": "success",
-          "created_at": "2026-12-24T21:15:38Z",
-          "event": "schedule"
-        },
-        {
-          "id": 51440185058,
-          "conclusion": "success",
-          "created_at": "2026-12-23T21:17:17Z",
           "event": "schedule"
         }
       ],
@@ -150,25 +149,25 @@
     }
   ],
   "health": {
-    "issues": [
-      "yw-publish-signal.yml: scheduled run failed: #51849095148 2026-12-25T21:15:34Z"
-    ],
-    "status": "warning",
-    "n_issues": 1
+    "issues": [],
+    "status": "ok",
+    "n_issues": 0
   },
   "live_scan_positions": {
     "source": "live_scan",
     "n_open": 5,
     "n_stale_24h": 4,
     "issues": [
-      "Stale: Two-Yang M2K=F open 49h",
-      "Stale: Stair GC=F open 44h",
-      "Stale: Stair MGC=F open 44h",
-      "Stale: Stair MNQ=F open 44h"
+      "Stale: Two-Yang M2K=F open 77h",
+      "Stale: Stair GC=F open 72h",
+      "Stale: Stair MGC=F open 72h",
+      "Stale: Stair MNQ=F open 72h",
+      "All 5 positions SHORT (correlated bear risk)",
+      "High total risk: $218"
     ],
-    "long_count": 1,
-    "short_count": 4,
-    "total_risk": 151.49464285714288,
+    "long_count": 0,
+    "short_count": 5,
+    "total_risk": 217.84464285714287,
     "deep_loss_positions": []
   }
 }
