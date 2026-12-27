@@ -1,0 +1,832 @@
+{
+  "date": "2026-12-28",
+  "weekday": "Mon",
+  "generated_hkt": "2026-12-28T04:19:06.682081+08:00",
+  "grades": [
+    {
+      "strategy": "H-Pattern",
+      "ticker": "MES=F",
+      "grade": "C",
+      "confidence": 78,
+      "reason": "末根雖為長陽線（body 6.25）但上影線僅12.5%無明顯賣壓、pullback 未出現且未破低，H-Pattern 四要素全缺，價格雖站上 EMA20(7491.7) 高於 SMA50(7484.8) 但均線糾結屬橫盤且時段臨近午盤低"
+    },
+    {
+      "strategy": "H-Pattern",
+      "ticker": "M2K=F",
+      "grade": "C",
+      "confidence": 90,
+      "reason": "最近 K 線沒有「長直線＋明顯 top wick」並缺乏可確認的 <50% pullback 與有效穿底，且價格低於 EMA20／50 SMA、趨勢偏弱橫行，未見足夠 HTF／session confluence，今日不構成 H-Patte"
+    },
+    {
+      "strategy": "H-Pattern",
+      "ticker": "MGC=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "K 線實體僅 4.4 點非長直、top wick 僅 2.1% 無明顯賣壓、pullback 高達 154.5% 遠超 <50% 門檻，僅 broke_low 成立，加上價格低於 EMA20/SMA50 且 EMA20<SMA50 死亡交叉"
+    },
+    {
+      "strategy": "H-Pattern",
+      "ticker": "BTC-USD",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "3-Pushes",
+      "ticker": "MES=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "3-Pushes",
+      "ticker": "MNQ=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "3-Pushes",
+      "ticker": "MGC=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "H-Pattern",
+      "ticker": "MNQ=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "3-Pushes",
+      "ticker": "BTC-USD",
+      "grade": "C",
+      "confidence": 25,
+      "reason": "雖偵測到下降方向三推（count=3），但最後一推未收窄（narrowing=False）、第三推直接破底而非等低，且上方無明確等高突破位；價格站上20 EMA（50093.75 > 50037.20）、EMA20>SMA50 偏多但趨勢橫"
+    },
+    {
+      "strategy": "3-Pushes",
+      "ticker": "M2K=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "Two-Yang-One-Yin",
+      "ticker": "MGC=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "Two-Yang-One-Yin",
+      "ticker": "MES=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "12:45–12:55為連續三陽，未形成相鄰「陽－陰－陽」且兩陽實體夾住陰實體；雖現價站上EMA20/SMA50且RSI回升，但趨勢仍偏盤整，HTF bias與session時效未確認。"
+    },
+    {
+      "strategy": "Two-Yang-One-Yin",
+      "ticker": "MNQ=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "Two-Yang-One-Yin",
+      "ticker": "M2K=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "近8根僅見「陽陽陰」及尾端"
+    },
+    {
+      "strategy": "RSI-Divergence",
+      "ticker": "MGC=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "GRADE: C | CONFIDENCE: 20\nREASON: 無價格 Lower Low 配 RSI Higher Low，也無 Higher High 配 Lower High，預偵測亦為 none；價格低於 EMA20、高於 SM"
+    },
+    {
+      "strategy": "Two-Yang-One-Yin",
+      "ticker": "BTC-USD",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "GRADE: C | CONFIDENCE: 20\nREASON: 最近K線未形成「陽—陰—陽」且陰線實體被兩側陽線夾住的結構，雖價格貼近20 EMA並站上SMA50，但方向與HTF偏多確認不足，應skip。"
+    },
+    {
+      "strategy": "RSI-Divergence",
+      "ticker": "MES=F",
+      "grade": "C",
+      "confidence": 25,
+      "reason": "價格自 12:15 高點 7499.75 後未創更高高（12:30/12:45 高點反轉低），低点亦由 7483.0 抬升為 7483.75，無任何 Higher High/Lower Low 背離結構，預偵測看跌背離 strength 僅"
+    },
+    {
+      "strategy": "50-20-Pullback",
+      "ticker": "MNQ=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "GRADE: C | CONFIDENCE: 20\nREASON: 雖價格回踩EMA20且EMA20略高於SMA50，但未有確認黃金交叉，價格低於兩均線、趨勢橫向，加上HTF與時段共振不足。"
+    },
+    {
+      "strategy": "RSI-Divergence",
+      "ticker": "BTC-USD",
+      "grade": "C",
+      "confidence": 28,
+      "reason": "價格 19:15 高點 50257 與 20:00 低點 50018 均未伴隨 RSI 反向擺動（偵測器 type=none、strength 0），EMA20/SMA50 走平屬橫盤、RSI 56 處中性偏多且 44% 長影線顯示雜訊，時"
+    },
+    {
+      "strategy": "50-20-Pullback",
+      "ticker": "MES=F",
+      "grade": "B",
+      "confidence": 58,
+      "reason": "價格已回踩EMA20且EMA20高於SMA50，但缺少20/50黃金交叉、趨勢仍橫向，EMA斜率、HTF偏向及session timing共振亦未確認。"
+    },
+    {
+      "strategy": "RSI-Divergence",
+      "ticker": "MNQ=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "50-20-Pullback",
+      "ticker": "MGC=F",
+      "grade": "C",
+      "confidence": 95,
+      "reason": "僅有回踩 EMA20，但 EMA20 低於 SMA50 且為 18 根前死亡交叉，價格位於均線下方、趨勢偏空，缺少黃金交叉與順勢做多確認。"
+    },
+    {
+      "strategy": "RSI-Divergence",
+      "ticker": "M2K=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "50-20-Pullback",
+      "ticker": "M2K=F",
+      "grade": "C",
+      "confidence": 88,
+      "reason": "20 EMA雖暫高於50 SMA但未有確認金叉，現價又跌穿兩均線且趨勢橫行，缺HTF順勢與時段共振。"
+    },
+    {
+      "strategy": "Stair-Pattern",
+      "ticker": "MGC=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "Stair-Pattern",
+      "ticker": "MNQ=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "Stair-Pattern",
+      "ticker": "BTC-USD",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "CRT",
+      "ticker": "MNQ=F",
+      "grade": "C",
+      "confidence": 25,
+      "reason": "僅見5分鐘下殺後回收，未證明掃取4H CRT高低後收返並出現MSS，且價格低於EMA20與SMA50、HTF偏弱。"
+    },
+    {
+      "strategy": "Stair-Pattern",
+      "ticker": "MES=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "50-20-Pullback",
+      "ticker": "BTC-USD",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "Stair-Pattern",
+      "ticker": "M2K=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "CRT",
+      "ticker": "MGC=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "CRT",
+      "ticker": "M2K=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "4H CRT區間未提供，5分鐘亦未確認掃邊收返＋MSS；雖末根下破後收返，但價格位於20 EMA及50 SMA下方、RSI偏弱，HTF與session timing共振不足。"
+    },
+    {
+      "strategy": "CRT",
+      "ticker": "BTC-USD",
+      "grade": "C",
+      "confidence": 82,
+      "reason": "缺少明確4H CRT區間及5分鐘掃低後MSS確認，價格貼近走平EMA20、HTF偏中性，Setup不足。"
+    },
+    {
+      "strategy": "CRT",
+      "ticker": "MES=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "Kell-Cycle",
+      "ticker": "MES=F",
+      "grade": "B",
+      "confidence": 55,
+      "reason": "最後一根放量長紅（12061）自 7483-7486 底部區突破並站回 EMA20 7491.7 之上，具 Base n' Break + EMA Crossback 雛形，但缺 Reversal Extension、3-Pushes 與 "
+    },
+    {
+      "strategy": "Kell-Cycle",
+      "ticker": "MGC=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "未形成 Reversal Extension、Wedge Pop/Drop、EMA Crossback、Base n’ Break、Exhaustion 完整序列，價格低於 EMA20/SMA50、均線結構偏空且午間流動性偏低，H 型、三推"
+    },
+    {
+      "strategy": "Kell-Cycle",
+      "ticker": "BTC-USD",
+      "grade": "C",
+      "confidence": 22,
+      "reason": "無任何 Kell Cycle 要素（無 extension、無 wedge pop/drop、無 EMA crossback、base n' break 未成形、RSI 無背離與 3-pushes），且價格僅貼 EMA20（+0.019%）"
+    },
+    {
+      "strategy": "B1",
+      "ticker": "MGC=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "末根雖收陽但未突破前高，BBI與KDJ條件亦未確認，且價格低於20 EMA及50 SMA、偏逆大方向。"
+    },
+    {
+      "strategy": "B1",
+      "ticker": "MNQ=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "Kell-Cycle",
+      "ticker": "M2K=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "Kell-Cycle",
+      "ticker": "MNQ=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "B1",
+      "ticker": "MES=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "B1-3in1",
+      "ticker": "MES=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "MES 雖在 EMA20 上方反彈並出現未過濾牛背離，但 H／三推形態皆缺，且無 J＜−5、MGC/BTC 相對強度與明確 HTF bias 佐證。"
+    },
+    {
+      "strategy": "B1-3in1",
+      "ticker": "MGC=F",
+      "grade": "C",
+      "confidence": 25,
+      "reason": "H-Pattern（present=False）、3-Pushes、RSI 背離三項形態全部未成立，且未提供 J 值無法確認 J<-5 觸發；價格 3644.70 位於 EMA20(3647.35) 與 SMA50(3651.08) 之下、"
+    },
+    {
+      "strategy": "B1-3in1",
+      "ticker": "MNQ=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "B1核心形態缺失（H-Pattern、3-Pushes、50/20回撐皆無），RSI多頭背離又被EMA50過濾，且價格低於EMA20與SMA50、缺MGC/BTC及J值確認，HTF偏多與時段共振不足。"
+    },
+    {
+      "strategy": "B1",
+      "ticker": "BTC-USD",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)"
+    },
+    {
+      "strategy": "B1-3in1",
+      "ticker": "BTC-USD",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "BTC 的 H-Pattern、3-Pushes、RSI 背離與明確 pullback 均未出現，價格略低於 20 EMA、仍高於 50 SMA且偏橫盤，並缺 J<-5、三資產同步及 HTF／時段確認。"
+    },
+    {
+      "strategy": "B1",
+      "ticker": "M2K=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "末根K線收陰且未突破前高，現價低於20 EMA與50 SMA，BBI/KDJ右側條件亦未獲確認。"
+    },
+    {
+      "strategy": "B1-3in1",
+      "ticker": "M2K=F",
+      "grade": "C",
+      "confidence": 72,
+      "reason": "H-Pattern、3-Pushes、RSI Divergence 全部未出現且 Stair/Kell/CRT 偵測器失效，價格位於 EMA20(2722.8)與 SMA50(2721.8)之下呈橫盤偏弱、RSI 40 未超賣、J 值未提供"
+    }
+  ],
+  "candidates": [
+    {
+      "strategy": "50-20-Pullback",
+      "ticker": "MES=F",
+      "grade": "B",
+      "confidence": 58,
+      "reason": "價格已回踩EMA20且EMA20高於SMA50，但缺少20/50黃金交叉、趨勢仍橫向，EMA斜率、HTF偏向及session timing共振亦未確認。",
+      "priority_score": 118.0,
+      "actionable": true
+    },
+    {
+      "strategy": "50-20-Pullback",
+      "ticker": "MGC=F",
+      "grade": "C",
+      "confidence": 95,
+      "reason": "僅有回踩 EMA20，但 EMA20 低於 SMA50 且為 18 根前死亡交叉，價格位於均線下方、趨勢偏空，缺少黃金交叉與順勢做多確認。",
+      "priority_score": 115.0,
+      "actionable": false
+    },
+    {
+      "strategy": "CRT",
+      "ticker": "BTC-USD",
+      "grade": "C",
+      "confidence": 82,
+      "reason": "缺少明確4H CRT區間及5分鐘掃低後MSS確認，價格貼近走平EMA20、HTF偏中性，Setup不足。",
+      "priority_score": 112.2,
+      "actionable": false
+    },
+    {
+      "strategy": "50-20-Pullback",
+      "ticker": "M2K=F",
+      "grade": "C",
+      "confidence": 88,
+      "reason": "20 EMA雖暫高於50 SMA但未有確認金叉，現價又跌穿兩均線且趨勢橫行，缺HTF順勢與時段共振。",
+      "priority_score": 108.0,
+      "actionable": false
+    },
+    {
+      "strategy": "Kell-Cycle",
+      "ticker": "MES=F",
+      "grade": "B",
+      "confidence": 55,
+      "reason": "最後一根放量長紅（12061）自 7483-7486 底部區突破並站回 EMA20 7491.7 之上，具 Base n' Break + EMA Crossback 雛形，但缺 Reversal Extension、3-Pushes 與 ",
+      "priority_score": 103.5,
+      "actionable": true
+    },
+    {
+      "strategy": "B1-3in1",
+      "ticker": "M2K=F",
+      "grade": "C",
+      "confidence": 72,
+      "reason": "H-Pattern、3-Pushes、RSI Divergence 全部未出現且 Stair/Kell/CRT 偵測器失效，價格位於 EMA20(2722.8)與 SMA50(2721.8)之下呈橫盤偏弱、RSI 40 未超賣、J 值未提供",
+      "priority_score": 92.0,
+      "actionable": false
+    },
+    {
+      "strategy": "H-Pattern",
+      "ticker": "M2K=F",
+      "grade": "C",
+      "confidence": 90,
+      "reason": "最近 K 線沒有「長直線＋明顯 top wick」並缺乏可確認的 <50% pullback 與有效穿底，且價格低於 EMA20／50 SMA、趨勢偏弱橫行，未見足夠 HTF／session confluence，今日不構成 H-Patte",
+      "priority_score": 66.0,
+      "actionable": false
+    },
+    {
+      "strategy": "H-Pattern",
+      "ticker": "MES=F",
+      "grade": "C",
+      "confidence": 78,
+      "reason": "末根雖為長陽線（body 6.25）但上影線僅12.5%無明顯賣壓、pullback 未出現且未破低，H-Pattern 四要素全缺，價格雖站上 EMA20(7491.7) 高於 SMA50(7484.8) 但均線糾結屬橫盤且時段臨近午盤低",
+      "priority_score": 58.8,
+      "actionable": false
+    },
+    {
+      "strategy": "CRT",
+      "ticker": "MNQ=F",
+      "grade": "C",
+      "confidence": 25,
+      "reason": "僅見5分鐘下殺後回收，未證明掃取4H CRT高低後收返並出現MSS，且價格低於EMA20與SMA50、HTF偏弱。",
+      "priority_score": 49.5,
+      "actionable": false
+    },
+    {
+      "strategy": "B1-3in1",
+      "ticker": "MGC=F",
+      "grade": "C",
+      "confidence": 25,
+      "reason": "H-Pattern（present=False）、3-Pushes、RSI 背離三項形態全部未成立，且未提供 J 值無法確認 J<-5 觸發；價格 3644.70 位於 EMA20(3647.35) 與 SMA50(3651.08) 之下、",
+      "priority_score": 45.0,
+      "actionable": false
+    },
+    {
+      "strategy": "CRT",
+      "ticker": "M2K=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "4H CRT區間未提供，5分鐘亦未確認掃邊收返＋MSS；雖末根下破後收返，但價格位於20 EMA及50 SMA下方、RSI偏弱，HTF與session timing共振不足。",
+      "priority_score": 44.0,
+      "actionable": false
+    },
+    {
+      "strategy": "50-20-Pullback",
+      "ticker": "MNQ=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "GRADE: C | CONFIDENCE: 20\nREASON: 雖價格回踩EMA20且EMA20略高於SMA50，但未有確認黃金交叉，價格低於兩均線、趨勢橫向，加上HTF與時段共振不足。",
+      "priority_score": 40.0,
+      "actionable": false
+    },
+    {
+      "strategy": "B1",
+      "ticker": "MGC=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "末根雖收陽但未突破前高，BBI與KDJ條件亦未確認，且價格低於20 EMA及50 SMA、偏逆大方向。",
+      "priority_score": 40.0,
+      "actionable": false
+    },
+    {
+      "strategy": "B1-3in1",
+      "ticker": "MES=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "MES 雖在 EMA20 上方反彈並出現未過濾牛背離，但 H／三推形態皆缺，且無 J＜−5、MGC/BTC 相對強度與明確 HTF bias 佐證。",
+      "priority_score": 40.0,
+      "actionable": false
+    },
+    {
+      "strategy": "B1-3in1",
+      "ticker": "MNQ=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "B1核心形態缺失（H-Pattern、3-Pushes、50/20回撐皆無），RSI多頭背離又被EMA50過濾，且價格低於EMA20與SMA50、缺MGC/BTC及J值確認，HTF偏多與時段共振不足。",
+      "priority_score": 40.0,
+      "actionable": false
+    },
+    {
+      "strategy": "B1-3in1",
+      "ticker": "BTC-USD",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "BTC 的 H-Pattern、3-Pushes、RSI 背離與明確 pullback 均未出現，價格略低於 20 EMA、仍高於 50 SMA且偏橫盤，並缺 J<-5、三資產同步及 HTF／時段確認。",
+      "priority_score": 40.0,
+      "actionable": false
+    },
+    {
+      "strategy": "B1",
+      "ticker": "M2K=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "末根K線收陰且未突破前高，現價低於20 EMA與50 SMA，BBI/KDJ右側條件亦未獲確認。",
+      "priority_score": 40.0,
+      "actionable": false
+    },
+    {
+      "strategy": "Kell-Cycle",
+      "ticker": "BTC-USD",
+      "grade": "C",
+      "confidence": 22,
+      "reason": "無任何 Kell Cycle 要素（無 extension、無 wedge pop/drop、無 EMA crossback、base n' break 未成形、RSI 無背離與 3-pushes），且價格僅貼 EMA20（+0.019%）",
+      "priority_score": 37.8,
+      "actionable": false
+    },
+    {
+      "strategy": "Kell-Cycle",
+      "ticker": "MGC=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "未形成 Reversal Extension、Wedge Pop/Drop、EMA Crossback、Base n’ Break、Exhaustion 完整序列，價格低於 EMA20/SMA50、均線結構偏空且午間流動性偏低，H 型、三推",
+      "priority_score": 36.0,
+      "actionable": false
+    },
+    {
+      "strategy": "RSI-Divergence",
+      "ticker": "BTC-USD",
+      "grade": "C",
+      "confidence": 28,
+      "reason": "價格 19:15 高點 50257 與 20:00 低點 50018 均未伴隨 RSI 反向擺動（偵測器 type=none、strength 0），EMA20/SMA50 走平屬橫盤、RSI 56 處中性偏多且 44% 長影線顯示雜訊，時",
+      "priority_score": 33.6,
+      "actionable": false
+    },
+    {
+      "strategy": "RSI-Divergence",
+      "ticker": "MES=F",
+      "grade": "C",
+      "confidence": 25,
+      "reason": "價格自 12:15 高點 7499.75 後未創更高高（12:30/12:45 高點反轉低），低点亦由 7483.0 抬升為 7483.75，無任何 Higher High/Lower Low 背離結構，預偵測看跌背離 strength 僅",
+      "priority_score": 31.5,
+      "actionable": false
+    },
+    {
+      "strategy": "RSI-Divergence",
+      "ticker": "MGC=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "GRADE: C | CONFIDENCE: 20\nREASON: 無價格 Lower Low 配 RSI Higher Low，也無 Higher High 配 Lower High，預偵測亦為 none；價格低於 EMA20、高於 SM",
+      "priority_score": 28.0,
+      "actionable": false
+    },
+    {
+      "strategy": "H-Pattern",
+      "ticker": "MGC=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "K 線實體僅 4.4 點非長直、top wick 僅 2.1% 無明顯賣壓、pullback 高達 154.5% 遠超 <50% 門檻，僅 broke_low 成立，加上價格低於 EMA20/SMA50 且 EMA20<SMA50 死亡交叉",
+      "priority_score": 24.0,
+      "actionable": false
+    },
+    {
+      "strategy": "3-Pushes",
+      "ticker": "BTC-USD",
+      "grade": "C",
+      "confidence": 25,
+      "reason": "雖偵測到下降方向三推（count=3），但最後一推未收窄（narrowing=False）、第三推直接破底而非等低，且上方無明確等高突破位；價格站上20 EMA（50093.75 > 50037.20）、EMA20>SMA50 偏多但趨勢橫",
+      "priority_score": 22.5,
+      "actionable": false
+    },
+    {
+      "strategy": "Two-Yang-One-Yin",
+      "ticker": "MES=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "12:45–12:55為連續三陽，未形成相鄰「陽－陰－陽」且兩陽實體夾住陰實體；雖現價站上EMA20/SMA50且RSI回升，但趨勢仍偏盤整，HTF bias與session時效未確認。",
+      "priority_score": 12.0,
+      "actionable": false
+    },
+    {
+      "strategy": "Two-Yang-One-Yin",
+      "ticker": "M2K=F",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "近8根僅見「陽陽陰」及尾端",
+      "priority_score": 12.0,
+      "actionable": false
+    },
+    {
+      "strategy": "Two-Yang-One-Yin",
+      "ticker": "BTC-USD",
+      "grade": "C",
+      "confidence": 20,
+      "reason": "GRADE: C | CONFIDENCE: 20\nREASON: 最近K線未形成「陽—陰—陽」且陰線實體被兩側陽線夾住的結構，雖價格貼近20 EMA並站上SMA50，但方向與HTF偏多確認不足，應skip。",
+      "priority_score": 12.0,
+      "actionable": false
+    },
+    {
+      "strategy": "H-Pattern",
+      "ticker": "BTC-USD",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "3-Pushes",
+      "ticker": "MES=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "3-Pushes",
+      "ticker": "MNQ=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "3-Pushes",
+      "ticker": "MGC=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "H-Pattern",
+      "ticker": "MNQ=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "3-Pushes",
+      "ticker": "M2K=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "Two-Yang-One-Yin",
+      "ticker": "MGC=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "Two-Yang-One-Yin",
+      "ticker": "MNQ=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "RSI-Divergence",
+      "ticker": "MNQ=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "RSI-Divergence",
+      "ticker": "M2K=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "Stair-Pattern",
+      "ticker": "MGC=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "Stair-Pattern",
+      "ticker": "MNQ=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "Stair-Pattern",
+      "ticker": "BTC-USD",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "Stair-Pattern",
+      "ticker": "MES=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "50-20-Pullback",
+      "ticker": "BTC-USD",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "Stair-Pattern",
+      "ticker": "M2K=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "CRT",
+      "ticker": "MGC=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "CRT",
+      "ticker": "MES=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "B1",
+      "ticker": "MNQ=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "Kell-Cycle",
+      "ticker": "M2K=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "Kell-Cycle",
+      "ticker": "MNQ=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "B1",
+      "ticker": "MES=F",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    },
+    {
+      "strategy": "B1",
+      "ticker": "BTC-USD",
+      "grade": "?",
+      "confidence": 0,
+      "reason": "LLM incomplete response (only thinking, retry failed)",
+      "priority_score": 0.0,
+      "actionable": false
+    }
+  ],
+  "snapshot": [
+    {
+      "tk": "MNQ=F",
+      "name": "Micro Nasdaq",
+      "last": 28247.25,
+      "chg": 104.75,
+      "pct": 0.3722128453406769
+    },
+    {
+      "tk": "MES=F",
+      "name": "Micro S&P",
+      "last": 7490.0,
+      "chg": 48.5,
+      "pct": 0.6517503191560841
+    },
+    {
+      "tk": "M2K=F",
+      "name": "Micro Russell",
+      "last": 2718.300048828125,
+      "chg": 9.199951171875,
+      "pct": 0.3395943612358304
+    }
+  ]
+}
