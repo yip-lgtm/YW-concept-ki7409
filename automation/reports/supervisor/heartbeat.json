@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27T21:14:21.918096+00:00",
+  "timestamp": "2026-12-28T01:03:29.709907+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -21,10 +21,9 @@
   },
   "yw_daily_today": {
     "workflow": "yw-daily",
-    "today": "2026-12-27",
-    "ran_today": true,
-    "success_today": true,
-    "last_id": 52165742253
+    "today": "2026-12-28",
+    "ran_today": false,
+    "success_today": false
   },
   "workflows": [
     {
@@ -79,21 +78,21 @@
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
-          "id": 52172232775,
+          "id": 52199021173,
           "conclusion": "cancelled",
-          "created_at": "2026-12-27T21:12:17Z",
+          "created_at": "2026-12-28T01:00:32Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 52159817046,
-          "conclusion": "failure",
-          "created_at": "2026-12-27T19:28:41Z",
+          "id": 52185871981,
+          "conclusion": "success",
+          "created_at": "2026-12-27T23:08:21Z",
           "event": "schedule"
         },
         {
-          "id": 52158338055,
+          "id": 52172232775,
           "conclusion": "cancelled",
-          "created_at": "2026-12-27T19:16:18Z",
+          "created_at": "2026-12-27T21:12:17Z",
           "event": "workflow_dispatch"
         }
       ],
@@ -155,19 +154,14 @@
   },
   "live_scan_positions": {
     "source": "live_scan",
-    "n_open": 5,
-    "n_stale_24h": 4,
+    "n_open": 4,
+    "n_stale_24h": 0,
     "issues": [
-      "Stale: Two-Yang M2K=F open 77h",
-      "Stale: Stair GC=F open 72h",
-      "Stale: Stair MGC=F open 72h",
-      "Stale: Stair MNQ=F open 72h",
-      "All 5 positions SHORT (correlated bear risk)",
-      "High total risk: $218"
+      "High total risk: $252"
     ],
-    "long_count": 0,
-    "short_count": 5,
-    "total_risk": 217.84464285714287,
+    "long_count": 1,
+    "short_count": 3,
+    "total_risk": 251.8093470982143,
     "deep_loss_positions": []
   }
 }
