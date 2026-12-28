@@ -2,7 +2,7 @@
 
 Every published number recomputed from the trade logs and compared with the number on the page.
 
-**6 red** - 13 amber - 24 ok
+**6 red** - 13 amber - 25 ok
 
 red = the recomputed value disagrees with the reported value.
 amber = a number with no data file to check it against.
@@ -59,10 +59,11 @@ amber = a number with no data file to check it against.
 
 ## Verified
 
-- H-Pattern BTC-USD: row metrics
+- CRT MNQ=F: row metrics
+- Two-Yang BTC-USD: row metrics
 - OCS-BTC-5m BTC-USD: row metrics
-- CRT BTC-USD: row metrics
-- B1-3in1 BTC-USD: row metrics
+- H-Pattern BTC-USD: row metrics
+- Stair GC=F: row metrics
 - 兩陽夾一陰 (two-yang): row metrics
 - TTrades L13 (ttrades-l13): row metrics
 - Stair Pattern (stair-pattern): row metrics
@@ -71,8 +72,8 @@ amber = a number with no data file to check it against.
 - B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1): row metrics
 - TTrades L14 (ttrades-l14): row metrics
 - TTrades L12 (ttrades-l12): row metrics
-- H-Pattern (h-pattern): row metrics
 - CRT (crt): row metrics
+- H-Pattern (h-pattern): row metrics
 - 3-Pushes (3-pushes): row metrics
 - 50/20 Pullback (50-20-pullback): row metrics
 - Kell Cycle (kell-cycle): row metrics
