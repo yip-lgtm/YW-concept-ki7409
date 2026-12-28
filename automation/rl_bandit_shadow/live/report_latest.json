@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T08:01:06.211441+00:00",
+  "generated_at": "2026-12-28T08:32:30.486809+00:00",
   "shadow_only": true,
   "note": "Paper comparison. The live system traded every signal it gated through; this ledger only records what a bandit would have done with the same signals.",
   "n_intents": 332,
@@ -239,8 +239,8 @@
     }
   },
   "reconciliation": {
-    "n_matched": 138,
-    "n_mismatched": 2,
+    "n_matched": 142,
+    "n_mismatched": 3,
     "examples": [
       {
         "signal_id": "Two-Yang|M2K=F|2026-12-24T15:46:53.864201+00:00",
@@ -257,6 +257,14 @@
           "R 2.618 vs 1.782",
           "pnl 261.80 vs 178.18"
         ]
+      },
+      {
+        "signal_id": "CRT|MNQ=F|2026-12-28T03:01:36.461846+00:00",
+        "diffs": [
+          "exit_level SL vs T2",
+          "R 0.000 vs 3.000",
+          "pnl 0.00 vs 300.00"
+        ]
       }
     ]
   },
@@ -264,8 +272,8 @@
     {
       "id": "PAAPEX\u2026091",
       "dd_limit_usd": -100.0,
-      "day_pnl": -314.6,
-      "buffer_raw_usd": -214.6,
+      "day_pnl": -414.6,
+      "buffer_raw_usd": -314.6,
       "buffer_usd": 0.0,
       "hold": false,
       "date": "2026-12-26",
@@ -396,7 +404,7 @@
     "2026-12-25": 0.0,
     "2026-12-26": 0.0,
     "2026-12-27": 223.6,
-    "2026-12-28": -314.6
+    "2026-12-28": -414.6
   },
-  "best_day_share": 0.4703
+  "best_day_share": 0.4758
 }
