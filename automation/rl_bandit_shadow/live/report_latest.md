@@ -1,17 +1,17 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-28T19:23:46.350136+00:00
+- Generated: 2026-12-28T20:46:07.083489+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 343 | resolved: 208 | still open: 2 | blocked before paper: 133
-- Active policy: hier_ts | bandit take rate: 0.5817
+- Intents: 345 | resolved: 209 | still open: 2 | blocked before paper: 134
+- Active policy: hier_ts | bandit take rate: 0.5837
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
-| bandit | 121 | -131.23 USD | -1.31 | 36.4% | 1,831.00 | 0.98 | 0.00% |
-| take_all | 208 | 1,251.28 USD | +12.51 | 38.9% | 1,780.02 | 1.11 | 54.23% |
-| crt_stair_only | 30 | -101.02 USD | -1.01 | 26.7% | 1,470.02 | 0.95 | 0.00% |
+| bandit | 122 | -136.23 USD | -1.36 | 36.1% | 1,831.00 | 0.98 | 0.00% |
+| take_all | 209 | 1,246.28 USD | +12.46 | 38.8% | 1,780.02 | 1.11 | 54.45% |
+| crt_stair_only | 31 | -106.02 USD | -1.06 | 25.8% | 1,470.02 | 0.95 | 0.00% |
 
 ## Per strategy
 
@@ -19,7 +19,7 @@
 |---|---|---|---|---|---|
 | Argon-Gold | 1 | 0 | -105.00 | 0.00 | -1.05 |
 | B1-3in1 | 15 | 10 | 734.00 | 535.40 | +7.34 |
-| CRT | 6 | 1 | 70.00 | -105.00 | +0.70 |
+| CRT | 7 | 2 | 65.00 | -110.00 | +0.65 |
 | H-Pattern | 8 | 3 | 81.80 | 46.80 | +0.82 |
 | OCS-BTC-5m | 63 | 35 | -75.20 | -256.00 | -0.75 |
 | RSI-Div | 1 | 1 | 156.80 | 156.80 | +1.57 |
@@ -41,7 +41,7 @@
 
 ## Reconciliation against the live book
 
-- Matched signals: 149
+- Matched signals: 150
 - Mismatched: 3
   - Two-Yang|M2K=F|2026-12-24T15:46:53.864201+00:00: exit_level T2 vs TIMEOUT, R 1.618 vs 0.574, pnl 161.80 vs 57.40
   - Stair|MNQ=F|2026-12-24T21:01:22.741286+00:00: exit_level T2 vs TIMEOUT, R 2.618 vs 1.782, pnl 261.80 vs 178.18
@@ -49,10 +49,10 @@
 
 ## Context features measured
 
-- atr_pct: 283/343 (82.5%)
-- dxy_dir: 341/343 (99.4%)
-- htf_flow: 0/343 (0.0%)
-- red_green: 0/343 (0.0%)
+- atr_pct: 285/345 (82.6%)
+- dxy_dir: 343/345 (99.4%)
+- htf_flow: 0/345 (0.0%)
+- red_green: 0/345 (0.0%)
 
 ## Apex buffer
 
