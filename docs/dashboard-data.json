@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-28 08:56 HKT",
-  "hkt_timestamp": "2026-12-28T08:56:05.719482+08:00",
+  "generated_at": "2026-12-28 09:34 HKT",
+  "hkt_timestamp": "2026-12-28T09:34:51.821221+08:00",
   "window": "last_24h + today",
   "aggregate": {
-    "trades_24h": 2,
-    "trades_today": 1,
+    "trades_24h": 5,
+    "trades_today": 4,
     "wins_24h": 0,
-    "R_24h": -1.0,
-    "signals_24h": 6,
+    "R_24h": -4.0,
+    "signals_24h": 7,
     "wr_24h": 0.0
   },
   "ranking_24h": [
@@ -40,20 +40,6 @@
       "medal_eligible": false
     },
     {
-      "strategy": "Stair",
-      "ticker": "GC=F",
-      "n_trades": 3,
-      "n_wins": 1,
-      "n_losses": 2,
-      "win_rate": 33.3,
-      "total_R": 0.62,
-      "avg_R": 0.206,
-      "total_pnl_usd": 61.8,
-      "profit_factor": 1.31,
-      "rank": 3,
-      "medal_eligible": false
-    },
-    {
       "strategy": "B1-3in1",
       "ticker": "BTC-USD",
       "n_trades": 1,
@@ -64,7 +50,7 @@
       "avg_R": 0.0,
       "total_pnl_usd": 0.0,
       "profit_factor": 0,
-      "rank": 4,
+      "rank": 3,
       "medal_eligible": false
     },
     {
@@ -78,18 +64,32 @@
       "avg_R": -0.5,
       "total_pnl_usd": -100.0,
       "profit_factor": 0.0,
+      "rank": 4,
+      "medal_eligible": false
+    },
+    {
+      "strategy": "Stair",
+      "ticker": "GC=F",
+      "n_trades": 6,
+      "n_wins": 1,
+      "n_losses": 5,
+      "win_rate": 16.7,
+      "total_R": -2.38,
+      "avg_R": -0.397,
+      "total_pnl_usd": -238.2,
+      "profit_factor": 0.52,
       "rank": 5,
       "medal_eligible": false
     }
   ],
   "ranking_24h_aggregate": {
-    "n_trades": 11,
+    "n_trades": 14,
     "n_wins": 4,
-    "win_rate": 36.4,
-    "total_R": 2.48,
-    "total_pnl_usd": 247.2
+    "win_rate": 28.6,
+    "total_R": -0.52,
+    "total_pnl_usd": -52.8
   },
-  "ranking_24h_updated": "2026-12-28T00:56:05.719498+00:00",
+  "ranking_24h_updated": "2026-12-28T01:34:51.821240+00:00",
   "strategies": [
     {
       "id": "ocs-btc",
@@ -419,22 +419,22 @@
         5
       ],
       "live_24h": {
-        "n": 0,
+        "n": 3,
         "wins": 0,
-        "losses": 0,
-        "wr": 0,
-        "R": 0,
+        "losses": 3,
+        "wr": 0.0,
+        "R": -3.0,
         "pf": 0.0,
-        "pnl": 0
+        "pnl": -300.0
       },
       "live_today": {
-        "n": 0,
+        "n": 3,
         "wins": 0,
-        "losses": 0,
-        "wr": 0,
-        "R": 0,
+        "losses": 3,
+        "wr": 0.0,
+        "R": -3.0,
         "pf": 0.0,
-        "pnl": 0
+        "pnl": -300.0
       },
       "signals_24h": 3,
       "backtest_4d": {
@@ -488,7 +488,7 @@
         "pf": 0.0,
         "pnl": 0
       },
-      "signals_24h": 1,
+      "signals_24h": 2,
       "backtest_4d": {
         "n_trades": 0,
         "wr": 0,
@@ -1307,12 +1307,12 @@
   },
   "bandit_shadow": {
     "available": true,
-    "generated_at": "2026-12-28T00:41:55.074328+00:00",
+    "generated_at": "2026-12-28T01:29:12.816955+00:00",
     "shadow_only": true,
-    "n_intents": 327,
-    "n_resolved": 182,
-    "n_open": 15,
-    "take_rate": 0.5934,
+    "n_intents": 328,
+    "n_resolved": 185,
+    "n_open": 12,
+    "take_rate": 0.5838,
     "active_policy": "hier_ts",
     "groups": {
       "bandit": {
@@ -1324,24 +1324,24 @@
         "best_day_share": 6.0275
       },
       "take_all": {
-        "n": 182,
-        "net_pnl_usd": 1872.28,
-        "net_r": 18.723,
-        "win_rate": 41.2,
+        "n": 185,
+        "net_pnl_usd": 1557.28,
+        "net_r": 15.573,
+        "win_rate": 40.5,
         "max_drawdown_usd": 1036.0,
-        "best_day_share": 0.3624
+        "best_day_share": 0.4358
       },
       "crt_stair_only": {
-        "n": 22,
-        "net_pnl_usd": -584.62,
-        "net_r": -5.846,
-        "win_rate": 22.7,
-        "max_drawdown_usd": 1318.2,
+        "n": 25,
+        "net_pnl_usd": -899.62,
+        "net_r": -8.996,
+        "win_rate": 20.0,
+        "max_drawdown_usd": 1460.02,
         "best_day_share": 0.0
       }
     },
     "reconciliation": {
-      "n_matched": 134,
+      "n_matched": 137,
       "n_mismatched": 2,
       "examples": [
         {
@@ -1366,9 +1366,9 @@
       {
         "id": "PAAPEX\u2026091",
         "dd_limit_usd": -100.0,
-        "day_pnl": 85.4,
-        "buffer_raw_usd": 185.4,
-        "buffer_usd": 185.4,
+        "day_pnl": -214.6,
+        "buffer_raw_usd": -114.6,
+        "buffer_usd": 0.0,
         "hold": false,
         "date": "2026-12-26",
         "source": "ops_dd_hold"
@@ -1376,23 +1376,23 @@
     ],
     "context_coverage": {
       "atr_pct": {
-        "n_measured": 268,
-        "n_total": 327,
+        "n_measured": 269,
+        "n_total": 328,
         "pct": 82.0
       },
       "dxy_dir": {
-        "n_measured": 325,
-        "n_total": 327,
+        "n_measured": 326,
+        "n_total": 328,
         "pct": 99.4
       },
       "htf_flow": {
         "n_measured": 0,
-        "n_total": 327,
+        "n_total": 328,
         "pct": 0.0
       },
       "red_green": {
         "n_measured": 0,
-        "n_total": 327,
+        "n_total": 328,
         "pct": 0.0
       }
     },
@@ -1440,11 +1440,11 @@
         "net_r": 1.568
       },
       "Stair": {
-        "n_resolved": 19,
+        "n_resolved": 22,
         "n_bandit_taken": 13,
-        "net_pnl_usd": -369.62,
+        "net_pnl_usd": -684.62,
         "bandit_net_pnl_usd": -1.42,
-        "net_r": -3.696
+        "net_r": -6.846
       },
       "TTrades-L12": {
         "n_resolved": 10,
