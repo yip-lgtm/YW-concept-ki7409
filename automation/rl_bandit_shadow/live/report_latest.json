@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-29T17:30:43.409048+00:00",
+  "generated_at": "2026-12-29T17:57:12.435298+00:00",
   "shadow_only": true,
   "note": "Paper comparison. The live system traded every signal it gated through; this ledger only records what a bandit would have done with the same signals.",
   "n_intents": 385,
-  "n_resolved": 234,
-  "n_open": 10,
+  "n_resolved": 236,
+  "n_open": 8,
   "n_blocked_unresolved": 141,
   "active_policy": "hier_ts",
   "policies_logged": [
@@ -13,13 +13,13 @@
   ],
   "groups": {
     "bandit": {
-      "n": 134,
-      "net_pnl_usd": -210.84,
-      "net_r": -2.108,
-      "win_rate": 35.8,
-      "avg_net_r": -0.0157,
+      "n": 135,
+      "net_pnl_usd": -54.04,
+      "net_r": -0.54,
+      "win_rate": 36.3,
+      "avg_net_r": -0.004,
       "max_drawdown_usd": 1831.0,
-      "profit_factor": 0.97,
+      "profit_factor": 0.99,
       "best_day_share": 0.0,
       "days": {
         "2026-12-13": 156.8,
@@ -37,23 +37,24 @@
         "2026-12-26": 51.8,
         "2026-12-27": -63.2,
         "2026-12-28": -568.22,
-        "2026-12-29": 390.79
+        "2026-12-29": 390.79,
+        "2026-12-30": 156.8
       },
       "exit_levels": {
-        "T2": 40,
+        "T2": 41,
         "SL": 86,
         "TIMEOUT": 8
       }
     },
     "take_all": {
-      "n": 234,
-      "net_pnl_usd": 1815.67,
-      "net_r": 18.157,
-      "win_rate": 39.3,
-      "avg_net_r": 0.0776,
+      "n": 236,
+      "net_pnl_usd": 2129.1,
+      "net_r": 21.291,
+      "win_rate": 39.8,
+      "avg_net_r": 0.0902,
       "max_drawdown_usd": 1780.02,
-      "profit_factor": 1.15,
-      "best_day_share": 0.5121,
+      "profit_factor": 1.17,
+      "best_day_share": 0.4367,
       "days": {
         "2026-12-13": 156.8,
         "2026-12-14": 198.6,
@@ -71,10 +72,11 @@
         "2026-12-26": 123.6,
         "2026-12-27": 255.51,
         "2026-12-28": -1181.42,
-        "2026-12-29": 929.79
+        "2026-12-29": 929.79,
+        "2026-12-30": 313.43
       },
       "exit_levels": {
-        "T2": 79,
+        "T2": 81,
         "SL": 142,
         "TIMEOUT": 13
       }
@@ -106,7 +108,7 @@
       }
     }
   },
-  "take_rate": 0.5726,
+  "take_rate": 0.572,
   "per_strategy": {
     "Argon-Gold": {
       "n_resolved": 1,
@@ -165,11 +167,11 @@
       "net_r": 4.115
     },
     "TTrades-L13": {
-      "n_resolved": 22,
+      "n_resolved": 23,
       "n_bandit_taken": 12,
-      "net_pnl_usd": -449.24,
+      "net_pnl_usd": -292.61,
       "bandit_net_pnl_usd": -998.2,
-      "net_r": -4.493
+      "net_r": -2.927
     },
     "TTrades-L14": {
       "n_resolved": 27,
@@ -179,11 +181,11 @@
       "net_r": -6.439
     },
     "Two-Yang": {
-      "n_resolved": 32,
-      "n_bandit_taken": 25,
-      "net_pnl_usd": 1291.8,
-      "bandit_net_pnl_usd": 1165.0,
-      "net_r": 12.918
+      "n_resolved": 33,
+      "n_bandit_taken": 26,
+      "net_pnl_usd": 1448.6,
+      "bandit_net_pnl_usd": 1321.8,
+      "net_r": 14.486
     }
   },
   "no_backtest_strategies": {
