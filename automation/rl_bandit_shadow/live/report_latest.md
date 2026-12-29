@@ -1,17 +1,17 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-29T04:01:54.483629+00:00
+- Generated: 2026-12-29T07:46:51.026292+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 359 | resolved: 217 | still open: 5 | blocked before paper: 137
-- Active policy: hier_ts | bandit take rate: 0.5899
+- Intents: 359 | resolved: 219 | still open: 3 | blocked before paper: 137
+- Active policy: hier_ts | bandit take rate: 0.5845
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
 | bandit | 128 | -204.43 USD | -2.04 | 35.9% | 1,831.00 | 0.97 | 0.00% |
-| take_all | 217 | 1,168.08 USD | +11.68 | 38.7% | 1,780.02 | 1.10 | 58.10% |
-| crt_stair_only | 33 | -216.02 USD | -2.16 | 24.2% | 1,470.02 | 0.90 | 0.00% |
+| take_all | 219 | 1,358.08 USD | +13.58 | 38.8% | 1,780.02 | 1.12 | 49.97% |
+| crt_stair_only | 34 | 78.98 USD | +0.79 | 26.5% | 1,470.02 | 1.04 | 650.29% |
 
 ## Per strategy
 
@@ -19,9 +19,9 @@
 |---|---|---|---|---|---|
 | Argon-Gold | 1 | 0 | -105.00 | 0.00 | -1.05 |
 | B1-3in1 | 18 | 12 | 819.00 | 525.40 | +8.19 |
-| CRT | 9 | 4 | -45.00 | -220.00 | -0.45 |
+| CRT | 10 | 4 | 250.00 | -220.00 | +2.50 |
 | H-Pattern | 8 | 3 | 81.80 | 46.80 | +0.82 |
-| OCS-BTC-5m | 65 | 36 | -23.40 | -99.20 | -0.23 |
+| OCS-BTC-5m | 66 | 36 | -128.40 | -99.20 | -1.28 |
 | RSI-Div | 1 | 1 | 156.80 | 156.80 | +1.57 |
 | Stair | 24 | 14 | -171.02 | 255.38 | -1.71 |
 | TTrades-L12 | 13 | 5 | -58.86 | -165.21 | -0.59 |
@@ -35,7 +35,7 @@
 |---|---|---|---|
 | B1 | 0 | 0 | 0.00 |
 | B1-3in1 | 18 | 12 | 819.00 |
-| OCS-BTC-5m | 65 | 36 | -23.40 |
+| OCS-BTC-5m | 66 | 36 | -128.40 |
 | TTrades | 0 | 0 | 0.00 |
 | Argon-Gold | 1 | 0 | -105.00 |
 
