@@ -1,8 +1,8 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-29T07:46:51.026292+00:00
+- Generated: 2026-12-29T07:48:48.111003+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 359 | resolved: 219 | still open: 3 | blocked before paper: 137
+- Intents: 360 | resolved: 219 | still open: 4 | blocked before paper: 137
 - Active policy: hier_ts | bandit take rate: 0.5845
 
 ## Paper books
@@ -41,7 +41,7 @@
 
 ## Reconciliation against the live book
 
-- Matched signals: 158
+- Matched signals: 160
 - Mismatched: 5
   - Two-Yang|M2K=F|2026-12-24T15:46:53.864201+00:00: exit_level T2 vs TIMEOUT, R 1.618 vs 0.574, pnl 161.80 vs 57.40
   - Stair|MNQ=F|2026-12-24T21:01:22.741286+00:00: exit_level T2 vs TIMEOUT, R 2.618 vs 1.782, pnl 261.80 vs 178.18
@@ -51,12 +51,12 @@
 
 ## Context features measured
 
-- atr_pct: 297/359 (82.7%)
-- dxy_dir: 357/359 (99.4%)
-- htf_flow: 0/359 (0.0%)
-- red_green: 0/359 (0.0%)
+- atr_pct: 297/360 (82.5%)
+- dxy_dir: 358/360 (99.4%)
+- htf_flow: 0/360 (0.0%)
+- red_green: 0/360 (0.0%)
 
 ## Apex buffer
 
-- PAAPEX…091: buffer 247.20 USD left, day P/L 147.20, hold=False
+- PAAPEX…091: buffer 447.20 USD left, day P/L 347.20, hold=False
 
