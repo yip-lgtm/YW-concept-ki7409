@@ -1,16 +1,16 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-29T09:10:21.532996+00:00
+- Generated: 2026-12-29T09:30:12.931978+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 365 | resolved: 222 | still open: 6 | blocked before paper: 137
-- Active policy: hier_ts | bandit take rate: 0.5811
+- Intents: 367 | resolved: 223 | still open: 6 | blocked before paper: 138
+- Active policy: hier_ts | bandit take rate: 0.583
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
-| bandit | 129 | -309.43 USD | -3.09 | 35.7% | 1,831.00 | 0.96 | 0.00% |
-| take_all | 222 | 1,043.08 USD | +10.43 | 38.3% | 1,780.02 | 1.09 | 65.06% |
+| bandit | 130 | -152.64 USD | -1.53 | 36.2% | 1,831.00 | 0.98 | 0.00% |
+| take_all | 223 | 1,199.87 USD | +12.00 | 38.6% | 1,780.02 | 1.10 | 56.56% |
 | crt_stair_only | 35 | -26.02 USD | -0.26 | 25.7% | 1,470.02 | 0.99 | 0.00% |
 
 ## Per strategy
@@ -24,7 +24,7 @@
 | OCS-BTC-5m | 66 | 36 | -128.40 | -99.20 | -1.28 |
 | RSI-Div | 1 | 1 | 156.80 | 156.80 | +1.57 |
 | Stair | 25 | 15 | -276.02 | 150.38 | -2.76 |
-| TTrades-L12 | 13 | 5 | -58.86 | -165.21 | -0.59 |
+| TTrades-L12 | 14 | 6 | 97.93 | -8.42 | +0.98 |
 | TTrades-L13 | 22 | 12 | -449.24 | -998.20 | -4.49 |
 | TTrades-L14 | 26 | 16 | -538.80 | -871.20 | -5.39 |
 | Two-Yang | 32 | 25 | 1,291.80 | 1,165.00 | +12.92 |
@@ -51,10 +51,10 @@
 
 ## Context features measured
 
-- atr_pct: 300/365 (82.2%)
-- dxy_dir: 363/365 (99.5%)
-- htf_flow: 0/365 (0.0%)
-- red_green: 0/365 (0.0%)
+- atr_pct: 302/367 (82.3%)
+- dxy_dir: 365/367 (99.5%)
+- htf_flow: 0/367 (0.0%)
+- red_green: 0/367 (0.0%)
 
 ## Apex buffer
 
