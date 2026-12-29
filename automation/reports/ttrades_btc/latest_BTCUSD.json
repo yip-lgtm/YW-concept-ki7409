@@ -1,50 +1,51 @@
 {
-  "ts": "2026-12-29T04:07:00.107868-05:00",
+  "ts": "2026-12-29T11:01:38.329000-05:00",
   "ticker": "BTC-USD",
   "strategy": "TTrades-Fractal",
   "swing_type": "C2",
-  "side": "bearish",
+  "side": "bullish",
   "swing": {
     "type": "c2_closure",
-    "side": "bearish",
-    "c2_high": 49238.48828125,
-    "c2_low": 48419.2890625,
-    "c2_close": 48454.33984375,
-    "c2_eq": 48828.888671875,
-    "c3_close": 48697.7890625,
-    "swing_level": 49238.48828125,
-    "direction": "short"
+    "side": "bullish",
+    "c2_high": 48578.46875,
+    "c2_low": 47876.8515625,
+    "c2_close": 48227.6484375,
+    "c2_eq": 48227.66015625,
+    "c3_close": 48175.390625,
+    "swing_level": 47876.8515625,
+    "direction": "long"
   },
   "cisd": {
-    "confirmed": false,
+    "confirmed": true,
     "opposing_open": 47176.62890625,
     "series_length": 1,
-    "last_close": 48697.7890625,
-    "reason": "no break"
+    "last_close": 48175.390625,
+    "reason": "cisd_long"
   },
-  "eq_respected": true,
+  "eq_respected": false,
   "d1_trend": {
-    "aligned": true,
+    "aligned": false,
     "trend": "downtrend",
-    "d1_close": 48697.7890625,
-    "d1_ema50": 54700.54623930512,
-    "d1_ema20": 48751.4672584605,
-    "reason": "D1 downtrend"
+    "d1_close": 48175.390625,
+    "d1_ema50": 54680.06002606983,
+    "d1_ema20": 48701.715026317645,
+    "reason": "D1 downtrend (counter-trend)"
   },
   "weekly_profile": {
-    "profile": "early_week",
+    "profile": "unknown",
     "valid_for_signal": true,
-    "notes": "day 2 - too early, not blocking"
+    "notes": ""
   },
   "daily_profile": {
-    "london_expanded": false,
-    "skip_ny": false
+    "london_expanded": true,
+    "london_range": 919.5078125,
+    "skip_ny": true
   },
   "account_size": 247000,
   "risk_pct": 0.0025,
   "risk_amount": 617.5,
   "actionable": false,
-  "reason": "CISD not confirmed",
+  "reason": "EQ not respected; D1 counter-trend (downtrend); London expanded (skip NY)",
   "paper_mode": true,
   "trade_mode": "paper",
   "paper_reason": "no paper trade history (default paper)"
