@@ -6678,9 +6678,12 @@
     "entry_time": "2026-12-30T00:01:38.701182+08:00",
     "entry_ts": "2026-12-29T16:01:38.701182+00:00",
     "t1_hit": false,
-    "status": "open",
+    "status": "closed",
     "reason": "TTrades-L12: all L12 gates passed",
-    "swing_type": "all L12 gates passed"
+    "swing_type": "all L12 gates passed",
+    "exit_time": "2026-12-29T18:25:00+00:00",
+    "exit_level": "SL",
+    "R_multiple": -1.0
   },
   "TTrades-L13|MGC=F|2026-12-30T00:01:35.155501+08:00": {
     "signal_id": "TTrades-L13|MGC=F|2026-12-30T00:01:35.155501+08:00",
@@ -6699,9 +6702,12 @@
     "entry_time": "2026-12-30T00:01:35.155501+08:00",
     "entry_ts": "2026-12-29T16:01:35.155501+00:00",
     "t1_hit": false,
-    "status": "open",
+    "status": "closed",
     "reason": "TTrades-L13: C3 continuation order block",
-    "swing_type": "C3 continuation order block"
+    "swing_type": "C3 continuation order block",
+    "exit_time": "2026-12-29T14:30:00-05:00",
+    "exit_level": "T2",
+    "R_multiple": 1.618
   },
   "TTrades-L12|MNQ=F|2026-12-29T16:15:48.677209+08:00": {
     "signal_id": "TTrades-L12|MNQ=F|2026-12-29T16:15:48.677209+08:00",
@@ -6744,9 +6750,12 @@
     "entry_time": "2026-12-30T00:01:31.386887+08:00",
     "entry_ts": "2026-12-29T16:01:31.386887+00:00",
     "t1_hit": false,
-    "status": "open",
+    "status": "closed",
     "reason": "TTrades-L14: c2_closure \u2014 trade C3",
-    "swing_type": "c2_closure"
+    "swing_type": "c2_closure",
+    "exit_time": "2026-12-29T13:20:00-05:00",
+    "exit_level": "T2",
+    "R_multiple": 1.618
   },
   "TTrades-L12|MNQ=F|2026-12-29T17:06:56.415493+08:00": {
     "signal_id": "TTrades-L12|MNQ=F|2026-12-29T17:06:56.415493+08:00",
@@ -6771,5 +6780,26 @@
     "exit_time": "2026-12-29T04:15:00-05:00",
     "exit_level": "T2",
     "R_multiple": 1.618
+  },
+  "TTrades-L14|BTC-USD|2026-12-30T04:17:12.217659+08:00": {
+    "signal_id": "TTrades-L14|BTC-USD|2026-12-30T04:17:12.217659+08:00",
+    "strategy": "TTrades-L14",
+    "ticker": "BTC-USD",
+    "direction": "long",
+    "grade": null,
+    "confidence": null,
+    "entry": 47905.69,
+    "sl": 47773.29,
+    "t1": 48038.09,
+    "t2": 48119.91,
+    "units": 0.5,
+    "risk_per_unit": 132.4,
+    "usd_per_point": 1.0,
+    "entry_time": "2026-12-30T04:17:12.217659+08:00",
+    "entry_ts": "2026-12-29T20:17:12.217659+00:00",
+    "t1_hit": false,
+    "status": "open",
+    "reason": "TTrades-L14: c2_closure \u2014 trade C3",
+    "swing_type": "c2_closure"
   }
 }
