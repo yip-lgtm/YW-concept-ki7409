@@ -1,8 +1,8 @@
 {
-  "ts": "2026-12-30T00:40:01.514286+08:00",
+  "ts": "2026-12-30T01:16:00.247272+08:00",
   "ticker": "MNQ=F",
-  "h4_bars": 146,
-  "m15_bars": 453,
+  "h4_bars": 147,
+  "m15_bars": 455,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
@@ -17,48 +17,10 @@
       "has_levels": false
     },
     "TTrades-L14": {
-      "fired": true,
+      "fired": false,
+      "stage": "swept but did not close back inside C1 \u2014 continuation, not a closure",
       "strategy": "TTrades-L14",
-      "direction": "short",
-      "closure": "c2_closure",
-      "trade_candle": "C3",
-      "stage": "c2_closure \u2014 trade C3",
-      "poi": {
-        "found": true,
-        "basis": "structural pivots",
-        "prior_extreme": 28390.25,
-        "swing_levels": [
-          27936.25,
-          28258.25,
-          28283.0,
-          28342.5,
-          28390.25
-        ],
-        "pivot_count": 23,
-        "fvg_count": 16
-      },
-      "poi_note": "C2 range [28202, 28263] contains swing 28258",
-      "cisd": {
-        "confirmed": true,
-        "opposing_open": 28260.25,
-        "series_length": 1,
-        "last_close": 28130.75,
-        "reason": "cisd_short"
-      },
-      "c_eq": 28232.875,
-      "swing_level": 28263.25,
-      "entry_ref": 28130.75,
-      "target_r": 2.0,
-      "has_levels": true,
-      "entry": 28130.75,
-      "sl": 28287.02,
-      "t1": 27974.48,
-      "t2_close": 27877.9,
-      "t3": 27721.63,
-      "risk": 156.27,
-      "sl_basis": "beyond protected swing (C2/C3 extreme)",
-      "sl_buffer": 23.77,
-      "atr_h4": 158.48
+      "has_levels": false
     }
   }
 }
