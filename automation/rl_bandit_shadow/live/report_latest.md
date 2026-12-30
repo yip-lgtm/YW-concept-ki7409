@@ -1,17 +1,17 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-30T01:33:03.675853+00:00
+- Generated: 2026-12-30T02:53:03.308166+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 416 | resolved: 254 | still open: 6 | blocked before paper: 156
-- Active policy: hier_ts | bandit take rate: 0.5748
+- Intents: 416 | resolved: 257 | still open: 3 | blocked before paper: 156
+- Active policy: hier_ts | bandit take rate: 0.5759
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
-| bandit | 146 | 100.00 USD | +1.00 | 37.0% | 1,831.00 | 1.01 | 521.80% |
-| take_all | 254 | 2,209.94 USD | +22.10 | 39.8% | 1,780.02 | 1.16 | 42.07% |
-| crt_stair_only | 43 | 257.58 USD | +2.58 | 27.9% | 1,470.02 | 1.09 | 199.39% |
+| bandit | 148 | 151.80 USD | +1.52 | 37.2% | 1,831.00 | 1.02 | 343.74% |
+| take_all | 257 | 2,556.74 USD | +25.57 | 40.1% | 1,780.02 | 1.19 | 36.37% |
+| crt_stair_only | 45 | 447.58 USD | +4.48 | 28.9% | 1,470.02 | 1.16 | 114.75% |
 
 ## Per strategy
 
@@ -19,7 +19,7 @@
 |---|---|---|---|---|---|
 | Argon-Gold | 1 | 0 | -105.00 | 0.00 | -1.05 |
 | B1-3in1 | 21 | 15 | 504.00 | 210.40 | +5.04 |
-| CRT | 11 | 4 | 545.00 | -220.00 | +5.45 |
+| CRT | 13 | 5 | 735.00 | -325.00 | +7.35 |
 | H-Pattern | 8 | 3 | 81.80 | 46.80 | +0.82 |
 | OCS-BTC-5m | 68 | 37 | 185.20 | 57.60 | +1.85 |
 | RSI-Div | 2 | 1 | 313.60 | 156.80 | +3.14 |
@@ -27,7 +27,7 @@
 | TTrades-L12 | 19 | 7 | 96.53 | -113.42 | +0.96 |
 | TTrades-L13 | 24 | 13 | -135.77 | -841.36 | -1.36 |
 | TTrades-L14 | 29 | 19 | -330.20 | -662.60 | -3.30 |
-| Two-Yang | 39 | 29 | 1,342.20 | 1,268.60 | +13.42 |
+| Two-Yang | 40 | 30 | 1,499.00 | 1,425.40 | +14.99 |
 
 ## Coverage of the strategies with no backtest data
 
@@ -41,7 +41,7 @@
 
 ## Reconciliation against the live book
 
-- Matched signals: 182
+- Matched signals: 185
 - Mismatched: 5
   - Two-Yang|M2K=F|2026-12-24T15:46:53.864201+00:00: exit_level T2 vs TIMEOUT, R 1.618 vs 0.574, pnl 161.80 vs 57.40
   - Stair|MNQ=F|2026-12-24T21:01:22.741286+00:00: exit_level T2 vs TIMEOUT, R 2.618 vs 1.782, pnl 261.80 vs 178.18
@@ -58,5 +58,5 @@
 
 ## Apex buffer
 
-- PAAPEX…091: buffer 547.20 USD left, day P/L 447.20, hold=False
+- PAAPEX…091: buffer 909.00 USD left, day P/L 809.00, hold=False
 
