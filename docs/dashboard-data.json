@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-31 05:52 HKT",
-  "hkt_timestamp": "2026-12-31T05:52:00.886566+08:00",
+  "generated_at": "2026-12-31 06:45 HKT",
+  "hkt_timestamp": "2026-12-31T06:45:56.653335+08:00",
   "window": "last_24h + today",
   "aggregate": {
     "trades_24h": 8,
     "trades_today": 0,
     "wins_24h": 5,
     "R_24h": 10.47,
-    "signals_24h": 14,
+    "signals_24h": 11,
     "wr_24h": 62.5
   },
   "ranking_24h": [
@@ -26,20 +26,6 @@
       "medal_eligible": false
     },
     {
-      "strategy": "OCS-BTC-5m",
-      "ticker": "BTC-USD",
-      "n_trades": 3,
-      "n_wins": 2,
-      "n_losses": 1,
-      "win_rate": 66.7,
-      "total_R": 2.24,
-      "avg_R": 0.745,
-      "total_pnl_usd": 223.6,
-      "profit_factor": 3.24,
-      "rank": 2,
-      "medal_eligible": false
-    },
-    {
       "strategy": "B1-3in1",
       "ticker": "MNQ=F",
       "n_trades": 8,
@@ -50,7 +36,7 @@
       "avg_R": 0.25,
       "total_pnl_usd": 200.0,
       "profit_factor": 10.0,
-      "rank": 3,
+      "rank": 2,
       "medal_eligible": false
     },
     {
@@ -64,6 +50,20 @@
       "avg_R": 1.0,
       "total_pnl_usd": 200.0,
       "profit_factor": 3.0,
+      "rank": 3,
+      "medal_eligible": false
+    },
+    {
+      "strategy": "OCS-BTC-5m",
+      "ticker": "BTC-USD",
+      "n_trades": 2,
+      "n_wins": 1,
+      "n_losses": 1,
+      "win_rate": 50.0,
+      "total_R": 0.62,
+      "avg_R": 0.309,
+      "total_pnl_usd": 61.8,
+      "profit_factor": 1.62,
       "rank": 4,
       "medal_eligible": false
     },
@@ -83,13 +83,13 @@
     }
   ],
   "ranking_24h_aggregate": {
-    "n_trades": 26,
-    "n_wins": 10,
-    "win_rate": 38.5,
-    "total_R": 10.33,
-    "total_pnl_usd": 1032.6
+    "n_trades": 25,
+    "n_wins": 9,
+    "win_rate": 36.0,
+    "total_R": 8.71,
+    "total_pnl_usd": 870.8
   },
-  "ranking_24h_updated": "2026-12-30T21:52:00.886588+00:00",
+  "ranking_24h_updated": "2026-12-30T22:45:56.653352+00:00",
   "strategies": [
     {
       "id": "ocs-btc",
@@ -488,7 +488,7 @@
         "pf": 0.0,
         "pnl": 0
       },
-      "signals_24h": 5,
+      "signals_24h": 2,
       "backtest_4d": {
         "n_trades": 0,
         "wr": 0,
@@ -1032,12 +1032,12 @@
     "agents": [
       {
         "ticker": "MNQ=F",
-        "updated": "2026-12-31T05:18:25.953990+08:00",
+        "updated": "2026-12-31T06:04:08.957303+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "no H4 C3 closure (Fractal quiet)",
-          "ts": "2026-12-30T16:18:25.460955-05:00"
+          "ts": "2026-12-30T17:04:08.488902-05:00"
         },
         "l_series": [
           {
@@ -1104,12 +1104,12 @@
       },
       {
         "ticker": "MGC=F",
-        "updated": "2026-12-31T05:18:28.089643+08:00",
+        "updated": "2026-12-31T06:04:10.488538+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "CISD not confirmed; EQ not respected; D1 counter-trend (downtrend); London expanded (skip NY)",
-          "ts": "2026-12-30T16:18:27.579762-05:00"
+          "ts": "2026-12-30T17:04:10.199087-05:00"
         },
         "l_series": [
           {
@@ -1176,12 +1176,12 @@
       },
       {
         "ticker": "BTC-USD",
-        "updated": "2026-12-31T05:18:29.747787+08:00",
+        "updated": "2026-12-31T06:04:12.006712+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "no H4 C3 closure (Fractal quiet)",
-          "ts": "2026-12-30T16:18:29.419104-05:00"
+          "ts": "2026-12-30T17:04:11.736680-05:00"
         },
         "l_series": [
           {
@@ -1207,9 +1207,9 @@
           {
             "strategy": "TTrades-L13",
             "fired": false,
-            "stage": "C3 not an expansion candle (wick too large)",
-            "detail": null,
-            "direction": null,
+            "stage": "CISD not confirmed",
+            "detail": "no break",
+            "direction": "short",
             "closure": null,
             "trade_candle": null,
             "poi_note": null,
@@ -1318,7 +1318,7 @@
   },
   "bandit_shadow": {
     "available": true,
-    "generated_at": "2026-12-30T21:30:18.153195+00:00",
+    "generated_at": "2026-12-30T22:05:33.155019+00:00",
     "shadow_only": true,
     "n_intents": 446,
     "n_resolved": 279,
