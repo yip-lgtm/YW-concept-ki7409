@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-31 06:45 HKT",
-  "hkt_timestamp": "2026-12-31T06:45:56.653335+08:00",
+  "generated_at": "2026-12-31 07:59 HKT",
+  "hkt_timestamp": "2026-12-31T07:59:34.335153+08:00",
   "window": "last_24h + today",
   "aggregate": {
-    "trades_24h": 8,
+    "trades_24h": 7,
     "trades_today": 0,
     "wins_24h": 5,
-    "R_24h": 10.47,
-    "signals_24h": 11,
-    "wr_24h": 62.5
+    "R_24h": 11.47,
+    "signals_24h": 8,
+    "wr_24h": 71.4
   },
   "ranking_24h": [
     {
@@ -69,27 +69,27 @@
     },
     {
       "strategy": "Two-Yang",
-      "ticker": "GC=F",
-      "n_trades": 7,
+      "ticker": "MNQ=F",
+      "n_trades": 5,
       "n_wins": 1,
-      "n_losses": 6,
-      "win_rate": 14.3,
-      "total_R": -4.38,
-      "avg_R": -0.626,
-      "total_pnl_usd": -438.2,
-      "profit_factor": 0.27,
+      "n_losses": 4,
+      "win_rate": 20.0,
+      "total_R": -2.38,
+      "avg_R": -0.476,
+      "total_pnl_usd": -238.2,
+      "profit_factor": 0.4,
       "rank": 5,
       "medal_eligible": false
     }
   ],
   "ranking_24h_aggregate": {
-    "n_trades": 25,
+    "n_trades": 23,
     "n_wins": 9,
-    "win_rate": 36.0,
-    "total_R": 8.71,
-    "total_pnl_usd": 870.8
+    "win_rate": 39.1,
+    "total_R": 10.71,
+    "total_pnl_usd": 1070.8
   },
-  "ranking_24h_updated": "2026-12-30T22:45:56.653352+00:00",
+  "ranking_24h_updated": "2026-12-30T23:59:34.335174+00:00",
   "strategies": [
     {
       "id": "ocs-btc",
@@ -419,13 +419,13 @@
         5
       ],
       "live_24h": {
-        "n": 6,
+        "n": 5,
         "wins": 4,
-        "losses": 2,
-        "wr": 66.7,
-        "R": 8.47,
-        "pf": 5.24,
-        "pnl": 847.2
+        "losses": 1,
+        "wr": 80.0,
+        "R": 9.47,
+        "pf": 10.0,
+        "pnl": 947.2
       },
       "live_today": {
         "n": 0,
@@ -436,7 +436,7 @@
         "pf": 0.0,
         "pnl": 0
       },
-      "signals_24h": 9,
+      "signals_24h": 6,
       "backtest_4d": {
         "n_trades": 12,
         "wr": 50.0,
@@ -1032,12 +1032,12 @@
     "agents": [
       {
         "ticker": "MNQ=F",
-        "updated": "2026-12-31T06:04:08.957303+08:00",
+        "updated": "2026-12-31T07:32:27.822761+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "no H4 C3 closure (Fractal quiet)",
-          "ts": "2026-12-30T17:04:08.488902-05:00"
+          "ts": "2026-12-30T18:32:27.525090-05:00"
         },
         "l_series": [
           {
@@ -1104,12 +1104,12 @@
       },
       {
         "ticker": "MGC=F",
-        "updated": "2026-12-31T06:04:10.488538+08:00",
+        "updated": "2026-12-31T07:32:29.544796+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "CISD not confirmed; EQ not respected; D1 counter-trend (downtrend); London expanded (skip NY)",
-          "ts": "2026-12-30T17:04:10.199087-05:00"
+          "ts": "2026-12-30T18:32:29.262322-05:00"
         },
         "l_series": [
           {
@@ -1176,12 +1176,12 @@
       },
       {
         "ticker": "BTC-USD",
-        "updated": "2026-12-31T06:04:12.006712+08:00",
+        "updated": "2026-12-31T07:32:31.137279+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "no H4 C3 closure (Fractal quiet)",
-          "ts": "2026-12-30T17:04:11.736680-05:00"
+          "ts": "2026-12-30T18:32:30.830786-05:00"
         },
         "l_series": [
           {
@@ -1301,29 +1301,18 @@
         }
       }
     ],
-    "open_positions": [
-      {
-        "strategy": "TTrades-L14",
-        "ticker": "BTC-USD",
-        "direction": "long",
-        "entry": 49123.29,
-        "sl": 47551.29,
-        "t2": 51666.78,
-        "entry_time": "2026-12-30T23:10:43.586200+08:00",
-        "status": "open"
-      }
-    ],
+    "open_positions": [],
     "n_closed": 208,
     "note": "All four agents publish entry/SL/T1/T2 (T2 closes at 1.618R) as of 2026-10-09, so the whole family is trackable and scoreable. A fired row with has_levels=false means the stop reference sat on the wrong side of entry, which is reported rather than papered over."
   },
   "bandit_shadow": {
     "available": true,
-    "generated_at": "2026-12-30T22:05:33.155019+00:00",
+    "generated_at": "2026-12-30T23:40:05.745930+00:00",
     "shadow_only": true,
     "n_intents": 446,
-    "n_resolved": 279,
-    "n_open": 5,
-    "take_rate": 0.5878,
+    "n_resolved": 280,
+    "n_open": 4,
+    "take_rate": 0.5857,
     "active_policy": "hier_ts",
     "groups": {
       "bandit": {
@@ -1335,12 +1324,12 @@
         "best_day_share": 1.1392
       },
       "take_all": {
-        "n": 279,
-        "net_pnl_usd": 3741.2,
-        "net_r": 37.412,
-        "win_rate": 40.5,
+        "n": 280,
+        "net_pnl_usd": 3898.0,
+        "net_r": 38.98,
+        "win_rate": 40.7,
         "max_drawdown_usd": 1780.02,
-        "best_day_share": 0.4589
+        "best_day_share": 0.4405
       },
       "crt_stair_only": {
         "n": 50,
@@ -1482,11 +1471,11 @@
         "net_r": 6.348
       },
       "TTrades-L12": {
-        "n_resolved": 19,
+        "n_resolved": 20,
         "n_bandit_taken": 7,
-        "net_pnl_usd": 96.53,
+        "net_pnl_usd": 253.33,
         "bandit_net_pnl_usd": -113.42,
-        "net_r": 0.965
+        "net_r": 2.533
       },
       "TTrades-L13": {
         "n_resolved": 26,
