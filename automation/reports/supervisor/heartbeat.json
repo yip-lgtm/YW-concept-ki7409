@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-29T22:48:21.943760+00:00",
+  "timestamp": "2026-12-30T03:08:33.429709+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -21,10 +21,9 @@
   },
   "yw_daily_today": {
     "workflow": "yw-daily",
-    "today": "2026-12-29",
-    "ran_today": true,
-    "success_today": true,
-    "last_id": 52623395431
+    "today": "2026-12-30",
+    "ran_today": false,
+    "success_today": false
   },
   "workflows": [
     {
@@ -81,21 +80,21 @@
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
-          "id": 52630376371,
+          "id": 52668251452,
           "conclusion": "cancelled",
-          "created_at": "2026-12-29T22:46:08Z",
+          "created_at": "2026-12-30T03:06:46Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 52605927662,
+          "id": 52654948645,
           "conclusion": "cancelled",
-          "created_at": "2026-12-29T20:21:11Z",
+          "created_at": "2026-12-30T01:29:41Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 52593062321,
-          "conclusion": "failure",
-          "created_at": "2026-12-29T19:08:23Z",
+          "id": 52646869418,
+          "conclusion": "success",
+          "created_at": "2026-12-30T00:34:00Z",
           "event": "schedule"
         }
       ],
@@ -159,14 +158,15 @@
   },
   "live_scan_positions": {
     "source": "live_scan",
-    "n_open": 4,
+    "n_open": 5,
     "n_stale_24h": 0,
     "issues": [
-      "All 4 positions LONG (correlated bull risk)"
+      "All 5 positions LONG (correlated bull risk)",
+      "High total risk: $259"
     ],
-    "long_count": 4,
+    "long_count": 5,
     "short_count": 0,
-    "total_risk": 49.62857142857143,
+    "total_risk": 259.3390345982143,
     "deep_loss_positions": []
   }
 }
