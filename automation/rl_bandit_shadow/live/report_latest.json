@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-30T03:44:48.447340+00:00",
+  "generated_at": "2026-12-30T04:08:56.428295+00:00",
   "shadow_only": true,
   "note": "Paper comparison. The live system traded every signal it gated through; this ledger only records what a bandit would have done with the same signals.",
-  "n_intents": 421,
-  "n_resolved": 261,
-  "n_open": 4,
-  "n_blocked_unresolved": 156,
+  "n_intents": 422,
+  "n_resolved": 263,
+  "n_open": 2,
+  "n_blocked_unresolved": 157,
   "active_policy": "hier_ts",
   "policies_logged": [
     "hier_ts",
@@ -47,14 +47,14 @@
       }
     },
     "take_all": {
-      "n": 261,
-      "net_pnl_usd": 2536.74,
-      "net_r": 25.367,
+      "n": 263,
+      "net_pnl_usd": 2526.74,
+      "net_r": 25.267,
       "win_rate": 39.5,
-      "avg_net_r": 0.0972,
+      "avg_net_r": 0.0961,
       "max_drawdown_usd": 1780.02,
-      "profit_factor": 1.19,
-      "best_day_share": 0.3665,
+      "profit_factor": 1.18,
+      "best_day_share": 0.368,
       "days": {
         "2026-12-13": 156.8,
         "2026-12-14": 198.6,
@@ -73,11 +73,11 @@
         "2026-12-27": 255.51,
         "2026-12-28": -1181.42,
         "2026-12-29": 929.79,
-        "2026-12-30": 721.07
+        "2026-12-30": 711.07
       },
       "exit_levels": {
-        "T2": 90,
-        "SL": 158,
+        "T2": 91,
+        "SL": 159,
         "TIMEOUT": 13
       }
     },
@@ -109,7 +109,7 @@
       }
     }
   },
-  "take_rate": 0.5824,
+  "take_rate": 0.5779,
   "per_strategy": {
     "Argon-Gold": {
       "n_resolved": 1,
@@ -119,11 +119,11 @@
       "net_r": -1.05
     },
     "B1-3in1": {
-      "n_resolved": 25,
+      "n_resolved": 26,
       "n_bandit_taken": 19,
-      "net_pnl_usd": 484.0,
+      "net_pnl_usd": 579.0,
       "bandit_net_pnl_usd": 190.4,
-      "net_r": 4.84
+      "net_r": 5.79
     },
     "CRT": {
       "n_resolved": 13,
@@ -175,11 +175,11 @@
       "net_r": -1.359
     },
     "TTrades-L14": {
-      "n_resolved": 29,
+      "n_resolved": 30,
       "n_bandit_taken": 19,
-      "net_pnl_usd": -330.2,
+      "net_pnl_usd": -435.2,
       "bandit_net_pnl_usd": -662.6,
-      "net_r": -3.303
+      "net_r": -4.353
     },
     "Two-Yang": {
       "n_resolved": 40,
@@ -196,11 +196,11 @@
       "n_bandit_taken": 0
     },
     "B1-3in1": {
-      "n_resolved": 25,
+      "n_resolved": 26,
       "n_bandit_taken": 19,
-      "net_pnl_usd": 484.0,
+      "net_pnl_usd": 579.0,
       "bandit_net_pnl_usd": 190.4,
-      "net_r": 4.84
+      "net_r": 5.79
     },
     "OCS-BTC-5m": {
       "n_resolved": 68,
@@ -224,28 +224,28 @@
   },
   "context_coverage": {
     "atr_pct": {
-      "n_measured": 346,
-      "n_total": 421,
+      "n_measured": 347,
+      "n_total": 422,
       "pct": 82.2
     },
     "dxy_dir": {
-      "n_measured": 419,
-      "n_total": 421,
+      "n_measured": 420,
+      "n_total": 422,
       "pct": 99.5
     },
     "htf_flow": {
       "n_measured": 0,
-      "n_total": 421,
+      "n_total": 422,
       "pct": 0.0
     },
     "red_green": {
       "n_measured": 0,
-      "n_total": 421,
+      "n_total": 422,
       "pct": 0.0
     }
   },
   "reconciliation": {
-    "n_matched": 185,
+    "n_matched": 190,
     "n_mismatched": 5,
     "examples": [
       {
@@ -294,9 +294,9 @@
     {
       "id": "PAAPEX\u2026091",
       "dd_limit_usd": -100.0,
-      "day_pnl": 809.0,
-      "buffer_raw_usd": 909.0,
-      "buffer_usd": 909.0,
+      "day_pnl": 909.0,
+      "buffer_raw_usd": 1009.0,
+      "buffer_usd": 1009.0,
       "hold": false,
       "date": "2026-12-30",
       "source": "ops_dd_hold"
