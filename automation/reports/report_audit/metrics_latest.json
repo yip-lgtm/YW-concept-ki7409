@@ -1,35 +1,17 @@
 {
-  "generated_at": "2026-12-29T13:48:52.704743+00:00",
-  "generated_at_hkt": "2026-12-29 21:48 HKT",
+  "generated_at": "2026-12-30T13:00:49.981282+00:00",
+  "generated_at_hkt": "2026-12-30 21:00 HKT",
   "counts": {
-    "red": 10,
+    "red": 7,
     "amber": 13,
-    "ok": 22
+    "ok": 24
   },
   "findings": [
     {
       "family": "ranking_24h",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "Stair MGC=F",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_24h",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "Two-Yang MES=F",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_24h",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "CRT MGC=F",
+      "subject": "CRT BTC-USD",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -47,7 +29,7 @@
       "family": "ranking_24h",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "RSI-Div MES=F",
+      "subject": "Two-Yang MGC=F",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -62,31 +44,49 @@
       "detail": ""
     },
     {
+      "family": "ranking_24h",
+      "check": "row metrics",
+      "severity": "ok",
+      "subject": "Stair M2K=F",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
       "family": "ranking_daily",
       "check": "row metrics",
       "severity": "red",
       "subject": "兩陽夾一陰 (two-yang)",
-      "expected": "a prefix reproducing n_trades=40, wins=19, losses=21, win_rate=0.475, profit_factor=2.526, total_R=24.416, total_pnl_usd=2441.6, rr_ratio=2.792",
+      "expected": "a prefix reproducing n_trades=40, wins=20, losses=20, win_rate=0.5, profit_factor=2.454, total_R=23.27, total_pnl_usd=2327.0, rr_ratio=2.454",
       "actual": "no prefix of the trade log reproduces this row",
       "detail": "the numbers cannot be produced from the trade log at all"
     },
     {
       "family": "ranking_daily",
       "check": "row metrics",
-      "severity": "red",
+      "severity": "ok",
+      "subject": "B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1)",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "ranking_daily",
+      "check": "row metrics",
+      "severity": "ok",
       "subject": "TTrades L13 (ttrades-l13)",
-      "expected": "a prefix reproducing n_trades=22, wins=10, losses=12, win_rate=0.4545, profit_factor=1.348, total_R=4.18, total_pnl_usd=714.58, rr_ratio=1.618",
-      "actual": "no prefix of the trade log reproduces this row",
-      "detail": "the numbers cannot be produced from the trade log at all"
+      "expected": "",
+      "actual": "",
+      "detail": ""
     },
     {
       "family": "ranking_daily",
       "check": "row metrics",
-      "severity": "red",
+      "severity": "ok",
       "subject": "Stair Pattern (stair-pattern)",
-      "expected": "a prefix reproducing n_trades=31, wins=10, losses=21, win_rate=0.3226, profit_factor=1.199, total_R=4.18, total_pnl_usd=418.0, rr_ratio=2.518",
-      "actual": "no prefix of the trade log reproduces this row",
-      "detail": "the numbers cannot be produced from the trade log at all"
+      "expected": "",
+      "actual": "",
+      "detail": ""
     },
     {
       "family": "ranking_daily",
@@ -110,7 +110,7 @@
       "family": "ranking_daily",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "B1 战法 3合1 (MNQ+MGC+BTC) (b1-3in1)",
+      "subject": "CRT (crt)",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -141,15 +141,6 @@
       "expected": "",
       "actual": "",
       "detail": ""
-    },
-    {
-      "family": "ranking_daily",
-      "check": "row metrics",
-      "severity": "red",
-      "subject": "CRT (crt)",
-      "expected": "a prefix reproducing n_trades=13, wins=2, losses=11, win_rate=0.1538, profit_factor=1.0, total_R=0.0, total_pnl_usd=-0.0, rr_ratio=5.5",
-      "actual": "no prefix of the trade log reproduces this row",
-      "detail": "the numbers cannot be produced from the trade log at all"
     },
     {
       "family": "ranking_daily",
