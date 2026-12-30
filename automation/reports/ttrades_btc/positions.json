@@ -6987,9 +6987,12 @@
     "entry_time": "2026-12-30T16:13:41.379458+08:00",
     "entry_ts": "2026-12-30T08:13:41.379458+00:00",
     "t1_hit": false,
-    "status": "open",
+    "status": "closed",
     "reason": "TTrades-L14: c3_closure \u2014 trade C4",
-    "swing_type": "c3_closure"
+    "swing_type": "c3_closure",
+    "exit_time": "2026-12-30T07:40:00-05:00",
+    "exit_level": "T2",
+    "R_multiple": 1.618
   },
   "TTrades-Fractal|MGC=F|2026-12-30T05:37:16.490769-05:00": {
     "signal_id": "TTrades-Fractal|MGC=F|2026-12-30T05:37:16.490769-05:00",
@@ -7011,5 +7014,47 @@
     "status": "open",
     "reason": "TTrades Fractal: H4 C2 closure (bearish) + M15 CISD (1-bar series) + EQ respected",
     "swing_type": "C2"
+  },
+  "TTrades-L14|BTC-USD|2026-12-30T23:10:43.586200+08:00": {
+    "signal_id": "TTrades-L14|BTC-USD|2026-12-30T23:10:43.586200+08:00",
+    "strategy": "TTrades-L14",
+    "ticker": "BTC-USD",
+    "direction": "long",
+    "grade": null,
+    "confidence": null,
+    "entry": 49123.29,
+    "sl": 47551.29,
+    "t1": 50695.29,
+    "t2": 51666.78,
+    "units": 0.3928117048346056,
+    "risk_per_unit": 1572.0,
+    "usd_per_point": 1.0,
+    "entry_time": "2026-12-30T23:10:43.586200+08:00",
+    "entry_ts": "2026-12-30T15:10:43.586200+00:00",
+    "t1_hit": false,
+    "status": "open",
+    "reason": "TTrades-L14: c2_closure \u2014 trade C3",
+    "swing_type": "c2_closure"
+  },
+  "TTrades-L13|MGC=F|2026-12-30T23:10:41.320038+08:00": {
+    "signal_id": "TTrades-L13|MGC=F|2026-12-30T23:10:41.320038+08:00",
+    "strategy": "TTrades-L13",
+    "ticker": "MGC=F",
+    "direction": "short",
+    "grade": null,
+    "confidence": null,
+    "entry": 3568.5,
+    "sl": 3573.72,
+    "t1": 3563.28,
+    "t2": 3560.05,
+    "units": 0.5,
+    "risk_per_unit": 5.22,
+    "usd_per_point": 10.0,
+    "entry_time": "2026-12-30T23:10:41.320038+08:00",
+    "entry_ts": "2026-12-30T15:10:41.320038+00:00",
+    "t1_hit": false,
+    "status": "open",
+    "reason": "TTrades-L13: C3 continuation order block",
+    "swing_type": "C3 continuation order block"
   }
 }
