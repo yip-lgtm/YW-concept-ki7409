@@ -6966,9 +6966,10 @@
     "entry_time": "2026-12-30T16:13:47.285063+08:00",
     "entry_ts": "2026-12-30T08:13:47.285063+00:00",
     "t1_hit": false,
-    "status": "open",
+    "status": "expired",
     "reason": "TTrades-L12: all L12 gates passed",
-    "swing_type": "all L12 gates passed"
+    "swing_type": "all L12 gates passed",
+    "note": "no SL/T2 within 96 bars"
   },
   "TTrades-L14|MNQ=F|2026-12-30T16:13:41.379458+08:00": {
     "signal_id": "TTrades-L14|MNQ=F|2026-12-30T16:13:41.379458+08:00",
@@ -7011,9 +7012,12 @@
     "entry_time": "2026-12-30T05:37:16.490769-05:00",
     "entry_ts": "2026-12-30T10:37:16.490769+00:00",
     "t1_hit": false,
-    "status": "open",
+    "status": "closed",
     "reason": "TTrades Fractal: H4 C2 closure (bearish) + M15 CISD (1-bar series) + EQ respected",
-    "swing_type": "C2"
+    "swing_type": "C2",
+    "exit_time": "2026-12-30T12:00:00-05:00",
+    "exit_level": "T2",
+    "R_multiple": 1.618
   },
   "TTrades-L14|BTC-USD|2026-12-30T23:10:43.586200+08:00": {
     "signal_id": "TTrades-L14|BTC-USD|2026-12-30T23:10:43.586200+08:00",
@@ -7053,8 +7057,11 @@
     "entry_time": "2026-12-30T23:10:41.320038+08:00",
     "entry_ts": "2026-12-30T15:10:41.320038+00:00",
     "t1_hit": false,
-    "status": "open",
+    "status": "closed",
     "reason": "TTrades-L13: C3 continuation order block",
-    "swing_type": "C3 continuation order block"
+    "swing_type": "C3 continuation order block",
+    "exit_time": "2026-12-30T10:15:00-05:00",
+    "exit_level": "T2",
+    "R_multiple": 1.618
   }
 }
