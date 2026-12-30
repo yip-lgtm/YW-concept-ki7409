@@ -1,29 +1,29 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-30T10:47:22.221124+00:00
+- Generated: 2026-12-30T11:49:17.521356+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 436 | resolved: 264 | still open: 13 | blocked before paper: 159
-- Active policy: hier_ts | bandit take rate: 0.5758
+- Intents: 436 | resolved: 268 | still open: 9 | blocked before paper: 159
+- Active policy: hier_ts | bandit take rate: 0.5821
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
-| bandit | 152 | 131.80 USD | +1.32 | 36.2% | 1,831.00 | 1.02 | 395.90% |
-| take_all | 264 | 2,421.74 USD | +24.22 | 39.4% | 1,780.02 | 1.18 | 38.39% |
-| crt_stair_only | 45 | 447.58 USD | +4.48 | 28.9% | 1,470.02 | 1.16 | 114.75% |
+| bandit | 156 | 111.80 USD | +1.12 | 35.9% | 1,831.00 | 1.01 | 466.73% |
+| take_all | 268 | 2,401.74 USD | +24.02 | 39.2% | 1,780.02 | 1.17 | 38.71% |
+| crt_stair_only | 46 | 342.58 USD | +3.43 | 28.3% | 1,470.02 | 1.12 | 149.92% |
 
 ## Per strategy
 
 | strategy | resolved | bandit taken | all net P/L | bandit net P/L | net R |
 |---|---|---|---|---|---|
 | Argon-Gold | 1 | 0 | -105.00 | 0.00 | -1.05 |
-| B1-3in1 | 26 | 19 | 579.00 | 190.40 | +5.79 |
+| B1-3in1 | 29 | 22 | 664.00 | 275.40 | +6.64 |
 | CRT | 13 | 5 | 735.00 | -325.00 | +7.35 |
 | H-Pattern | 8 | 3 | 81.80 | 46.80 | +0.82 |
 | OCS-BTC-5m | 68 | 37 | 185.20 | 57.60 | +1.85 |
 | RSI-Div | 2 | 1 | 313.60 | 156.80 | +3.14 |
-| Stair | 32 | 18 | -287.42 | 197.18 | -2.87 |
+| Stair | 33 | 19 | -392.42 | 92.18 | -3.92 |
 | TTrades-L12 | 19 | 7 | 96.53 | -113.42 | +0.96 |
 | TTrades-L13 | 24 | 13 | -135.77 | -841.36 | -1.36 |
 | TTrades-L14 | 30 | 19 | -435.20 | -662.60 | -4.35 |
@@ -34,7 +34,7 @@
 | strategy | resolved | bandit taken | net P/L |
 |---|---|---|---|
 | B1 | 0 | 0 | 0.00 |
-| B1-3in1 | 26 | 19 | 579.00 |
+| B1-3in1 | 29 | 22 | 664.00 |
 | OCS-BTC-5m | 68 | 37 | 185.20 |
 | TTrades | 0 | 0 | 0.00 |
 | Argon-Gold | 1 | 0 | -105.00 |
