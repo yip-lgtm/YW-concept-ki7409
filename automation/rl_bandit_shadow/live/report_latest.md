@@ -1,16 +1,16 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-30T10:08:09.122876+00:00
+- Generated: 2026-12-30T10:40:04.701524+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 428 | resolved: 263 | still open: 8 | blocked before paper: 157
-- Active policy: hier_ts | bandit take rate: 0.5779
+- Intents: 432 | resolved: 264 | still open: 10 | blocked before paper: 158
+- Active policy: hier_ts | bandit take rate: 0.5758
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
 | bandit | 152 | 131.80 USD | +1.32 | 36.2% | 1,831.00 | 1.02 | 395.90% |
-| take_all | 263 | 2,526.74 USD | +25.27 | 39.5% | 1,780.02 | 1.18 | 36.80% |
+| take_all | 264 | 2,421.74 USD | +24.22 | 39.4% | 1,780.02 | 1.18 | 38.39% |
 | crt_stair_only | 45 | 447.58 USD | +4.48 | 28.9% | 1,470.02 | 1.16 | 114.75% |
 
 ## Per strategy
@@ -27,7 +27,7 @@
 | TTrades-L12 | 19 | 7 | 96.53 | -113.42 | +0.96 |
 | TTrades-L13 | 24 | 13 | -135.77 | -841.36 | -1.36 |
 | TTrades-L14 | 30 | 19 | -435.20 | -662.60 | -4.35 |
-| Two-Yang | 40 | 30 | 1,499.00 | 1,425.40 | +14.99 |
+| Two-Yang | 41 | 30 | 1,394.00 | 1,425.40 | +13.94 |
 
 ## Coverage of the strategies with no backtest data
 
@@ -41,7 +41,7 @@
 
 ## Reconciliation against the live book
 
-- Matched signals: 190
+- Matched signals: 191
 - Mismatched: 5
   - Two-Yang|M2K=F|2026-12-24T15:46:53.864201+00:00: exit_level T2 vs TIMEOUT, R 1.618 vs 0.574, pnl 161.80 vs 57.40
   - Stair|MNQ=F|2026-12-24T21:01:22.741286+00:00: exit_level T2 vs TIMEOUT, R 2.618 vs 1.782, pnl 261.80 vs 178.18
@@ -51,12 +51,12 @@
 
 ## Context features measured
 
-- atr_pct: 350/428 (81.8%)
-- dxy_dir: 426/428 (99.5%)
-- htf_flow: 0/428 (0.0%)
-- red_green: 0/428 (0.0%)
+- atr_pct: 352/432 (81.5%)
+- dxy_dir: 430/432 (99.5%)
+- htf_flow: 0/432 (0.0%)
+- red_green: 0/432 (0.0%)
 
 ## Apex buffer
 
-- PAAPEX…091: buffer 1,009.00 USD left, day P/L 909.00, hold=False
+- PAAPEX…091: buffer 909.00 USD left, day P/L 809.00, hold=False
 
