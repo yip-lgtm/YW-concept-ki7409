@@ -1,17 +1,17 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-30T11:49:17.521356+00:00
+- Generated: 2026-12-30T12:07:45.428183+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 436 | resolved: 268 | still open: 9 | blocked before paper: 159
-- Active policy: hier_ts | bandit take rate: 0.5821
+- Intents: 436 | resolved: 270 | still open: 7 | blocked before paper: 159
+- Active policy: hier_ts | bandit take rate: 0.5852
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
-| bandit | 156 | 111.80 USD | +1.12 | 35.9% | 1,831.00 | 1.01 | 466.73% |
-| take_all | 268 | 2,401.74 USD | +24.02 | 39.2% | 1,780.02 | 1.17 | 38.71% |
-| crt_stair_only | 46 | 342.58 USD | +3.43 | 28.3% | 1,470.02 | 1.12 | 149.92% |
+| bandit | 158 | 625.40 USD | +6.25 | 36.7% | 1,831.00 | 1.07 | 133.71% |
+| take_all | 270 | 2,915.34 USD | +29.15 | 39.6% | 1,780.02 | 1.21 | 37.72% |
+| crt_stair_only | 48 | 856.18 USD | +8.56 | 31.2% | 1,470.02 | 1.29 | 92.11% |
 
 ## Per strategy
 
@@ -23,7 +23,7 @@
 | H-Pattern | 8 | 3 | 81.80 | 46.80 | +0.82 |
 | OCS-BTC-5m | 68 | 37 | 185.20 | 57.60 | +1.85 |
 | RSI-Div | 2 | 1 | 313.60 | 156.80 | +3.14 |
-| Stair | 33 | 19 | -392.42 | 92.18 | -3.92 |
+| Stair | 35 | 21 | 121.18 | 605.78 | +1.21 |
 | TTrades-L12 | 19 | 7 | 96.53 | -113.42 | +0.96 |
 | TTrades-L13 | 24 | 13 | -135.77 | -841.36 | -1.36 |
 | TTrades-L14 | 30 | 19 | -435.20 | -662.60 | -4.35 |
@@ -41,7 +41,7 @@
 
 ## Reconciliation against the live book
 
-- Matched signals: 191
+- Matched signals: 197
 - Mismatched: 5
   - Two-Yang|M2K=F|2026-12-24T15:46:53.864201+00:00: exit_level T2 vs TIMEOUT, R 1.618 vs 0.574, pnl 161.80 vs 57.40
   - Stair|MNQ=F|2026-12-24T21:01:22.741286+00:00: exit_level T2 vs TIMEOUT, R 2.618 vs 1.782, pnl 261.80 vs 178.18
@@ -58,5 +58,5 @@
 
 ## Apex buffer
 
-- PAAPEX…091: buffer 909.00 USD left, day P/L 809.00, hold=False
+- PAAPEX…091: buffer 1,432.60 USD left, day P/L 1,332.60, hold=False
 
