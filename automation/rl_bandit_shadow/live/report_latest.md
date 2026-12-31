@@ -1,16 +1,16 @@
 # RL bandit live shadow
 
-- Generated: 2026-12-31T09:53:16.671821+00:00
+- Generated: 2026-12-31T11:42:03.930975+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 452 | resolved: 283 | still open: 3 | blocked before paper: 166
-- Active policy: hier_ts | bandit take rate: 0.5866
+- Intents: 452 | resolved: 284 | still open: 2 | blocked before paper: 166
+- Active policy: hier_ts | bandit take rate: 0.5845
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
 | bandit | 166 | 1,456.26 USD | +14.56 | 38.6% | 1,831.00 | 1.17 | 89.39% |
-| take_all | 283 | 4,106.60 USD | +41.07 | 41.0% | 1,780.02 | 1.29 | 41.81% |
+| take_all | 284 | 4,263.31 USD | +42.63 | 41.2% | 1,780.02 | 1.30 | 40.27% |
 | crt_stair_only | 50 | 1,369.78 USD | +13.70 | 34.0% | 1,470.02 | 1.46 | 95.07% |
 
 ## Per strategy
@@ -26,7 +26,7 @@
 | Stair | 37 | 22 | 634.78 | 862.58 | +6.35 |
 | TTrades-Fractal | 1 | 0 | -105.00 | 0.00 | -1.05 |
 | TTrades-L12 | 22 | 9 | 566.93 | 200.18 | +5.67 |
-| TTrades-L13 | 26 | 15 | 177.89 | -527.70 | +1.78 |
+| TTrades-L13 | 27 | 15 | 334.60 | -527.70 | +3.35 |
 | TTrades-L14 | 32 | 20 | -383.40 | -767.60 | -3.83 |
 | Two-Yang | 42 | 30 | 1,289.00 | 1,425.40 | +12.89 |
 
