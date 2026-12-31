@@ -1,27 +1,30 @@
 {
-  "ts": "2026-12-31T11:55:10.178847+08:00",
+  "ts": "2026-12-31T16:44:54.117482+08:00",
   "ticker": "MGC=F",
-  "h4_bars": 149,
-  "m15_bars": 491,
+  "h4_bars": 144,
+  "m15_bars": 419,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "no C2 closure (sweep+reclaim) on C2",
+      "stage": "no POI",
+      "detail": "C2 [3519, 3591] misses nearest swing 3626 by 34",
+      "direction": "long",
       "strategy": "TTrades-L12",
       "has_levels": false
     },
     "TTrades-L13": {
       "fired": false,
-      "stage": "C2 not an expansion candle (wick too large)",
+      "stage": "C2 already swept the target \u2014 do not chase",
+      "direction": "long",
       "strategy": "TTrades-L13",
       "has_levels": false
     },
     "TTrades-L14": {
       "fired": false,
       "stage": "no POI",
-      "detail": "C2 [3525, 3548] misses nearest swing 3626 by 77",
+      "detail": "C2 [3519, 3591] misses nearest swing 3626 by 34",
       "direction": "long",
-      "closure": "c2_closure",
+      "closure": "c3_closure",
       "strategy": "TTrades-L14",
       "has_levels": false
     }
