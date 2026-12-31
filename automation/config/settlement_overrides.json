@@ -2,10 +2,14 @@
   "_meta": {
     "_comment": "Per-agent settlement threshold overrides — managed by settlement_llm_intervene.py. Applied by daily_settlement.py BEFORE computing promote_ok / demote_ok. Currently empty: no agent has been stuck ≥3 consecutive days in the neutral zone yet (needs 3 days of history).",
     "created": "2026-10-07T13:00:00+00:00",
-    "runs": 85,
-    "last_run": "2026-12-30T21:50:48.148290+00:00",
+    "runs": 86,
+    "last_run": "2026-12-31T21:43:33.707604+00:00",
     "last_applied": 0,
     "last_log": [
+      {
+        "agent": "TTrades-L12",
+        "action": "hold"
+      },
       {
         "agent": "CRT",
         "action": "error"
@@ -118,19 +122,11 @@
     "tightened_count": 0
   },
   "TTrades-L12": {
-    "last_revised": "2026-11-12T03:44:50.968352+00:00",
+    "last_revised": "2026-12-31T21:43:33.707604+00:00",
     "stuck_days_at_revision": 3,
-    "action": "relax",
+    "action": "hold",
     "reasoning": "&lt;一句話點解咁調&gt;",
-    "response_raw": "<think>We need answer JSON only exact format? User says \"請用 EXACT format 回覆 (JSON only, 唔好其他文字):\n\nREASONING: &lt;一句話點解咁調&gt;\n\n{\n...\n}\"\n\nContradiction JSON only vs includes REASONING label. Need likely output exactly reasoning line then JSON, no other text. Need decide thresholds based actual metrics and unknown strategy. Need carefully infer task.\n\nWe are settlement condition reviewer adjusting promotion thresholds, not strategy params. Agent metrics n=5, PF 2.427, WR .60, RR 1.618. Current promote thresholds PF &gt;1.0, WR &gt; .50, RR &gt;1.0, n &gt;=10. Stuck neutral because min trades 10; only n=5. We can relax max 2 indicators, min_trades lowest 5. Need suggest per-agent override. Unknown strategy character. Likely relax min_trades to 5 only, keep performance thresholds, because actua",
-    "overrides": {
-      "min_PF": 1.0,
-      "min_WR": 0.5,
-      "min_RR": 1.0,
-      "min_trades": 5
-    },
-    "relaxed_count": 1,
-    "tightened_count": 0
+    "response_raw": "<think>We need answer exact format JSON only? User says \"請用 EXACT format 回覆 (JSON only, 唔好其他文字):\n\nREASONING: &lt;一句話點解咁調&gt;\n\n{\n...\n}\"\n\nThis is contradictory: JSON only but includes REASONING line, which isn't JSON. Need likely follow exact format including REASONING then JSON, no other. They explicitly demand reasoning one sentence. Need decide thresholds based metrics and unknown strategy character. Need at most relax 2 indicators. Global thresholds mentioned: PF &gt;1.0, WR &gt;0.5, RR &gt;1.0, n &gt;=10. Actual PF1.942, WR.545, RR1.618,n11. If global, all promotion thresholds apparently met, yet stuck neutral. Maybe issue strict &gt;? Actual all above. Could be rolling n=11 and some other conditions? They ask per-agent override. Need suggest likely thresholds. Since strategy character "
   },
   "TTrades-L13": {
     "last_revised": "2026-12-26T19:56:46.904033+00:00",
