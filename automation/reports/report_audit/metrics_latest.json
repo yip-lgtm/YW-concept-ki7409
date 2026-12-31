@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-30T13:00:49.981282+00:00",
-  "generated_at_hkt": "2026-12-30 21:00 HKT",
+  "generated_at": "2026-12-31T13:20:52.771714+00:00",
+  "generated_at_hkt": "2026-12-31 21:20 HKT",
   "counts": {
-    "red": 7,
+    "red": 8,
     "amber": 13,
-    "ok": 24
+    "ok": 21
   },
   "findings": [
     {
       "family": "ranking_24h",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "CRT BTC-USD",
+      "subject": "Stair MNQ=F",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -29,37 +29,10 @@
       "family": "ranking_24h",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "Two-Yang MGC=F",
+      "subject": "Two-Yang GC=F",
       "expected": "",
       "actual": "",
       "detail": ""
-    },
-    {
-      "family": "ranking_24h",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "B1-3in1 MNQ=F",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_24h",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "Stair M2K=F",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_daily",
-      "check": "row metrics",
-      "severity": "red",
-      "subject": "兩陽夾一陰 (two-yang)",
-      "expected": "a prefix reproducing n_trades=40, wins=20, losses=20, win_rate=0.5, profit_factor=2.454, total_R=23.27, total_pnl_usd=2327.0, rr_ratio=2.454",
-      "actual": "no prefix of the trade log reproduces this row",
-      "detail": "the numbers cannot be produced from the trade log at all"
     },
     {
       "family": "ranking_daily",
@@ -82,6 +55,15 @@
     {
       "family": "ranking_daily",
       "check": "row metrics",
+      "severity": "red",
+      "subject": "兩陽夾一陰 (two-yang)",
+      "expected": "a prefix reproducing n_trades=44, wins=19, losses=25, win_rate=0.4318, profit_factor=1.793, total_R=16.652, total_pnl_usd=1665.2, rr_ratio=2.359",
+      "actual": "no prefix of the trade log reproduces this row",
+      "detail": "the numbers cannot be produced from the trade log at all"
+    },
+    {
+      "family": "ranking_daily",
+      "check": "row metrics",
       "severity": "ok",
       "subject": "Stair Pattern (stair-pattern)",
       "expected": "",
@@ -91,11 +73,11 @@
     {
       "family": "ranking_daily",
       "check": "row metrics",
-      "severity": "ok",
+      "severity": "red",
       "subject": "OCS BTC 5m (ocs-btc)",
-      "expected": "",
-      "actual": "",
-      "detail": ""
+      "expected": "a prefix reproducing n_trades=80, wins=30, losses=50, win_rate=0.375, profit_factor=1.091, total_R=3.724, total_pnl_usd=372.4, rr_ratio=1.818",
+      "actual": "no prefix of the trade log reproduces this row",
+      "detail": "the numbers cannot be produced from the trade log at all"
     },
     {
       "family": "ranking_daily",
@@ -110,7 +92,7 @@
       "family": "ranking_daily",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "CRT (crt)",
+      "subject": "TTrades Fractal (ttrades-fractal)",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -128,7 +110,7 @@
       "family": "ranking_daily",
       "check": "row metrics",
       "severity": "ok",
-      "subject": "TTrades L12 (ttrades-l12)",
+      "subject": "CRT (crt)",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -138,6 +120,15 @@
       "check": "row metrics",
       "severity": "ok",
       "subject": "H-Pattern (h-pattern)",
+      "expected": "",
+      "actual": "",
+      "detail": ""
+    },
+    {
+      "family": "ranking_daily",
+      "check": "row metrics",
+      "severity": "ok",
+      "subject": "TTrades L12 (ttrades-l12)",
       "expected": "",
       "actual": "",
       "detail": ""
@@ -192,15 +183,6 @@
       "check": "row metrics",
       "severity": "ok",
       "subject": "B1 战法 (BTC) (b1-btc)",
-      "expected": "",
-      "actual": "",
-      "detail": ""
-    },
-    {
-      "family": "ranking_daily",
-      "check": "row metrics",
-      "severity": "ok",
-      "subject": "TTrades Fractal (ttrades-fractal)",
       "expected": "",
       "actual": "",
       "detail": ""
