@@ -1,0 +1,34 @@
+{
+  "date": "2027-01-01",
+  "worst_strategy": {
+    "strategy_id": "3-pushes",
+    "name": "3-Pushes",
+    "rank": 12,
+    "pf": 0.0,
+    "total_R": 0.0,
+    "pnl_usd": 0.0,
+    "win_rate": 0.0,
+    "n_trades": 0,
+    "avg_pf": 0.0
+  },
+  "llm_response": "<think>We need answer JSON only exact keys. Need analyze zero trades. We need suggest parameter changes. Current 3-pushes. Zero trades means filters too restrictive or data issue, no performance to optimize. We should perhaps lower weight? Weight priority in reminder ranking: if no trades, perhaps reduce weight to 0.5 to avoid wasting slots until diagnostic. Timeframe likely 5min/15min is okay, but perhaps use 15min/1h? Since push count often needs higher timeframe. Need give indicators list. Need specific values? indicators names likely trend, push_count, maybe rsi, ema, atr, volume. R multiples [1,1.5,2,3,5]? Need rationale mention loosen push count? But no parameter for push count except indicator. Could suggest indicators [\"trend\",\"push_count\",\"rsi\",\"volume\",\"atr\"] perhaps. The task asks specific parameter changes. Need likely weight 0.6 because strategy inactive. timeframe \"5min/15min\" perhaps preserve, or \"15min/1h\". Indicators combine RSI, EMA, ATR, volume. But if too many indicators can further suppress. Zero trades likely over-filtering; adding indicators could worsen. We want improve trade count. Maybe weight 0.5 because no signal; keep indicators? Yet they ask indicators combine. Could suggest \"trend\", \"push_count\", \"rsi\", \"volume\" but RSI as confirmation not restrictive.\n\nNeed only JSON valid. Rationale clear: no trades over 7 days, so primary issue signal generation rather than TP tuning; reduce weight, retain lower timeframe to catch pushes, add non-strict confi",
+  "suggested_params": {
+    "weight": 0.6,
+    "timeframe": "5min/15min",
+    "indicators": [
+      "trend",
+      "push_count",
+      "rsi",
+      "volume",
+      "atr"
+    ],
+    "r_multiples": [
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      5.0
+    ],
+    "rationale": "Seven consecutive days with zero trades ... first loosen/validate signal generation rather than optimize exits. Reduce weight ... keep 5m/15m ... retain core, add RSI/volume as confirmation and ATR only for volatility normalization; avoid hard RSI thresholds. Scale-outs..."
+  }
+}
