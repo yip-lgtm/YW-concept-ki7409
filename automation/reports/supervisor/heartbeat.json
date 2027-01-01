@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-01T15:58:22.465108+00:00",
+  "timestamp": "2027-01-01T21:55:50.106176+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -80,21 +80,21 @@
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
-          "id": 53162091872,
+          "id": 53205226347,
           "conclusion": "cancelled",
-          "created_at": "2027-01-01T15:56:05Z",
+          "created_at": "2027-01-01T21:52:54Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 53128694893,
-          "conclusion": "success",
-          "created_at": "2027-01-01T10:57:28Z",
+          "id": 53182555969,
+          "conclusion": "failure",
+          "created_at": "2027-01-01T18:44:04Z",
           "event": "schedule"
         },
         {
-          "id": 53126342575,
+          "id": 53180823005,
           "conclusion": "cancelled",
-          "created_at": "2027-01-01T10:34:37Z",
+          "created_at": "2027-01-01T18:29:54Z",
           "event": "workflow_dispatch"
         }
       ],
@@ -103,6 +103,12 @@
     {
       "workflow": "strategy-ranking.yml",
       "runs": [
+        {
+          "id": 53162349160,
+          "conclusion": "success",
+          "created_at": "2027-01-01T15:58:23Z",
+          "event": "workflow_dispatch"
+        },
         {
           "id": 53106522534,
           "conclusion": "success",
@@ -114,12 +120,6 @@
           "conclusion": "success",
           "created_at": "2027-01-01T00:27:10Z",
           "event": "workflow_dispatch"
-        },
-        {
-          "id": 53042980004,
-          "conclusion": "success",
-          "created_at": "2026-12-31T21:42:48Z",
-          "event": "schedule"
         }
       ],
       "issues": []
@@ -151,11 +151,10 @@
   ],
   "health": {
     "issues": [
-      "yw-daily not run today (2027-01-01 HKT)",
       "yw-publish-signal.yml: scheduled run failed: #53043783637 2026-12-31T21:49:28Z"
     ],
     "status": "warning",
-    "n_issues": 2
+    "n_issues": 1
   },
   "live_scan_positions": {
     "source": "live_scan",
