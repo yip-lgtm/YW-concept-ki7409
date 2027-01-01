@@ -2,20 +2,20 @@
   "_meta": {
     "_comment": "Per-agent settlement threshold overrides — managed by settlement_llm_intervene.py. Applied by daily_settlement.py BEFORE computing promote_ok / demote_ok. Currently empty: no agent has been stuck ≥3 consecutive days in the neutral zone yet (needs 3 days of history).",
     "created": "2026-10-07T13:00:00+00:00",
-    "runs": 88,
-    "last_run": "2027-01-01T07:25:07.192690+00:00",
-    "last_applied": 0,
+    "runs": 89,
+    "last_run": "2027-01-01T15:59:21.778351+00:00",
+    "last_applied": 1,
     "last_log": [
       {
+        "agent": "CRT",
+        "action": "relax"
+      },
+      {
         "agent": "TTrades-L14",
-        "action": "error"
+        "action": "hold"
       },
       {
         "agent": "B1-3in1",
-        "action": "error"
-      },
-      {
-        "agent": "CRT",
         "action": "error"
       }
     ]
@@ -96,19 +96,19 @@
     "tightened_count": 0
   },
   "CRT": {
-    "last_revised": "2026-12-15T12:29:59.796314+00:00",
+    "last_revised": "2027-01-01T15:59:21.778351+00:00",
     "stuck_days_at_revision": 3,
     "action": "relax",
-    "reasoning": "...",
-    "response_raw": "<think>We need answer exact JSON only, but asks REASONING one sentence then JSON. \"JSON only\" contradiction with format including reasoning text. They explicitly exact format:\nREASONING: ...\n{\n...\n}\nThen says JSON only no other text. Likely should follow exact structure, perhaps reasoning field? But exact format demands label. Need decide. User in Cantonese. Need recommend per-agent thresholds. Data n31, PF1.562, WR41.9, RR2.163. Strategy high-RR range reversal, RR edge, moderate WR normal. Current global thresholds &gt;1 PF, &gt;50 WR, &gt;1 RR, min n10. Agent fails WR only? They say continuous neutral promote/demote. PF and RR exceed thresholds, n sufficient, WR fails. We need maybe relax WR and perhaps RR threshold? Need create sensible thresholds bounded. To promote now, thresholds mus",
+    "reasoning": "&lt;一句話...&gt; { ... }\" and JSON only, no other text. Need likely output reasoning line plus JSON object, perhaps exact format. Need analyze carefully.",
+    "response_raw": "<think>We need answer exact format, JSON only? They specify \"REASONING: &lt;一句話...&gt; { ... }\" and JSON only, no other text. Need likely output reasoning line plus JSON object, perhaps exact format. Need analyze carefully.\n\nWe need recommend per-agent promotion thresholds based actual metrics and strategy nature. Need obey max 2 indicators relaxed, min trades floor 5, ranges. Agent high-RR range reversal, WR naturally moderate, RR edge. Metrics: PF 5.309, WR .333, RR 10.618, n12. Current global thresholds: PF &gt;1, WR &gt;50%, RR &gt;1, n&gt;=10. Stuck because WR only. We need override likely min_PF 1.0 (hold), min_WR maybe .30 (relax WR), min_RR maybe 1.0 (hold), min_trades 10? Then actual .333 &gt;= .30, PF &gt;1, RR &gt;1, n&gt;=10, promotion. This relaxes one indicator (WR), perhaps ",
     "overrides": {
-      "min_PF": 1.2,
-      "min_WR": 0.4,
-      "min_RR": 1.8,
-      "min_trades": 20
+      "min_PF": 1.0,
+      "min_WR": 0.3,
+      "min_RR": 1.0,
+      "min_trades": 10
     },
     "relaxed_count": 1,
-    "tightened_count": 3
+    "tightened_count": 0
   },
   "H-Pattern": {
     "last_revised": "2026-12-25T21:09:22.931373+00:00",
@@ -148,19 +148,11 @@
     "tightened_count": 0
   },
   "TTrades-L14": {
-    "last_revised": "2026-12-25T00:52:14.080833+00:00",
+    "last_revised": "2027-01-01T15:59:21.778351+00:00",
     "stuck_days_at_revision": 3,
-    "action": "relax",
-    "reasoning": "sentence\", blank then JSON. They call JSON only but exact format includes reasoning non-JSON? They say EXACT format and show. Need output exactly that, no code fence. Could reasoning mention PF/WR/RR ",
-    "response_raw": "<think>We need answer exact format. Need decide thresholds. Agent metrics PF 2.157, WR .571, RR 1.618, n7. Current generic promote thresholds > PF1, WR.5, RR1, min n>=10. Thus only fails n. Strategy unknown, so based actual data. Could relax min_trades from 10 to perhaps 7 or 8, not thresholds? Task per-agent override. Max relax 2 indicators. min_trades lowest 5. n=7 actual; meaningful? They say sample meaningful. Could set min_trades 7, and perhaps thresholds adjusted because observed performance higher. But need be sensible, avoid chasing metrics / overfit. Set min PF perhaps 1.5? WR .5? RR 1.2? Existing thresholds likely assumed. Since actual PF/RR excellent, promotion only blocked by sample. We can relax min trades to 7, perhaps set performance thresholds to some lower? But min trades ",
-    "overrides": {
-      "min_PF": 1.0,
-      "min_WR": 0.5,
-      "min_RR": 1.0,
-      "min_trades": 7
-    },
-    "relaxed_count": 1,
-    "tightened_count": 0
+    "action": "hold",
+    "reasoning": "<一句話點解咁調>\" then JSON. They say JSON only, no other text, but prescribed format includes REASONING line and JSON, likely comply exactly. Need numbers. If hold, min_PF maybe 1.0, min_WR 0.5, min_RR 1.0,",
+    "response_raw": "<think>We need answer exact format JSON only plus reasoning one sentence. Need understand task deeply. Need suggest per-agent override thresholds based actual metrics, strategy character unknown, stuck neutral 3 days, global thresholds promote PF&gt;1.0 WR&gt;50% RR&gt;1.0 n&gt;=10. Actual PF3.883 WR70.6 RR1.618 n17. Clearly exceeds global all, so why promotion not triggered? Maybe thresholds perhaps agent-specific? Need infer expected action. Need set thresholds within ranges, max relax 2 indicators, don't all 3 loosen. Since actual strong and global criteria met, perhaps issue threshold logic? Need recommend thresholds possibly tighten based performance? Need account unknown strategy character, cannot assume. Need output one sentence Cantonese likely.\n\nWe need decide values/action. Task:"
   },
   "OCS-BTC-5m": {
     "last_revised": "2026-12-25T21:09:22.931373+00:00",
