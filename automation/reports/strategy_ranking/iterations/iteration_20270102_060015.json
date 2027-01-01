@@ -1,0 +1,35 @@
+{
+  "date": "2027-01-02",
+  "worst_strategy": {
+    "strategy_id": "3-pushes",
+    "name": "3-Pushes",
+    "rank": 12,
+    "pf": 0.0,
+    "total_R": 0.0,
+    "pnl_usd": 0.0,
+    "win_rate": 0.0,
+    "n_trades": 0,
+    "avg_pf": 0.0
+  },
+  "llm_response": "<think>We need answer JSON only exact keys. Need analyze zero trades likely signal filters too restrictive / timeframe mismatch. Need specific parameter changes. Current indicators generic \"trend\", \"push_count\", timeframe \"5min/15min\". Need suggest perhaps weight lower until trades? Weight influences ranking, no performance data. Optimize. Need indicators technical. Need r multiples five.\n\nNeed be careful no claims impossible. Since 0 trades, primary issue trigger scarcity. Suggest simplify, broaden timeframe perhaps \"15min/30min\"? 3 pushes on 5 min may be noisy, 15 min better. But zero over 7d likely overly strict push count. Could reduce required pushes from 3 to 2, but indicators only list technical indicators; maybe \"ema\", \"rsi\", \"volume\", \"atr\", \"push_count\". Specific changes desired. Could mention in rationale \"relax push_count to 2 consecutive pushes\" despite not explicit parameter. timeframe maybe \"15min\" to improve signal quality; however fewer signals perhaps worsens zero. Existing multi TF 5/15 maybe system expects one string. Could choose \"5min/15min\" and indicators additions? Need suggest specific parameter changes. No trade count means no basis to estimate TP. Use conservative standard.\n\nCould lower weight from 1 to 0.7 while unvalidated. Ranking priority is lower; zero activity should not outrank proven strategies. Indicators combination: trend, push_count, ema, rsi, volume, atr. Maybe adding indicators makes even more restrictive. Instead retain trend and push",
+  "suggested_params": {
+    "weight": 0.7,
+    "timeframe": "5min",
+    "indicators": [
+      "trend",
+      "push_count",
+      "ema",
+      "rsi",
+      "volume",
+      "atr"
+    ],
+    "r_multiples": [
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ],
+    "rationale": "Zero trades for seven sessions indicates that entry gating is the primary problem. Use a single 5-minute timeframe instead of requiring 5-minute/15-minute confirmation, and relax push_count from exactly 3 to 2-3 consecutive pushes. Require price above the EMA for longs or below it for shorts, RSI between 45-65 to avoid exhausted moves, volume above its 20-period average, and an ATR-based volatility floor. Use progressively scaled exits from 1R to 3R. Keep weight at 0.7 until the revised version generates a meaningful trade sample and demonstrates positive expectancy."
+  }
+}
