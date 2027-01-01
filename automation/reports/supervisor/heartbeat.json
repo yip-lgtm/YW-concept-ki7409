@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-01T00:27:09.672165+00:00",
+  "timestamp": "2027-01-01T07:24:05.686558+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -80,21 +80,21 @@
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
-          "id": 53061819028,
+          "id": 53106244537,
           "conclusion": "cancelled",
-          "created_at": "2027-01-01T00:24:24Z",
+          "created_at": "2027-01-01T07:21:25Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 53048417145,
-          "conclusion": "failure",
-          "created_at": "2026-12-31T22:27:22Z",
+          "id": 53079364904,
+          "conclusion": "success",
+          "created_at": "2027-01-01T03:00:46Z",
           "event": "schedule"
         },
         {
-          "id": 53030547042,
+          "id": 53069826456,
           "conclusion": "cancelled",
-          "created_at": "2026-12-31T20:06:58Z",
+          "created_at": "2027-01-01T01:33:20Z",
           "event": "workflow_dispatch"
         }
       ],
@@ -103,6 +103,12 @@
     {
       "workflow": "strategy-ranking.yml",
       "runs": [
+        {
+          "id": 53062136558,
+          "conclusion": "success",
+          "created_at": "2027-01-01T00:27:10Z",
+          "event": "workflow_dispatch"
+        },
         {
           "id": 53042980004,
           "conclusion": "success",
@@ -113,12 +119,6 @@
           "id": 52846774793,
           "conclusion": "success",
           "created_at": "2026-12-30T21:48:09Z",
-          "event": "schedule"
-        },
-        {
-          "id": 52622876257,
-          "conclusion": "success",
-          "created_at": "2026-12-29T22:00:04Z",
           "event": "schedule"
         }
       ],
@@ -158,12 +158,12 @@
   },
   "live_scan_positions": {
     "source": "live_scan",
-    "n_open": 0,
+    "n_open": 1,
     "n_stale_24h": 0,
     "issues": [],
-    "long_count": 0,
+    "long_count": 1,
     "short_count": 0,
-    "total_risk": 0.0,
+    "total_risk": 130.80357142857142,
     "deep_loss_positions": []
   }
 }
