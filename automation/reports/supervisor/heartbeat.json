@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-01T07:24:05.686558+00:00",
+  "timestamp": "2027-01-01T15:58:22.465108+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -80,21 +80,21 @@
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
-          "id": 53106244537,
+          "id": 53162091872,
           "conclusion": "cancelled",
-          "created_at": "2027-01-01T07:21:25Z",
+          "created_at": "2027-01-01T15:56:05Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 53079364904,
+          "id": 53128694893,
           "conclusion": "success",
-          "created_at": "2027-01-01T03:00:46Z",
+          "created_at": "2027-01-01T10:57:28Z",
           "event": "schedule"
         },
         {
-          "id": 53069826456,
+          "id": 53126342575,
           "conclusion": "cancelled",
-          "created_at": "2027-01-01T01:33:20Z",
+          "created_at": "2027-01-01T10:34:37Z",
           "event": "workflow_dispatch"
         }
       ],
@@ -103,6 +103,12 @@
     {
       "workflow": "strategy-ranking.yml",
       "runs": [
+        {
+          "id": 53106522534,
+          "conclusion": "success",
+          "created_at": "2027-01-01T07:24:06Z",
+          "event": "workflow_dispatch"
+        },
         {
           "id": 53062136558,
           "conclusion": "success",
@@ -113,12 +119,6 @@
           "id": 53042980004,
           "conclusion": "success",
           "created_at": "2026-12-31T21:42:48Z",
-          "event": "schedule"
-        },
-        {
-          "id": 52846774793,
-          "conclusion": "success",
-          "created_at": "2026-12-30T21:48:09Z",
           "event": "schedule"
         }
       ],
@@ -151,19 +151,20 @@
   ],
   "health": {
     "issues": [
+      "yw-daily not run today (2027-01-01 HKT)",
       "yw-publish-signal.yml: scheduled run failed: #53043783637 2026-12-31T21:49:28Z"
     ],
     "status": "warning",
-    "n_issues": 1
+    "n_issues": 2
   },
   "live_scan_positions": {
     "source": "live_scan",
-    "n_open": 1,
+    "n_open": 0,
     "n_stale_24h": 0,
     "issues": [],
-    "long_count": 1,
+    "long_count": 0,
     "short_count": 0,
-    "total_risk": 130.80357142857142,
+    "total_risk": 0.0,
     "deep_loss_positions": []
   }
 }
