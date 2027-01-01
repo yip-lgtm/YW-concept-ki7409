@@ -36,12 +36,12 @@ For each agent, over the **14d** rolling window:
 | Agent | Level | n | PF | WR | RR | Why not promoted / demoted |
 |-------|-------|---|-----|-----|-----|----------------------------|
 | Two-Yang | 10 | 29 | 1.68 | 44.8% | 2.07 | NOT promoted: WR 44.8% ≤ 50.0% | NOT demoted: PF 1.68 > 1.0; RR 2.07 > 1.0 |
-| Stair | 7 | 24 | 1.57 | 37.5% | 2.62 | NOT promoted: WR 37.5% ≤ 50.0% | NOT demoted: PF 1.57 > 1.0; RR 2.62 > 1.0 |
+| Stair | 7 | 22 | 1.81 | 40.9% | 2.62 | NOT promoted: WR 40.9% ≤ 50.0% | NOT demoted: PF 1.81 > 1.0; RR 2.62 > 1.0 |
 | B1-3in1 | 1 | 18 | 0.60 | 16.7% | 3.00 | NOT promoted: PF 0.60 ≤ 1.0; WR 16.7% ≤ 50.0% | NOT demoted: RR 3.00 > 1.0; at min_level |
-| CRT | 19 | 11 | 4.50 | 27.3% | 12.00 | NOT promoted: WR 27.3% ≤ 50.0% | NOT demoted: PF 4.50 > 1.0; RR 12.00 > 1.0 |
-| OCS-BTC-5m | 12 | 58 | 1.38 | 41.4% | 1.95 | NOT promoted: WR 41.4% ≤ 50.0% | NOT demoted: PF 1.38 > 1.0; RR 1.95 > 1.0 |
+| CRT | 19 | 12 | 5.31 | 33.3% | 10.62 | NOT promoted: WR 33.3% ≤ 50.0% | NOT demoted: PF 5.31 > 1.0; RR 10.62 > 1.0 |
+| OCS-BTC-5m | 12 | 57 | 1.31 | 40.4% | 1.94 | NOT promoted: WR 40.4% ≤ 50.0% | NOT demoted: PF 1.31 > 1.0; RR 1.94 > 1.0 |
 | TTrades-L12 | 4 | 11 | 1.94 | 54.5% | 1.62 | NOT promoted: — | NOT demoted: PF 1.94 > 1.0; WR 54.5% > 50.0%; RR 1.62 > 1.0 |
-| TTrades-L13 | 6 | 14 | 4.04 | 71.4% | 1.62 | NOT promoted: — | NOT demoted: PF 4.04 > 1.0; WR 71.4% > 50.0%; RR 1.62 > 1.0 |
+| TTrades-L13 | 6 | 13 | 3.64 | 69.2% | 1.62 | NOT promoted: — | NOT demoted: PF 3.64 > 1.0; WR 69.2% > 50.0%; RR 1.62 > 1.0 |
 | TTrades-L14 | 4 | 17 | 3.88 | 70.6% | 1.62 | NOT promoted: — | NOT demoted: PF 3.88 > 1.0; WR 70.6% > 50.0%; RR 1.62 > 1.0 |
 
 ## Insufficient data (n<10) (8 agents)
