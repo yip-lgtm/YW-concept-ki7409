@@ -2,17 +2,17 @@
   "_meta": {
     "_comment": "Per-agent settlement threshold overrides — managed by settlement_llm_intervene.py. Applied by daily_settlement.py BEFORE computing promote_ok / demote_ok. Currently empty: no agent has been stuck ≥3 consecutive days in the neutral zone yet (needs 3 days of history).",
     "created": "2026-10-07T13:00:00+00:00",
-    "runs": 89,
-    "last_run": "2027-01-01T15:59:21.778351+00:00",
+    "runs": 90,
+    "last_run": "2027-01-01T21:58:23.730776+00:00",
     "last_applied": 1,
     "last_log": [
       {
-        "agent": "CRT",
+        "agent": "H-Pattern",
         "action": "relax"
       },
       {
-        "agent": "TTrades-L14",
-        "action": "hold"
+        "agent": "OCS-BTC-5m",
+        "action": "error"
       },
       {
         "agent": "B1-3in1",
@@ -111,11 +111,11 @@
     "tightened_count": 0
   },
   "H-Pattern": {
-    "last_revised": "2026-12-25T21:09:22.931373+00:00",
+    "last_revised": "2027-01-01T21:58:23.730776+00:00",
     "stuck_days_at_revision": 3,
     "action": "relax",
-    "reasoning": "... { ... }\" which isn't strictly JSON globally. Need follow exact. Need decide thresholds per agent H-Pattern structural reversal moderate WR, moderate RR. Metrics PF/RR 2.109, WR .5, n 6. Global thr",
-    "response_raw": "<think>We need answer exact format, JSON only but they explicitly want \"REASONING: ... { ... }\" which isn't strictly JSON globally. Need follow exact. Need decide thresholds per agent H-Pattern structural reversal moderate WR, moderate RR. Metrics PF/RR 2.109, WR .5, n 6. Global thresholds: PF >1.0, WR >50%, RR >1.0, n≥10. They say consecutive neutral, likely strict > causing WR exactly .5 not trigger. Need relax max 2 indicators. Need meaningful sample min 5. We can propose n 5, WR perhaps .45 or .48. PF and RR remain 1.0. Is this enough? Actual PF/RR exceptionally strong, n 6 meets min 5; WR 50 appropriate moderate, structural reversal and current 50% is strong. Relax n and WR = two metrics. Threshold WR maybe .45 (or .48). Need account \"promotion threshold > 50%\" metric exactly 50.0. Fo",
+    "reasoning": "H-Pattern 嘅 structural reversal profile 適合中等 WR，而樣本只有 6 筆；保留 PF/RR 門檻，僅放寬 WR 至 0.45 及 min_trades 至 5。",
+    "response_raw": "<think>We need answer exact format, JSON only, but includes REASONING line then JSON. Need interpret. Need decide per-agent thresholds based actual metrics and strategy nature, max relax 2 indicators, min trades >=5, ranges. Agent stuck: PF 2.109 >1, WR 50% not >50 (fails strict), RR 2.109 >1, n6 <10. Need promote perhaps relax only 2 indicators. Need choose thresholds likely min_PF, min_WR, min_RR, min_trades. Current global implied PF >1.0, WR >50%, RR >1.0, min n>=10. To let it promote, relax WR threshold to perhaps 0.45 or 0.48, and min trades 5; keep PF/RR at 1.0. That's 2 indicators. Structural reversal moderate WR moderate RR, actual PF/RR strong; WR 50% exactly likely reasonable. Set min_WR 0.45? Need assess \"基於實際數據 + strategy 性格... 唔可以離譜.\" H-Pattern structural reversal, moderate W",
     "overrides": {
       "min_PF": 1.0,
       "min_WR": 0.45,
