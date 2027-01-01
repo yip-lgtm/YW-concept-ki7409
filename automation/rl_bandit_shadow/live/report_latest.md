@@ -1,16 +1,16 @@
 # RL bandit live shadow
 
-- Generated: 2027-01-01T18:39:34.503747+00:00
+- Generated: 2027-01-01T19:03:45.367873+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 479 | resolved: 294 | still open: 3 | blocked before paper: 182
-- Active policy: hier_ts | bandit take rate: 0.5816
+- Intents: 480 | resolved: 295 | still open: 2 | blocked before paper: 183
+- Active policy: hier_ts | bandit take rate: 0.5831
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
-| bandit | 171 | 1,593.06 USD | +15.93 | 39.2% | 1,831.00 | 1.18 | 81.71% |
-| take_all | 294 | 4,236.91 USD | +42.37 | 41.2% | 1,780.02 | 1.29 | 40.52% |
+| bandit | 172 | 1,688.06 USD | +16.88 | 39.5% | 1,831.00 | 1.19 | 77.11% |
+| take_all | 295 | 4,331.91 USD | +43.32 | 41.4% | 1,780.02 | 1.29 | 39.63% |
 | crt_stair_only | 51 | 1,526.58 USD | +15.27 | 35.3% | 1,470.02 | 1.51 | 85.30% |
 
 ## Per strategy
@@ -22,7 +22,7 @@
 | B1-3in1 | 29 | 22 | 664.00 | 275.40 | +6.64 |
 | CRT | 14 | 6 | 891.80 | -168.20 | +8.92 |
 | H-Pattern | 9 | 3 | 238.60 | 46.80 | +2.39 |
-| OCS-BTC-5m | 76 | 42 | 7.00 | 194.40 | +0.07 |
+| OCS-BTC-5m | 77 | 43 | 102.00 | 289.40 | +1.02 |
 | RSI-Div | 2 | 1 | 313.60 | 156.80 | +3.14 |
 | Stair | 37 | 22 | 634.78 | 862.58 | +6.35 |
 | TTrades-Fractal | 1 | 0 | -105.00 | 0.00 | -1.05 |
@@ -37,13 +37,13 @@
 |---|---|---|---|
 | B1 | 1 | 1 | -105.00 |
 | B1-3in1 | 29 | 22 | 664.00 |
-| OCS-BTC-5m | 76 | 42 | 7.00 |
+| OCS-BTC-5m | 77 | 43 | 102.00 |
 | TTrades | 0 | 0 | 0.00 |
 | Argon-Gold | 1 | 0 | -105.00 |
 
 ## Reconciliation against the live book
 
-- Matched signals: 212
+- Matched signals: 213
 - Mismatched: 5
   - Two-Yang|M2K=F|2026-12-24T15:46:53.864201+00:00: exit_level T2 vs TIMEOUT, R 1.618 vs 0.574, pnl 161.80 vs 57.40
   - Stair|MNQ=F|2026-12-24T21:01:22.741286+00:00: exit_level T2 vs TIMEOUT, R 2.618 vs 1.782, pnl 261.80 vs 178.18
@@ -53,12 +53,12 @@
 
 ## Context features measured
 
-- atr_pct: 395/479 (82.5%)
-- dxy_dir: 477/479 (99.6%)
-- htf_flow: 0/479 (0.0%)
-- red_green: 0/479 (0.0%)
+- atr_pct: 396/480 (82.5%)
+- dxy_dir: 478/480 (99.6%)
+- htf_flow: 0/480 (0.0%)
+- red_green: 0/480 (0.0%)
 
 ## Apex buffer
 
-- PAAPEX…091: buffer 0.00 USD left, day P/L -200.00, hold=False
+- PAAPEX…091: buffer 0.00 USD left, day P/L -100.00, hold=False
 
