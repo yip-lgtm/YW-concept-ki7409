@@ -1,12 +1,35 @@
 {
-  "ts": "2027-01-01T11:24:10.061477+08:00",
+  "ts": "2027-01-01T15:56:44.126579+08:00",
   "ticker": "BTC-USD",
-  "h4_bars": 175,
-  "m15_bars": 590,
+  "h4_bars": 176,
+  "m15_bars": 608,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
-      "stage": "no C2 closure (sweep+reclaim) on C2",
+      "stage": "CISD not confirmed",
+      "detail": "no break",
+      "direction": "long",
+      "poi": {
+        "found": true,
+        "basis": "structural pivots",
+        "prior_extreme": 48174.48046875,
+        "swing_levels": [
+          48174.48046875,
+          48661.58984375,
+          48983.921875,
+          49129.01171875,
+          49302.7109375
+        ],
+        "pivot_count": 24,
+        "fvg_count": 14
+      },
+      "cisd": {
+        "confirmed": false,
+        "opposing_open": 49882.109375,
+        "series_length": 2,
+        "last_close": 49357.4296875,
+        "reason": "no break"
+      },
       "strategy": "TTrades-L12",
       "has_levels": false
     },
@@ -18,7 +41,10 @@
     },
     "TTrades-L14": {
       "fired": false,
-      "stage": "swept but did not close back inside C1 \u2014 continuation, not a closure",
+      "stage": "no POI",
+      "detail": "C2 [49037, 49412] misses nearest swing 49919 by 507",
+      "direction": "short",
+      "closure": "c3_closure",
       "strategy": "TTrades-L14",
       "has_levels": false
     }
