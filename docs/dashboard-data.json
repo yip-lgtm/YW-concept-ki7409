@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01 15:26 HKT",
-  "hkt_timestamp": "2027-01-01T15:26:38.691416+08:00",
+  "generated_at": "2027-01-01 17:36 HKT",
+  "hkt_timestamp": "2027-01-01T17:36:36.470403+08:00",
   "window": "last_24h + today",
   "aggregate": {
     "trades_24h": 6,
@@ -89,7 +89,7 @@
     "total_R": 3.24,
     "total_pnl_usd": 323.6
   },
-  "ranking_24h_updated": "2027-01-01T07:26:38.691434+00:00",
+  "ranking_24h_updated": "2027-01-01T09:36:36.470421+00:00",
   "strategies": [
     {
       "id": "ocs-btc",
@@ -1032,12 +1032,12 @@
     "agents": [
       {
         "ticker": "MNQ=F",
-        "updated": "2027-01-01T11:24:05.709806+08:00",
+        "updated": "2027-01-01T15:56:40.386246+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "CISD not confirmed; D1 counter-trend (downtrend); London expanded (skip NY)",
-          "ts": "2026-12-31T22:24:05.410233-05:00"
+          "ts": "2027-01-01T02:56:39.937618-05:00"
         },
         "l_series": [
           {
@@ -1104,12 +1104,12 @@
       },
       {
         "ticker": "MGC=F",
-        "updated": "2027-01-01T11:24:07.774929+08:00",
+        "updated": "2027-01-01T15:56:42.249612+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
           "reason": "no H4 C3 closure (Fractal quiet)",
-          "ts": "2026-12-31T22:24:07.485170-05:00"
+          "ts": "2027-01-01T02:56:41.838673-05:00"
         },
         "l_series": [
           {
@@ -1176,20 +1176,20 @@
       },
       {
         "ticker": "BTC-USD",
-        "updated": "2027-01-01T11:24:10.061477+08:00",
+        "updated": "2027-01-01T15:56:44.126579+08:00",
         "base": {
           "strategy": "TTrades-Fractal",
           "actionable": false,
-          "reason": "no H4 C3 closure (Fractal quiet)",
-          "ts": "2026-12-31T22:24:09.747811-05:00"
+          "reason": "CISD not confirmed; D1 counter-trend (downtrend)",
+          "ts": "2027-01-01T02:56:43.715953-05:00"
         },
         "l_series": [
           {
             "strategy": "TTrades-L12",
             "fired": false,
-            "stage": "no C2 closure (sweep+reclaim) on C2",
-            "detail": null,
-            "direction": null,
+            "stage": "CISD not confirmed",
+            "detail": "no break",
+            "direction": "long",
             "closure": null,
             "trade_candle": null,
             "poi_note": null,
@@ -1227,10 +1227,10 @@
           {
             "strategy": "TTrades-L14",
             "fired": false,
-            "stage": "swept but did not close back inside C1 \u2014 continuation, not a closure",
-            "detail": null,
-            "direction": null,
-            "closure": null,
+            "stage": "no POI",
+            "detail": "C2 [49037, 49412] misses nearest swing 49919 by 507",
+            "direction": "short",
+            "closure": "c3_closure",
             "trade_candle": null,
             "poi_note": null,
             "entry_ref": null,
@@ -1307,11 +1307,11 @@
   },
   "bandit_shadow": {
     "available": true,
-    "generated_at": "2027-01-01T03:27:23.336959+00:00",
+    "generated_at": "2027-01-01T08:10:40.026508+00:00",
     "shadow_only": true,
-    "n_intents": 467,
+    "n_intents": 469,
     "n_resolved": 289,
-    "n_open": 2,
+    "n_open": 3,
     "take_rate": 0.5848,
     "active_policy": "hier_ts",
     "groups": {
@@ -1341,7 +1341,7 @@
       }
     },
     "reconciliation": {
-      "n_matched": 206,
+      "n_matched": 207,
       "n_mismatched": 5,
       "examples": [
         {
@@ -1400,23 +1400,23 @@
     ],
     "context_coverage": {
       "atr_pct": {
-        "n_measured": 383,
-        "n_total": 467,
-        "pct": 82.0
+        "n_measured": 385,
+        "n_total": 469,
+        "pct": 82.1
       },
       "dxy_dir": {
-        "n_measured": 465,
-        "n_total": 467,
+        "n_measured": 467,
+        "n_total": 469,
         "pct": 99.6
       },
       "htf_flow": {
         "n_measured": 0,
-        "n_total": 467,
+        "n_total": 469,
         "pct": 0.0
       },
       "red_green": {
         "n_measured": 0,
-        "n_total": 467,
+        "n_total": 469,
         "pct": 0.0
       }
     },
