@@ -13,8 +13,10 @@ User directive (9/22 → 10/07):
   its 7-day window held 3 trades.
 
   Two guards keep an unbounded level from becoming meaningless:
-    - a promotion requires NEW evidence: n must exceed the n at the last
-      promotion, so the same sample cannot promote twice
+    - a promotion requires NEW evidence: at least min_trades closed
+      trades inside the window after the last promotion date (since
+      2027-01-02; it used to be "n must exceed the n at the last
+      promotion", which a rolling window almost never clears again)
     - the metrics must hold for consecutive_days_to_promote days
       (default 2) before the level actually moves
 
@@ -138,6 +140,50 @@ def parse_iso(ts: str) -> datetime | None:
         return dt.astimezone(timezone.utc)
     except Exception:
         return None
+
+
+def new_trades_since(trades: list[dict], last_promote_day: str | None,
+                     tz=None) -> int:
+    """Count closed trades whose exit date (HKT) is after last_promote_day.
+
+    This is the evidence gate's input since 2027-01-02. It replaces the old
+    "more trades than the promotion that set this level" test - see the
+    comment in main() for why that test never cleared again.
+    """
+    if not last_promote_day:
+        return 0
+    tz = tz or timezone(timedelta(hours=8))
+    n = 0
+    for t in trades or []:
+        et = parse_iso(t.get("exit_time", ""))
+        if et is None:
+            continue
+        if et.astimezone(tz).strftime("%Y-%m-%d") > last_promote_day:
+            n += 1
+    return n
+
+
+def evidence_gate(trades: list[dict], cur: dict, old_level: int,
+                  required_n: int, require_new: bool = True, tz=None):
+    """Return (reason, last_promote_day, new_since).
+
+    reason is None when the level has new evidence to stand on, otherwise
+    the text that lands in settlement_<date>.json as blocked_reason.
+    Kept as a function so the rule can be tested without loading
+    trades.jsonl or running a whole settlement.
+    """
+    last_promote_day = next(
+        (h.get("date") for h in reversed(cur.get("history") or [])
+         if h.get("action") == "promote"), None)
+    new_since = new_trades_since(trades, last_promote_day, tz)
+    if not require_new or last_promote_day is None:
+        return None, last_promote_day, new_since
+    if new_since >= int(required_n):
+        return None, last_promote_day, new_since
+    return (f"no new evidence since lv{old_level} "
+            f"(new trades since {last_promote_day}={new_since}, "
+            f"need >= {int(required_n)})",
+            last_promote_day, new_since)
 
 
 def load_strategy_trades(window_days: int) -> dict[str, list[dict]]:
@@ -444,33 +490,35 @@ def main() -> int:
         _max_lv = settings.get("max_level")
         at_max = (_max_lv is not None and old_level >= _max_lv)
 
-        # Evidence gate: a promotion needs MORE trades than the promotion that
-        # set the current level. Without this, an agent holding one good
-        # sample (3-Pushes ran n=6, PF 3.24) promotes once per settlement day
-        # forever — with an unbounded level that becomes lv300+ inside a year.
-        last_n = None
-        for h in reversed(cur.get("history") or []):
-            if h.get("action") == "promote":
-                last_n = h.get("n_trades")
-                break
-        require_new = bool(settings.get("require_new_evidence", True))
-        has_new_evidence = (last_n is None) or (metrics["n_trades"] > last_n)
-        if require_new and not has_new_evidence:
-            last_promote_day = next((h.get("date") for h in reversed(cur.get("history") or [])
-                                     if h.get("action") == "promote"), None)
-            reason = (f"no new evidence since lv{old_level} "
-                      f"(n={metrics['n_trades']}, last promotion n={last_n}"
-                      + (f" on {last_promote_day}" if last_promote_day else "") + ")")
-        else:
-            reason = None
-
-        # Per-agent overrides (LLM-managed for stuck neutral-zone agents)
+        # Per-agent overrides (LLM-managed for stuck neutral-zone agents).
+        # Read before the evidence gate: the gate needs thr_n.
         ov = agent_overrides.get(name, {})
         thr_n = ov.get("min_trades", settings["min_trades"])
         thr_pf = ov.get("min_PF", settings["min_PF"])
         thr_wr = ov.get("min_WR", settings["min_WR"])
         thr_rr = ov.get("min_RR", settings["min_RR"])
         has_override = bool(ov)
+
+        # Evidence gate (2027-01-02). It used to require MORE trades in the
+        # rolling window than the window held on promotion day
+        # (n_trades > n at last promotion). Those are two different rolling
+        # windows: the oldest trades fall out of the 14d window every day,
+        # so n drifts DOWN and the bar set on promotion day is almost never
+        # cleared again. CRT needed >243 trades in 14 days (had 12), Stair
+        # >72 (22), Two-Yang >35 (29), H-Pattern >13 (6): agents sat at the
+        # same level for 44-72 days while PF/WR/RR passed, and between
+        # 2026-12-31 and 2027-01-02 nothing was promoted at all.
+        #
+        # The question the gate is really asking is "is there evidence this
+        # level has not paid for yet?". So count the closed trades INSIDE the
+        # window that closed after the last promotion date and require the
+        # agent's own min_trades threshold. The 2-day streak still applies,
+        # so one lucky sample still cannot march up the ladder.
+        reason, last_promote_day, new_since = evidence_gate(
+            trades, cur, old_level, thr_n,
+            require_new=bool(settings.get("require_new_evidence", True)), tz=HKT)
+        if reason:
+            print(f"[settlement] {name}: {reason}")
 
         # 3-condition promote test (all 3 must hold, using per-agent thresholds)
         promote_ok = (
@@ -556,6 +604,10 @@ def main() -> int:
             "streak": streak,
             "streak_required": int(settings.get("consecutive_days_to_promote", 1)),
             "blocked_reason": reason,
+            # Evidence gate inputs, so the board/report can show how far an
+            # agent is from its next promotion instead of a bare "no".
+            "last_promote_day": last_promote_day,
+            "new_trades_since_promotion": new_since,
             "at_max_level": at_max,
             "has_override": has_override,
             "thresholds_used": {

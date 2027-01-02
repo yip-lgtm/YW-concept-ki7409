@@ -92,7 +92,7 @@
     "state_path": "automation/config/strategy_levels.json",
     "_max_level_note": "2026-10-14 user: 不設上限。無限 lv — 信任等級唔應該有天花板，因為 agent 可以持續積累有效樣本。",
     "require_new_evidence": true,
-    "_evidence_note": "升級必須見到新交易：n 必須大於上次升級時的 n。否則同一組數據每日重複 +1，一年就會推到 lv300+。",
+    "_evidence_note": "升級必須見到新交易：14 日窗口內、上次升級日之後平倉嘅單 ≥ 該 agent 嘅 min_trades（2027-01-02 改）。原本係「n 必須大於上次升級時的 n」——但 14 日窗口每日滾動、舊單過期，n 只會向下，結果 CRT 要 >243 但得 12、Stair 要 >72 得 22、Two-Yang 要 >35 得 29，12-31 之後冇人升過級，部分 agent 卡咗 44-72 日。連續 2 日達標嘅 streak 仍然保留，所以單一僥倖樣本唔會衝上去。",
     "consecutive_days_to_promote": 2,
     "_consecutive_note": "連續 2 日達標先升級，避免單日噪音觸發。",
     "_window_note": "2026-10-20 user: 7d → 14d. Rationale: the 7-day window gave levels that contradicted the long-run evidence. On 2026-10-20, RSI-Div held the best lifetime record (180 trades, PF 1.52, +47.9R) and was graded B by the per-agent iteration, yet sat at lv1 because its 7-day window held 3 trades and PF 0.00. Meanwhile 3-Pushes sat at lv3 on a 9-trade 7-day window. A trust level decided on a handful of trades is not a trust level. Fourteen days roughly doubles the sample and brings the settlement horizon closer to the horizon the LLM iteration reasons over."
