@@ -1,13 +1,52 @@
 {
-  "ts": "2027-01-02T08:28:23.244848-05:00",
+  "ts": "2027-01-02T11:40:51.068311-05:00",
   "ticker": "BTC-USD",
-  "actionable": false,
-  "reason": "no H4 C3 closure (Fractal quiet)",
+  "strategy": "TTrades-Fractal",
+  "swing_type": "C2",
+  "side": "bullish",
+  "swing": {
+    "type": "c2_closure",
+    "side": "bullish",
+    "c2_high": 47186.62890625,
+    "c2_low": 46096.3515625,
+    "c2_close": 46890.08984375,
+    "c2_eq": 46641.490234375,
+    "c3_close": 46689.3203125,
+    "swing_level": 46096.3515625,
+    "direction": "long"
+  },
+  "cisd": {
+    "confirmed": false,
+    "opposing_open": 49277.69921875,
+    "series_length": 2,
+    "last_close": 46689.3203125,
+    "reason": "no break"
+  },
+  "eq_respected": true,
+  "d1_trend": {
+    "aligned": false,
+    "trend": "downtrend",
+    "d1_close": 46689.3203125,
+    "d1_ema50": 53726.76001195586,
+    "d1_ema20": 48519.81239379637,
+    "reason": "D1 downtrend (counter-trend)"
+  },
   "weekly_profile": {
     "profile": "unknown",
     "valid_for_signal": true,
     "notes": ""
   },
+  "daily_profile": {
+    "london_expanded": true,
+    "london_range": 1118.2890625,
+    "skip_ny": true
+  },
   "account_size": 247000,
-  "risk_amount": 617.5
+  "risk_pct": 0.0025,
+  "risk_amount": 617.5,
+  "actionable": false,
+  "reason": "CISD not confirmed; D1 counter-trend (downtrend); London expanded (skip NY)",
+  "paper_mode": true,
+  "trade_mode": "paper",
+  "paper_reason": "no paper trade history (default paper)"
 }
