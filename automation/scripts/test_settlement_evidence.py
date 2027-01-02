@@ -119,6 +119,20 @@ def main() -> int:
     check(r_off is None, f"require_new=False still blocked: {r_off}")
     print("[check] require_new_evidence=False -> gate off")
 
+    # 7. streak advances at most once per HKT day. strategy-ranking.yml runs
+    # daily_settlement.py twice (its own step, then settlement_llm_intervene
+    # re-runs it). Before this cap, an agent went 0 -> 1 -> 2 in one run and
+    # promoted on what was meant to be "2 consecutive days".
+    s0 = ds.next_streak({"streak": 0, "last_settled": "2027-01-01"}, "2027-01-02", True)
+    check(s0 == 1, f"first qualifying day of a new day gave streak {s0}")
+    s_same = ds.next_streak({"streak": 1, "last_settled": "2027-01-02"}, "2027-01-02", True)
+    check(s_same == 1, f"same-day re-run advanced the streak to {s_same}")
+    s_next = ds.next_streak({"streak": 1, "last_settled": "2027-01-02"}, "2027-01-03", True)
+    check(s_next == 2, f"next qualifying day gave streak {s_next}")
+    s_fail = ds.next_streak({"streak": 1, "last_settled": "2027-01-02"}, "2027-01-03", False)
+    check(s_fail == 0, f"a failed day did not reset the streak: {s_fail}")
+    print("[check] streak: 0->1, same-day re-run stays 1, next day 2, failure resets")
+
     if FAILURES:
         print("\nFAILED:")
         for f in FAILURES:

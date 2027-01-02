@@ -186,6 +186,24 @@ def evidence_gate(trades: list[dict], cur: dict, old_level: int,
             last_promote_day, new_since)
 
 
+def next_streak(cur: dict, today_hkt: str, qualifies: bool) -> int:
+    """Advance the promotion streak by at most one per HKT day.
+
+    Why the cap: strategy-ranking.yml runs daily_settlement.py in its own
+    step and then settlement_llm_intervene.py runs it again after updating
+    the per-agent overrides. On 2027-01-02 the four agents the new evidence
+    gate unblocked went 0 -> 1 -> 2 inside a single workflow run and
+    promoted - "2 consecutive days" had been evaluated as "the same day,
+    twice". A re-run on a day that is already settled keeps the streak.
+    """
+    streak = int(cur.get("streak", 0))
+    if not qualifies:
+        return 0
+    if cur.get("last_settled") == today_hkt:
+        return streak
+    return streak + 1
+
+
 def load_strategy_trades(window_days: int) -> dict[str, list[dict]]:
     """Read trades.jsonl from both live_scan + OCS BTC, group by strategy.
 
@@ -540,11 +558,8 @@ def main() -> int:
         # Promotion needs BOTH the metrics to hold AND new evidence since the
         # last promotion. `streak` tracks consecutive qualifying days so a
         # single lucky day cannot lift a level on its own.
-        streak = int(cur.get("streak", 0))
-        if promote_ok and (reason is None) and not at_max:
-            streak += 1
-        else:
-            streak = 0
+        streak = next_streak(cur, today_hkt,
+                             promote_ok and (reason is None) and not at_max)
         need_days = int(settings.get("consecutive_days_to_promote", 1))
         streak_ready = streak >= need_days
         eligible = promote_ok and (reason is None) and streak_ready and not at_max
