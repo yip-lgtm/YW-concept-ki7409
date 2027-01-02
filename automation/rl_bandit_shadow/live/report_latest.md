@@ -1,16 +1,16 @@
 # RL bandit live shadow
 
-- Generated: 2027-01-02T11:00:43.990084+00:00
+- Generated: 2027-01-02T13:27:36.772695+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 492 | resolved: 303 | still open: 1 | blocked before paper: 188
-- Active policy: hier_ts | bandit take rate: 0.5776
+- Intents: 492 | resolved: 304 | still open: 0 | blocked before paper: 188
+- Active policy: hier_ts | bandit take rate: 0.5789
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
-| bandit | 175 | 2,096.66 USD | +20.97 | 40.6% | 1,831.00 | 1.24 | 62.08% |
-| take_all | 303 | 4,315.51 USD | +43.16 | 41.3% | 1,780.02 | 1.28 | 39.79% |
+| bandit | 176 | 1,991.66 USD | +19.92 | 40.3% | 1,831.00 | 1.22 | 65.36% |
+| take_all | 304 | 4,210.51 USD | +42.10 | 41.1% | 1,780.02 | 1.27 | 40.78% |
 | crt_stair_only | 51 | 1,526.58 USD | +15.27 | 35.3% | 1,470.02 | 1.51 | 85.30% |
 
 ## Per strategy
@@ -22,7 +22,7 @@
 | B1-3in1 | 29 | 22 | 664.00 | 275.40 | +6.64 |
 | CRT | 14 | 6 | 891.80 | -168.20 | +8.92 |
 | H-Pattern | 9 | 3 | 238.60 | 46.80 | +2.39 |
-| OCS-BTC-5m | 79 | 44 | 92.00 | 384.40 | +0.92 |
+| OCS-BTC-5m | 80 | 45 | -13.00 | 279.40 | -0.13 |
 | RSI-Div | 2 | 1 | 313.60 | 156.80 | +3.14 |
 | Stair | 37 | 22 | 634.78 | 862.58 | +6.35 |
 | TTrades-Fractal | 1 | 0 | -105.00 | 0.00 | -1.05 |
@@ -37,13 +37,13 @@
 |---|---|---|---|
 | B1 | 1 | 1 | -105.00 |
 | B1-3in1 | 29 | 22 | 664.00 |
-| OCS-BTC-5m | 79 | 44 | 92.00 |
+| OCS-BTC-5m | 80 | 45 | -13.00 |
 | TTrades | 0 | 0 | 0.00 |
 | Argon-Gold | 1 | 0 | -105.00 |
 
 ## Reconciliation against the live book
 
-- Matched signals: 217
+- Matched signals: 218
 - Mismatched: 5
   - Two-Yang|M2K=F|2026-12-24T15:46:53.864201+00:00: exit_level T2 vs TIMEOUT, R 1.618 vs 0.574, pnl 161.80 vs 57.40
   - Stair|MNQ=F|2026-12-24T21:01:22.741286+00:00: exit_level T2 vs TIMEOUT, R 2.618 vs 1.782, pnl 261.80 vs 178.18
@@ -60,5 +60,5 @@
 
 ## Apex buffer
 
-- PAAPEX…091: buffer 0.00 USD left, day P/L -200.00, hold=False
+- PAAPEX…091: buffer 0.00 USD left, day P/L -300.00, hold=False
 
