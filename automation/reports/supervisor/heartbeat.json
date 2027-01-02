@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-02T09:27:01.098492+00:00",
+  "timestamp": "2027-01-02T16:30:55.770871+00:00",
   "supervisor": "strategy-supervisor",
   "ocs_btc_5m": {
     "strategy": "OCS BTC 5m",
@@ -80,21 +80,21 @@
       "workflow": "ocs-btc-5m.yml",
       "runs": [
         {
-          "id": 53278041640,
+          "id": 53324701214,
           "conclusion": "cancelled",
-          "created_at": "2027-01-02T09:24:10Z",
+          "created_at": "2027-01-02T16:27:58Z",
           "event": "workflow_dispatch"
         },
         {
-          "id": 53259818810,
-          "conclusion": "success",
-          "created_at": "2027-01-02T06:24:21Z",
+          "id": 53307014783,
+          "conclusion": "failure",
+          "created_at": "2027-01-02T13:56:58Z",
           "event": "schedule"
         },
         {
-          "id": 53256762452,
+          "id": 53303516648,
           "conclusion": "cancelled",
-          "created_at": "2027-01-02T05:54:12Z",
+          "created_at": "2027-01-02T13:24:51Z",
           "event": "workflow_dispatch"
         }
       ],
@@ -103,6 +103,12 @@
     {
       "workflow": "strategy-ranking.yml",
       "runs": [
+        {
+          "id": 53288530404,
+          "conclusion": "success",
+          "created_at": "2027-01-02T11:05:24Z",
+          "event": "workflow_dispatch"
+        },
         {
           "id": 53205721129,
           "conclusion": "success",
@@ -113,12 +119,6 @@
           "id": 53162349160,
           "conclusion": "success",
           "created_at": "2027-01-01T15:58:23Z",
-          "event": "workflow_dispatch"
-        },
-        {
-          "id": 53106522534,
-          "conclusion": "success",
-          "created_at": "2027-01-01T07:24:06Z",
           "event": "workflow_dispatch"
         }
       ],
@@ -158,12 +158,12 @@
   },
   "live_scan_positions": {
     "source": "live_scan",
-    "n_open": 0,
+    "n_open": 1,
     "n_stale_24h": 0,
     "issues": [],
     "long_count": 0,
-    "short_count": 0,
-    "total_risk": 0.0,
+    "short_count": 1,
+    "total_risk": 160.87589285714287,
     "deep_loss_positions": []
   }
 }
