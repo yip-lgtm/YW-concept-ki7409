@@ -1,16 +1,16 @@
 # RL bandit live shadow
 
-- Generated: 2027-01-02T00:09:02.654926+00:00
+- Generated: 2027-01-02T00:42:38.607950+00:00
 - Shadow only: the live system traded every signal it gated through. This ledger records what a bandit would have done with the same signals.
-- Intents: 483 | resolved: 297 | still open: 2 | blocked before paper: 184
-- Active policy: hier_ts | bandit take rate: 0.5791
+- Intents: 484 | resolved: 299 | still open: 0 | blocked before paper: 185
+- Active policy: hier_ts | bandit take rate: 0.5786
 
 ## Paper books
 
 | group | n | net P/L | net R | win rate | max DD | PF | best-day share |
 |---|---|---|---|---|---|---|---|
-| bandit | 172 | 1,688.06 USD | +16.88 | 39.5% | 1,831.00 | 1.19 | 77.11% |
-| take_all | 297 | 4,221.91 USD | +42.22 | 41.1% | 1,780.02 | 1.28 | 40.67% |
+| bandit | 173 | 1,844.86 USD | +18.45 | 39.9% | 1,831.00 | 1.21 | 70.56% |
+| take_all | 299 | 4,273.71 USD | +42.74 | 41.1% | 1,780.02 | 1.28 | 40.17% |
 | crt_stair_only | 51 | 1,526.58 USD | +15.27 | 35.3% | 1,470.02 | 1.51 | 85.30% |
 
 ## Per strategy
@@ -27,9 +27,9 @@
 | Stair | 37 | 22 | 634.78 | 862.58 | +6.35 |
 | TTrades-Fractal | 1 | 0 | -105.00 | 0.00 | -1.05 |
 | TTrades-L12 | 22 | 9 | 566.93 | 200.18 | +5.67 |
-| TTrades-L13 | 27 | 15 | 334.60 | -527.70 | +3.35 |
+| TTrades-L13 | 28 | 16 | 491.40 | -370.90 | +4.91 |
 | TTrades-L14 | 33 | 20 | -488.40 | -767.60 | -4.88 |
-| Two-Yang | 44 | 30 | 1,279.00 | 1,425.40 | +12.79 |
+| Two-Yang | 45 | 30 | 1,174.00 | 1,425.40 | +11.74 |
 
 ## Coverage of the strategies with no backtest data
 
@@ -43,7 +43,7 @@
 
 ## Reconciliation against the live book
 
-- Matched signals: 214
+- Matched signals: 215
 - Mismatched: 5
   - Two-Yang|M2K=F|2026-12-24T15:46:53.864201+00:00: exit_level T2 vs TIMEOUT, R 1.618 vs 0.574, pnl 161.80 vs 57.40
   - Stair|MNQ=F|2026-12-24T21:01:22.741286+00:00: exit_level T2 vs TIMEOUT, R 2.618 vs 1.782, pnl 261.80 vs 178.18
@@ -53,12 +53,12 @@
 
 ## Context features measured
 
-- atr_pct: 399/483 (82.6%)
-- dxy_dir: 481/483 (99.6%)
-- htf_flow: 0/483 (0.0%)
-- red_green: 0/483 (0.0%)
+- atr_pct: 400/484 (82.6%)
+- dxy_dir: 482/484 (99.6%)
+- htf_flow: 0/484 (0.0%)
+- red_green: 0/484 (0.0%)
 
 ## Apex buffer
 
-- PAAPEX…091: buffer 0.00 USD left, day P/L -100.00, hold=False
+- PAAPEX…091: buffer 0.00 USD left, day P/L -200.00, hold=False
 
