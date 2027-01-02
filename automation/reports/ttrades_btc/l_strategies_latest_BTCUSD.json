@@ -1,8 +1,8 @@
 {
-  "ts": "2027-01-02T17:54:39.687696+08:00",
+  "ts": "2027-01-02T21:28:23.545678+08:00",
   "ticker": "BTC-USD",
-  "h4_bars": 177,
-  "m15_bars": 616,
+  "h4_bars": 178,
+  "m15_bars": 630,
   "strategies": {
     "TTrades-L12": {
       "fired": false,
@@ -11,48 +11,14 @@
       "has_levels": false
     },
     "TTrades-L13": {
-      "fired": true,
+      "fired": false,
+      "stage": "C3 not an expansion candle (wick too large)",
       "strategy": "TTrades-L13",
-      "direction": "short",
-      "stage": "C3 continuation order block",
-      "cisd": {
-        "confirmed": true,
-        "opposing_open": 49174.48046875,
-        "series_length": 4,
-        "last_close": 46954.328125,
-        "reason": "cisd_short"
-      },
-      "order_block": {
-        "ob_high": 47036.30859375,
-        "ob_low": 46920.33984375,
-        "ob_eq": 46978.32421875,
-        "rule": "opposing (bullish) candle confirms HTF wick"
-      },
-      "c2_eq": 46945.705078125,
-      "c2_high": 47228.91015625,
-      "c2_low": 46662.5,
-      "c3_high": 47036.30859375,
-      "c3_low": 46686.26953125,
-      "swing_level": 47228.91015625,
-      "entry_ref": 46954.328125,
-      "target_r": 2.0,
-      "has_levels": true,
-      "entry": 46954.33,
-      "sl": 47148.4,
-      "t1": 46760.26,
-      "t2_close": 46640.33,
-      "t3": 46446.26,
-      "risk": 194.07,
-      "sl_basis": "outside continuation order block (L13 \u00a72)",
-      "sl_buffer": 112.09,
-      "atr_h4": 747.25
+      "has_levels": false
     },
     "TTrades-L14": {
       "fired": false,
-      "stage": "no POI",
-      "detail": "C2 [46382, 47332] misses nearest swing 48834 by 1502",
-      "direction": "long",
-      "closure": "c2_closure",
+      "stage": "no sweep and no body break \u2014 outside the model, no subjective fill",
       "strategy": "TTrades-L14",
       "has_levels": false
     }
