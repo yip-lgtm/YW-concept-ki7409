@@ -1,11 +1,11 @@
 {
-  "timestamp": "2027-01-02T03:35:15.077102+00:00",
+  "timestamp": "2027-01-02T05:55:28.620301+00:00",
   "n_detections": 9,
-  "n_signals": 1,
+  "n_signals": 2,
   "n_errors": 0,
   "n_fired": 0,
-  "n_gated": 0,
-  "n_pre_gate": 0,
+  "n_gated": 2,
+  "n_pre_gate": 2,
   "circuit_breaker": {
     "consecutive_good_scans": 225,
     "open": false,
@@ -15,25 +15,25 @@
     "cleared_at": "2026-11-03T05:20:00+00:00",
     "cleared_reason": "manual: six dependency added (mplfinance needs six.moves); charts verified 5/5 OK on clean venv"
   },
-  "elapsed_sec": 2.3,
+  "elapsed_sec": 4.0,
   "tickers": [
     "BTC-USD"
   ],
   "llm": {
-    "attempts": 1,
-    "success": 0,
-    "failures": 1,
-    "ok": false,
-    "last_error": "HTTP 402: {\"type\":\"error\",\"error\":{\"type\":\"insufficient_balance_error\",\"message\":\"The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)\",\"http_code\":\"402\"},\"request_id\":\"0787a375a6d18ec703f921a42c8fd576\"}",
+    "attempts": 2,
+    "success": 2,
+    "failures": 0,
+    "ok": true,
+    "last_error": "",
     "cache_hits": 0,
-    "cache_misses": 1,
-    "cache_entries": 0
+    "cache_misses": 2,
+    "cache_entries": 2
   },
   "pending": {
-    "enqueued": 1,
-    "carried_in": 0,
+    "enqueued": 0,
+    "carried_in": 1,
     "replayed": 0,
-    "expired": 0,
+    "expired": 1,
     "drift": 0,
     "kept": 0,
     "dedup": 0,
