@@ -23,30 +23,31 @@ For each agent, over the **14d** rolling window:
 - `TTrades-L13`: PF>1.0, WR>43%, RR>1.0, n≥10
 - `Two-Yang`: PF>1.0, WR>40%, RR>1.0, n≥10
 
-## Promoted (0 agents) ⬆
+## Promoted (4 agents) ⬆
 | Agent | Old → New | n | PF | WR | RR | Reason |
 |-------|-----------|---|-----|-----|-----|--------|
+| H-Pattern | 6 → 7 ⬆ | 6 | 2.11 | 50.0% | 2.11 | all 3 conditions met (override: PF>1.0, WR>45%, RR>1.0, n≥5) |
+| Stair | 7 → 8 ⬆ | 22 | 1.81 | 40.9% | 2.62 | all 3 conditions met (override: PF>0.8, WR>30%, RR>1.0, n≥10) |
+| CRT | 19 → 20 ⬆ | 12 | 5.31 | 33.3% | 10.62 | all 3 conditions met (override: PF>1.0, WR>30%, RR>1.0, n≥10) |
+| TTrades-L13 | 6 → 7 ⬆ | 13 | 3.64 | 69.2% | 1.62 | all 3 conditions met (override: PF>1.0, WR>43%, RR>1.0, n≥10) |
 
 ## Demoted (0 agents) ⬇
 | Agent | Old → New | n | PF | WR | RR | Reason |
 |-------|-----------|---|-----|-----|-----|--------|
 
-## Held (n≥10, mixed signals — stays flat) (8 agents)
+## Held (n≥10, mixed signals — stays flat) (5 agents)
 | Agent | Level | n | PF | WR | RR | Why not promoted / demoted |
 |-------|-------|---|-----|-----|-----|----------------------------|
-| Two-Yang | 10 | 29 | 1.68 | 44.8% | 2.07 | NOT promoted: WR 44.8% ≤ 50.0% | NOT demoted: PF 1.68 > 1.0; RR 2.07 > 1.0 |
-| Stair | 7 | 22 | 1.81 | 40.9% | 2.62 | NOT promoted: WR 40.9% ≤ 50.0% | NOT demoted: PF 1.81 > 1.0; RR 2.62 > 1.0 |
+| Two-Yang | 10 | 31 | 1.57 | 41.9% | 2.18 | NOT promoted: WR 41.9% ≤ 50.0% | NOT demoted: PF 1.57 > 1.0; RR 2.18 > 1.0 |
 | B1-3in1 | 1 | 18 | 0.60 | 16.7% | 3.00 | NOT promoted: PF 0.60 ≤ 1.0; WR 16.7% ≤ 50.0% | NOT demoted: RR 3.00 > 1.0; at min_level |
-| CRT | 19 | 12 | 5.31 | 33.3% | 10.62 | NOT promoted: WR 33.3% ≤ 50.0% | NOT demoted: PF 5.31 > 1.0; RR 10.62 > 1.0 |
-| OCS-BTC-5m | 12 | 60 | 1.13 | 38.3% | 1.81 | NOT promoted: WR 38.3% ≤ 50.0% | NOT demoted: PF 1.13 > 1.0; RR 1.81 > 1.0 |
+| OCS-BTC-5m | 12 | 60 | 1.08 | 38.3% | 1.73 | NOT promoted: WR 38.3% ≤ 50.0% | NOT demoted: PF 1.08 > 1.0; RR 1.73 > 1.0 |
 | TTrades-L12 | 4 | 11 | 1.94 | 54.5% | 1.62 | NOT promoted: — | NOT demoted: PF 1.94 > 1.0; WR 54.5% > 50.0%; RR 1.62 > 1.0 |
-| TTrades-L13 | 6 | 13 | 3.64 | 69.2% | 1.62 | NOT promoted: — | NOT demoted: PF 3.64 > 1.0; WR 69.2% > 50.0%; RR 1.62 > 1.0 |
 | TTrades-L14 | 4 | 17 | 3.88 | 70.6% | 1.62 | NOT promoted: — | NOT demoted: PF 3.88 > 1.0; WR 70.6% > 50.0%; RR 1.62 > 1.0 |
 
 ## Insufficient data (n<10) (8 agents)
 | Agent | Level | n | Note |
 |-------|-------|---|------|
-| H-Pattern | 6 | 6 | need ≥ 10 trades to settle |
+| H-Pattern | 7 | 6 | need ≥ 10 trades to settle |
 | 3-Pushes | 2 | 0 | need ≥ 10 trades to settle |
 | RSI-Div | 2 | 1 | need ≥ 10 trades to settle |
 | 50-20-Pullback | 2 | 0 | need ≥ 10 trades to settle |
@@ -56,8 +57,8 @@ For each agent, over the **14d** rolling window:
 | Argon-Gold | 1 | 1 | need ≥ 10 trades to settle |
 
 ## Aggregate
-- **Promoted (⬆)**: 0
+- **Promoted (⬆)**: 4
 - **Demoted (⬇)**: 0
-- **Held (flat)**: 8
+- **Held (flat)**: 5
 - **Insufficient data**: 8
 - **Total evaluated**: 16
