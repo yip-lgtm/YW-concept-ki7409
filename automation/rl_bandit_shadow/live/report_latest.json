@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-02T14:28:41.009612+00:00",
+  "generated_at": "2027-01-02T16:42:53.298813+00:00",
   "shadow_only": true,
   "note": "Paper comparison. The live system traded every signal it gated through; this ledger only records what a bandit would have done with the same signals.",
-  "n_intents": 493,
-  "n_resolved": 304,
+  "n_intents": 494,
+  "n_resolved": 305,
   "n_open": 1,
   "n_blocked_unresolved": 188,
   "active_policy": "hier_ts",
@@ -50,14 +50,14 @@
       }
     },
     "take_all": {
-      "n": 304,
-      "net_pnl_usd": 4210.51,
-      "net_r": 42.105,
-      "win_rate": 41.1,
-      "avg_net_r": 0.1385,
+      "n": 305,
+      "net_pnl_usd": 4305.51,
+      "net_r": 43.055,
+      "win_rate": 41.3,
+      "avg_net_r": 0.1412,
       "max_drawdown_usd": 1780.02,
-      "profit_factor": 1.27,
-      "best_day_share": 0.4078,
+      "profit_factor": 1.28,
+      "best_day_share": 0.3988,
       "days": {
         "2026-12-13": 156.8,
         "2026-12-14": 198.6,
@@ -79,10 +79,10 @@
         "2026-12-30": 1716.93,
         "2026-12-31": 625.71,
         "2027-01-01": 288.6,
-        "2027-01-02": -236.4
+        "2027-01-02": -141.4
       },
       "exit_levels": {
-        "T2": 112,
+        "T2": 113,
         "SL": 179,
         "TIMEOUT": 13
       }
@@ -116,7 +116,7 @@
       }
     }
   },
-  "take_rate": 0.5789,
+  "take_rate": 0.577,
   "per_strategy": {
     "Argon-Gold": {
       "n_resolved": 1,
@@ -154,11 +154,11 @@
       "net_r": 2.386
     },
     "OCS-BTC-5m": {
-      "n_resolved": 80,
+      "n_resolved": 81,
       "n_bandit_taken": 45,
-      "net_pnl_usd": -13.0,
+      "net_pnl_usd": 82.0,
       "bandit_net_pnl_usd": 279.4,
-      "net_r": -0.13
+      "net_r": 0.82
     },
     "RSI-Div": {
       "n_resolved": 2,
@@ -226,11 +226,11 @@
       "net_r": 6.64
     },
     "OCS-BTC-5m": {
-      "n_resolved": 80,
+      "n_resolved": 81,
       "n_bandit_taken": 45,
-      "net_pnl_usd": -13.0,
+      "net_pnl_usd": 82.0,
       "bandit_net_pnl_usd": 279.4,
-      "net_r": -0.13
+      "net_r": 0.82
     },
     "TTrades": {
       "n_resolved": 0,
@@ -247,28 +247,28 @@
   },
   "context_coverage": {
     "atr_pct": {
-      "n_measured": 407,
-      "n_total": 493,
+      "n_measured": 408,
+      "n_total": 494,
       "pct": 82.6
     },
     "dxy_dir": {
-      "n_measured": 491,
-      "n_total": 493,
+      "n_measured": 492,
+      "n_total": 494,
       "pct": 99.6
     },
     "htf_flow": {
       "n_measured": 0,
-      "n_total": 493,
+      "n_total": 494,
       "pct": 0.0
     },
     "red_green": {
       "n_measured": 0,
-      "n_total": 493,
+      "n_total": 494,
       "pct": 0.0
     }
   },
   "reconciliation": {
-    "n_matched": 218,
+    "n_matched": 219,
     "n_mismatched": 5,
     "examples": [
       {
@@ -317,9 +317,9 @@
     {
       "id": "PAAPEX\u2026091",
       "dd_limit_usd": -100.0,
-      "day_pnl": -300.0,
-      "buffer_raw_usd": -200.0,
-      "buffer_usd": 0.0,
+      "day_pnl": 0.0,
+      "buffer_raw_usd": 100.0,
+      "buffer_usd": 100.0,
       "hold": false,
       "date": "2027-01-02",
       "source": "ops_dd_hold"
